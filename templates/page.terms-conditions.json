@@ -1,0 +1,55 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "annabelle-terms": {
+      "type": "annabelle-terms",
+      "settings": {
+        "page_title": "Terms & Conditions",
+        "breadcrumb_home": "Home",
+        "intro_text": "Please read these Terms of Use carefully before using the Annabelle website operated by Annabelle. By accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms, then you do not have permission to access the Service.",
+        "s1_heading": "Use License",
+        "s1_body": "Permission is granted to temporarily download one copy of the materials (information or software) on Annabelle website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:",
+        "s1_li1": "modify or copy the materials;",
+        "s1_li2": "use the materials for any commercial purpose, or for any public display (commercial or non-commercial);",
+        "s1_li3": "attempt to decompile or reverse engineer any software contained on our web site;",
+        "s1_li4": "remove any copyright or other proprietary notations from the materials; or",
+        "s1_li5": "transfer the materials to another person or mirror the materials on any other server.",
+        "s1_body2": "This license shall automatically terminate if you violate any of these restrictions and may be terminated by Annabelle at any time. Upon terminating your viewing of these materials or upon the termination of this license, you must destroy any downloaded materials in your possession whether in electronic or printed format.",
+        "s2_heading": "Disclaimer",
+        "s2_body": "The materials on Annabelle web site are provided as is. Annabelle makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties, including without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights. Further, Annabelle does not warrant or make any representations concerning the accuracy, likely results, or reliability of the use of the materials on its Internet web site or otherwise relating to such materials or on any sites linked to this site.",
+        "s3_heading": "Limitations",
+        "s3_body": "In no event shall Annabelle or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on Annabelle Internet site, even if Annabelle or an Annabelle authorised representative has been notified orally or in writing of the possibility of such damage. Because some jurisdictions do not allow limitations on implied warranties, or limitations of liability for consequential or incidental damages, these limitations may not apply to you.",
+        "s4_heading": "Revisions and Errata",
+        "s4_body": "The materials appearing on Annabelle web site could include technical, typographical, or photographic errors. Annabelle does not warrant that any of the materials on its web site are accurate, complete, or current. Annabelle may make changes to the materials contained on its web site at any time without notice. Annabelle does not, however, make any commitment to update the materials.",
+        "s5_heading": "Links",
+        "s5_body": "Annabelle has not reviewed all of the sites linked to its Internet web site and is not responsible for the contents of any such linked site. The inclusion of any link does not imply endorsement by Annabelle of the site. Use of any such linked web site is at the user own risk.",
+        "s6_heading": "Site Terms of Use Modifications",
+        "s6_body": "Annabelle may revise these terms of use for its web site at any time without notice. By using this web site you are agreeing to be bound by the then current version of these Terms and Conditions of Use.",
+        "s7_heading": "Account and Registered User",
+        "s7_body": "If you choose, or you are provided with, a user identification code, password or any other piece of information as part of our security procedures, you must treat such information as confidential. You must not disclose it to any third party.\n\nWe have the right to disable any user identification code or password, whether chosen by you or allocated by us, at any time, if in our reasonable opinion you have failed to comply with any of the provisions of these terms of use.\n\nIf you know or suspect that anyone other than you knows your user identification code or password, you must promptly notify us at customercare@annabelleme.com.",
+        "s8_heading": "Order, Pricing, and Payment",
+        "s8_body": "We reserve the right at any time to modify or discontinue the Service (or any part or content thereof) without notice at any time.\n\nAll prices are subject to change without notice. We shall not be liable to you or to any third-party for any modification, price change, suspension or discontinuance of the Service.\n\nWe reserve the right to refuse any order you place with us. We may, in our sole discretion, limit or cancel quantities purchased per person, per household or per order. These restrictions may include orders placed by or under the same customer account, the same credit card, and/or orders that use the same billing and/or shipping address.",
+        "s9_heading": "Shipping",
+        "s9_body": "We aim to process and dispatch orders within 1-3 working days of receipt of payment. Orders placed on weekends or public holidays will be processed the next available working day. We ship to most countries worldwide; delivery times and charges vary by destination.",
+        "s9_body2": "",
+        "contact_email": "customercare@annabelleme.com",
+        "returns_heading": "Returns and Exchanges",
+        "s10_heading": "Governing Law and International Users",
+        "s10_body": "These terms and conditions are governed by and construed in accordance with the laws of the United Arab Emirates and you irrevocably submit to the exclusive jurisdiction of the courts in that State or location. If you are accessing our site from outside the UAE, please be aware that your information may be transferred to, stored, and processed in the UAE where our servers are located and our central database is operated.",
+        "s11_heading": "Payment",
+        "s11_body": "All transactions are processed in the currency displayed at checkout. We accept Visa, Mastercard, American Express, Maestro, and Visa Electron. Your payment card details are encrypted and processed securely by our payment provider. By placing an order you confirm that the payment card being used is yours or that you have been specifically authorised by the owner of the payment card to use it."
+      }
+    }
+  },
+  "order": [
+    "annabelle-terms"
+  ]
+}

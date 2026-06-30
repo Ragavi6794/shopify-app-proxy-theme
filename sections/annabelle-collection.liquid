@@ -1,0 +1,1248 @@
+{%- comment -%}
+  Section : Annabelle Collection / PLP
+  Figma   : node 149:2759
+  Layout  : Breadcrumb → Category scroll → sticky Filter/Sort bar → product grid → pagination
+            Desktop : 4-col grid | Mobile : 2-col grid
+{%- endcomment -%}
+
+{%- liquid
+  assign sort_by   = collection.sort_by | default: collection.default_sort_by
+  assign per_page  = section.settings.products_per_page | default: 16
+-%}
+
+{%- paginate collection.products by per_page -%}
+
+<style>
+  /* ── Scope reset ── */
+  #ann-plp-{{ section.id }} * { box-sizing: border-box; }
+  #ann-plp-{{ section.id }} a { text-decoration: none; color: inherit; }
+
+  /* ══════════════════════════════
+     BREADCRUMB
+  ══════════════════════════════ */
+  .ann-plp-breadcrumb {
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 20px;
+    width: 100%;
+  }
+  .ann-plp-breadcrumb a,
+  .ann-plp-breadcrumb span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .ann-plp-breadcrumb a { color: #000; }
+  .ann-plp-bc-sep {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .ann-plp-bc-current { color: #7c7c7c; }
+
+  /* ══════════════════════════════
+     CATEGORY SCROLL
+  ══════════════════════════════ */
+  .ann-plp-cats-wrap {
+    background: #fff;
+    padding: 16px 20px;
+    overflow: hidden;
+  }
+  .ann-plp-cats {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .ann-plp-cats::-webkit-scrollbar { display: none; }
+  .ann-plp-cat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .ann-plp-cat-img-wrap {
+    width: 128px;
+    height: 200px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #e5e7eb;
+    flex-shrink: 0;
+  }
+  .ann-plp-cat-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .ann-plp-cat-item:hover .ann-plp-cat-img-wrap img { transform: scale(1.04); }
+  .ann-plp-cat-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #000;
+    text-align: center;
+    padding: 4px 10px;
+    white-space: nowrap;
+    line-height: normal;
+  }
+
+  /* ══════════════════════════════
+     SEPARATOR
+  ══════════════════════════════ */
+  .ann-plp-sep {
+    height: 1px;
+    background: #e5e5e5;
+    margin: 0;
+  }
+
+  /* ══════════════════════════════
+     FILTER / SORT BAR  (sticky)
+  ══════════════════════════════ */
+  .ann-plp-bar {
+    position: sticky;
+    top: var(--ann-header-h, 130px);
+    z-index: 150;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    gap: 16px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  .ann-plp-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .ann-plp-filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px 12px 12px;
+    border: 1px solid #cacaca;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #000;
+    white-space: nowrap;
+    transition: border-color 0.15s;
+  }
+  .ann-plp-filter-btn:hover { border-color: #888; }
+  .ann-plp-bar-div {
+    width: 1px;
+    height: 36px;
+    background: #e5e5e5;
+    flex-shrink: 0;
+  }
+  .ann-plp-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #000;
+    margin: 0;
+    white-space: nowrap;
+    line-height: normal;
+  }
+  .ann-plp-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .ann-plp-sort-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 12px 12px 16px;
+    border: 1px solid #cacaca;
+    border-radius: 8px;
+    background: #fff;
+    min-width: 253px;
+    cursor: pointer;
+  }
+  .ann-plp-sort-wrap select {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #000;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .ann-plp-sort-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ann-plp-layout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border: 1px solid #cacaca;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    flex-shrink: 0;
+  }
+  .ann-plp-layout-btn:hover { border-color: #888; }
+
+  /* ══════════════════════════════
+     PRODUCT GRID
+  ══════════════════════════════ */
+  .ann-plp-products {
+    padding: 20px 20px 40px;
+    isolation: isolate;
+  }
+  .ann-plp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  /* ══════════════════════════════
+     PRODUCT CARD (Figma 227:1479)
+  ══════════════════════════════ */
+  .ann-plp-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-content: stretch;
+    gap: 12px;
+    position: relative;
+    width: 100%;
+    flex: 1 0 0;
+    cursor: pointer;
+  }
+  /* Image container (Figma 227:1480) */
+  .ann-plp-card-image {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #e5e7eb;
+    flex-shrink: 0;
+    width: 100%;
+  }
+  .ann-plp-card-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    border-radius: 4px;
+  }
+  .ann-plp-card-image .card-img-primary {
+    opacity: 1;
+    transition: opacity 0.4s ease;
+  }
+  .ann-plp-card-image .card-img-hover {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .ann-plp-card:hover .ann-plp-card-image .card-img-primary { opacity: 0; }
+  .ann-plp-card:hover .ann-plp-card-image .card-img-hover { opacity: 1; }
+
+  /* Dark overlay on hover */
+  .ann-plp-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .ann-plp-card:hover .ann-plp-card-overlay {
+    background: rgba(0, 0, 0, 0.20);
+  }
+
+  /* Quick actions: eye + heart */
+  #ann-plp-{{ section.id }} .ann-plp-quick-actions {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 4;
+    opacity: 0 !important;
+    transition: opacity 0.3s ease;
+  }
+  #ann-plp-{{ section.id }} .ann-plp-card:hover .ann-plp-quick-actions { opacity: 1 !important; }
+  .ann-plp-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.88);
+    border: none;
+    border-radius: 50%;
+    padding: 0;
+    cursor: pointer;
+    color: #000;
+    text-decoration: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  }
+  .ann-plp-action-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* View Product button */
+  #ann-plp-{{ section.id }} .ann-plp-view-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 14px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    z-index: 4;
+    opacity: 0 !important;
+    transition: opacity 0.3s ease;
+    pointer-events: none !important;
+  }
+  #ann-plp-{{ section.id }} .ann-plp-card:hover .ann-plp-view-btn {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Sale badge */
+  .ann-plp-sale-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #1A1B3C;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .ann-plp-sale-badge-pct {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+  .ann-plp-sale-badge-off {
+    font-family: 'Poppins', sans-serif;
+    font-size: 8px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+
+  /* Promo badge — bottom-right corner (Figma 227:1481 "image 12") */
+  .ann-plp-promo-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 4;
+    display: block;
+  }
+
+  /* Card info (Figma 227:1482) */
+  .ann-plp-card-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-content: stretch;
+    gap: 4px;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+  }
+  /* Vendor (Figma 227:1483) */
+  .ann-plp-vendor {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    font-style: normal;
+    color: #7c7c7c;
+    text-transform: uppercase;
+    line-height: normal;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    margin: 0;
+  }
+  /* Title (Figma 227:1484) */
+  .ann-plp-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    font-style: normal;
+    color: #000;
+    line-height: normal;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    margin: 0;
+    min-height: 2.4em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  /* Price row (Figma 227:1485) */
+  .ann-plp-price-row {
+    display: flex;
+    align-content: stretch;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+  }
+  /* Price spans (icon + number) */
+  .ann-plp-price-regular,
+  .ann-plp-price-sale,
+  .ann-plp-price-compare {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  /* Currency icon wrapper (Figma 227:1486) */
+  .ann-plp-price-currency-wrap {
+    display: flex;
+    align-content: stretch;
+    align-items: center;
+    padding-bottom: 2px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  /* Currency icon box (Figma 227:1487) */
+  .ann-plp-price-currency-box {
+    position: relative;
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+  }
+  .ann-plp-price-currency-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .ann-plp-price-currency-img {
+    position: absolute;
+    height: 87%;
+    left: 0;
+    top: 7.69%;
+    width: 100%;
+    max-width: none;
+  }
+  /* Price number (Figma 227:1488) */
+  .ann-plp-price-amount {
+    position: relative;
+    flex-shrink: 0;
+    white-space: nowrap;
+    line-height: normal;
+    font-style: normal;
+  }
+  .ann-plp-price-regular {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .ann-plp-price-sale {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #d33593;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .ann-plp-price-compare {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #7c7c7c;
+    text-decoration: line-through;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .ann-plp-price-pct {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f31b1b;
+    line-height: normal;
+    white-space: nowrap;
+  }
+
+  /* ══════════════════════════════
+     PAGINATION
+  ══════════════════════════════ */
+  .ann-plp-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 20px 20px 40px;
+  }
+  .ann-plp-page-link,
+  .ann-plp-page-current {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: normal;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .ann-plp-page-link { color: #7c7c7c; }
+  .ann-plp-page-link:hover { background: #f5f5f5; color: #000; }
+  .ann-plp-page-current { color: #d33593; }
+  .ann-plp-page-prev,
+  .ann-plp-page-next {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px 12px 24px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    text-decoration: underline;
+    transition: opacity 0.15s;
+  }
+  .ann-plp-page-prev { color: #7c7c7c; opacity: 0.5; pointer-events: none; }
+  .ann-plp-page-prev.is-active { opacity: 1; pointer-events: auto; color: #d33593; }
+  .ann-plp-page-next { color: #d33593; }
+  .ann-plp-page-next.is-disabled { opacity: 0.5; pointer-events: none; color: #7c7c7c; }
+
+  /* ══════════════════════════════
+     FILTER DRAWER
+  ══════════════════════════════ */
+  .ann-plp-drawer-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 200;
+  }
+  .ann-plp-drawer-overlay.is-open { display: block; }
+  .ann-plp-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 320px;
+    background: #fff;
+    z-index: 201;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+  }
+  .ann-plp-drawer.is-open { transform: translateX(0); }
+  .ann-plp-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid #e5e5e5;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 1;
+  }
+  .ann-plp-drawer-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+    margin: 0;
+  }
+  .ann-plp-drawer-close {
+    width: 24px;
+    height: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .ann-plp-drawer-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    flex: 1;
+  }
+  .ann-plp-filter-group-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    margin: 0 0 12px;
+  }
+  .ann-plp-filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ann-plp-tag-btn {
+    padding: 8px 16px;
+    border: 1px solid #cacaca;
+    border-radius: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #000;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    text-decoration: none;
+  }
+  .ann-plp-tag-btn:hover,
+  .ann-plp-tag-btn.is-active {
+    border-color: #000;
+    background: #000;
+    color: #fff;
+  }
+  .ann-plp-drawer-footer {
+    padding: 16px 20px;
+    border-top: 1px solid #e5e5e5;
+    display: flex;
+    gap: 12px;
+  }
+  .ann-plp-clear-btn {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #000;
+    border-radius: 4px;
+    background: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #000;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .ann-plp-clear-btn:hover { background: #f5f5f5; }
+
+  /* ══════════════════════════════
+     SCROLL TO TOP
+  ══════════════════════════════ */
+  .ann-plp-top-btn {
+    position: fixed;
+    bottom: 32px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    transition: opacity 0.2s;
+  }
+  .ann-plp-top-btn.is-visible { display: flex; }
+  .ann-plp-top-btn:hover { background: #f5f5f5; }
+
+
+  /* ══════════════════════════════
+     >1440px  — proportional scale
+  ══════════════════════════════ */
+  @media (min-width: 1440px) {
+    /* Category strip: items grow to fill width */
+    .ann-plp-cat-item {
+      flex: 1 1 128px;
+    }
+    .ann-plp-cat-img-wrap {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 128 / 200;
+    }
+    /* Product grid: 4 cols grow with viewport — no change needed (already 1fr) */
+    /* Sort dropdown grows slightly to maintain proportion */
+    .ann-plp-sort-wrap {
+      min-width: calc(253px + (100vw - 1440px) * 0.08);
+    }
+  }
+
+  /* ══════════════════════════════
+     MOBILE  (≤ 767px)
+  ══════════════════════════════ */
+  @media (max-width: 767px) {
+    .ann-plp-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .ann-plp-products { padding: 12px 16px 32px; }
+    /* Two-row bar: filter+title on row 1, sort on row 2 */
+    .ann-plp-bar { flex-wrap: wrap; gap: 8px 16px; padding: 10px 16px; }
+    .ann-plp-bar-left { flex: 0 0 100%; min-width: 0; }
+    .ann-plp-bar-right { flex: 0 0 100%; min-width: 0; }
+    .ann-plp-heading { font-size: 14px; white-space: normal; overflow: visible; text-overflow: unset; }
+    .ann-plp-filter-btn span { display: none; }
+    .ann-plp-sort-wrap { min-width: 0; flex: 1; }
+    .ann-plp-layout-btn { display: none; }
+    .ann-plp-bar-div { display: none; }
+    .ann-plp-cats-wrap { padding: 12px 16px; }
+    .ann-plp-cat-img-wrap { width: 100px; height: 160px; }
+    .ann-plp-breadcrumb { padding: 8px 16px; }
+  }
+
+  /* ══════════════════════════════
+     TABLET  (768px – 1023px)
+  ══════════════════════════════ */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .ann-plp-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  }
+</style>
+
+<div id="ann-plp-{{ section.id }}">
+
+  {%- comment -%} ── Breadcrumb ── {%- endcomment -%}
+  <nav class="ann-plp-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span class="ann-plp-bc-sep" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M9 18l6-6-6-6" stroke="#7c7c7c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="ann-plp-bc-current">{{ collection.title }}</span>
+  </nav>
+
+  {%- comment -%} ── Filter / Sort bar ── {%- endcomment -%}
+  <div class="ann-plp-bar">
+    <div class="ann-plp-bar-left">
+      <button class="ann-plp-filter-btn" onclick="annPlpOpenFilters()" aria-label="Open filters">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M3 5h14M6 10h8M9 15h2" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Filters</span>
+      </button>
+      <div class="ann-plp-bar-div" aria-hidden="true"></div>
+      <h1 class="ann-plp-heading">{{ collection.title }}</h1>
+    </div>
+    <div class="ann-plp-bar-right">
+      <div class="ann-plp-sort-wrap">
+        <select
+          id="ann-plp-sort-select"
+          onchange="window.location = this.value"
+          aria-label="Sort products"
+        >
+          <option value="{{ collection.url }}?sort_by=manual"            {% if sort_by == 'manual' %}selected{% endif %}>Sort by Relevance</option>
+          <option value="{{ collection.url }}?sort_by=best-selling"       {% if sort_by == 'best-selling' %}selected{% endif %}>Best Selling</option>
+          <option value="{{ collection.url }}?sort_by=title-ascending"    {% if sort_by == 'title-ascending' %}selected{% endif %}>A – Z</option>
+          <option value="{{ collection.url }}?sort_by=title-descending"   {% if sort_by == 'title-descending' %}selected{% endif %}>Z – A</option>
+          <option value="{{ collection.url }}?sort_by=price-ascending"    {% if sort_by == 'price-ascending' %}selected{% endif %}>Price: Low to High</option>
+          <option value="{{ collection.url }}?sort_by=price-descending"   {% if sort_by == 'price-descending' %}selected{% endif %}>Price: High to Low</option>
+          <option value="{{ collection.url }}?sort_by=created-descending" {% if sort_by == 'created-descending' %}selected{% endif %}>Newest</option>
+        </select>
+        <div class="ann-plp-sort-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M5 7.5l5 5 5-5" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <button class="ann-plp-layout-btn" onclick="annPlpToggleLayout(this)" aria-label="Toggle grid layout">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="1" y="1" width="8" height="8" rx="1.5" stroke="#000" stroke-width="1.5"/>
+          <rect x="13" y="1" width="8" height="8" rx="1.5" stroke="#000" stroke-width="1.5"/>
+          <rect x="1" y="13" width="8" height="8" rx="1.5" stroke="#000" stroke-width="1.5"/>
+          <rect x="13" y="13" width="8" height="8" rx="1.5" stroke="#000" stroke-width="1.5"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  {%- comment -%} ── Category scroll (below sticky filter bar, scrolls under it) ── {%- endcomment -%}
+  {%- if section.blocks.size > 0 -%}
+  <div class="ann-plp-cats-wrap">
+    <div class="ann-plp-cats" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'category' -%}
+          {%- assign cat_coll = block.settings.link_collection -%}
+          {%- assign cat_url  = cat_coll.url | default: block.settings.link_url | default: '#' -%}
+
+          {%- if block.settings.image != blank -%}
+            {%- assign cat_img = block.settings.image -%}
+          {%- elsif cat_coll != blank and cat_coll.image != blank -%}
+            {%- assign cat_img = cat_coll.image -%}
+          {%- else -%}
+            {%- assign cat_img = blank -%}
+          {%- endif -%}
+
+          <a class="ann-plp-cat-item" href="{{ cat_url }}" role="listitem" {{ block.shopify_attributes }}>
+            <div class="ann-plp-cat-img-wrap">
+              {%- if cat_img != blank -%}
+                <img
+                  src="{{ cat_img | image_url: width: 300 }}"
+                  srcset="{{ cat_img | image_url: width: 200 }} 200w, {{ cat_img | image_url: width: 300 }} 300w"
+                  sizes="128px"
+                  alt="{{ block.settings.label | escape }}"
+                  loading="lazy"
+                  width="128"
+                  height="200"
+                >
+              {%- else -%}
+                <div style="width:100%;height:100%;background:#e5e7eb;display:flex;align-items:center;justify-content:center;">
+                  {{ 'image' | placeholder_svg_tag }}
+                </div>
+              {%- endif -%}
+            </div>
+            <span class="ann-plp-cat-label">{{ block.settings.label }}</span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  <div class="ann-plp-sep"></div>
+  {%- endif -%}
+
+  {%- comment -%} ── Product grid ── {%- endcomment -%}
+  <div class="ann-plp-products">
+    <div class="ann-plp-grid" id="ann-plp-grid-{{ section.id }}">
+
+      {%- for product in collection.products -%}
+
+        {%- assign on_sale     = false -%}
+        {%- assign discount_pct = 0 -%}
+        {%- if product.compare_at_price > product.price -%}
+          {%- assign on_sale = true -%}
+          {%- assign discount_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | round -%}
+        {%- endif -%}
+
+        <div class="ann-plp-card product-card">
+
+          {%- comment -%} Embedded JSON for quick view {%- endcomment -%}
+          <script type="application/json" class="ann-qv-data">{{ product | json }}</script>
+
+          <div class="ann-plp-card-image">
+
+            {%- if product.featured_image != blank -%}
+              <img
+                class="card-img-primary"
+                src="{{ product.featured_image | image_url: width: 600 }}"
+                srcset="{{ product.featured_image | image_url: width: 400 }} 400w, {{ product.featured_image | image_url: width: 600 }} 600w"
+                sizes="(max-width: 767px) 45vw, (max-width: 1023px) 30vw, 22vw"
+                alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                loading="lazy"
+                width="{{ product.featured_image.width }}"
+                height="{{ product.featured_image.height }}"
+              >
+              {%- if product.images.size > 1 -%}
+                <img
+                  class="card-img-hover"
+                  src="{{ product.images[1] | image_url: width: 600 }}"
+                  srcset="{{ product.images[1] | image_url: width: 400 }} 400w, {{ product.images[1] | image_url: width: 600 }} 600w"
+                  sizes="(max-width: 767px) 45vw, (max-width: 1023px) 30vw, 22vw"
+                  alt=""
+                  loading="lazy"
+                  aria-hidden="true"
+                  width="{{ product.images[1].width }}"
+                  height="{{ product.images[1].height }}"
+                >
+              {%- endif -%}
+            {%- else -%}
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#f3f4f6;">
+                {{ 'image' | placeholder_svg_tag }}
+              </div>
+            {%- endif -%}
+
+            <div class="ann-plp-card-overlay" aria-hidden="true"></div>
+
+            {%- if on_sale -%}
+              <div class="ann-plp-sale-badge" aria-label="{{ discount_pct }}% off">
+                <span class="ann-plp-sale-badge-pct">{{ discount_pct }}%</span>
+                <span class="ann-plp-sale-badge-off">OFF</span>
+              </div>
+            {%- endif -%}
+
+            <div class="ann-plp-quick-actions" aria-hidden="true">
+              <button type="button" class="ann-plp-action-btn" onclick="annQuickViewFromEl(this)" aria-label="Quick view {{ product.title | escape }}">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="3" stroke="#000" stroke-width="1.5"/>
+                </svg>
+              </button>
+              <button class="ann-plp-action-btn ann-plp-wl-btn"
+                aria-label="Wishlist {{ product.title | escape }}"
+                data-product-id="{{ product.id }}"
+                data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                data-title="{{ product.title | escape }}"
+                data-vendor="{{ product.vendor | escape }}"
+                data-price="{{ product.price }}"
+                data-image="{% if product.featured_image %}{{ product.featured_image | image_url: width: 400 }}{% endif %}"
+                data-url="{{ product.url }}"
+              >
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <a href="{{ product.url }}" class="ann-plp-view-btn" aria-label="View {{ product.title | escape }}">View Product</a>
+
+            {%- comment -%} Promo badge — bottom-right corner (Figma 227:1481) {%- endcomment -%}
+            {%- assign plp_promo_badge = product.metafields.custom.promo_badge.value -%}
+            {%- unless plp_promo_badge -%}{%- assign plp_promo_badge = section.settings.badge_image -%}{%- endunless -%}
+            {%- if plp_promo_badge -%}
+              <img
+                src="{{ plp_promo_badge | image_url: width: 96 }}"
+                alt=""
+                class="ann-plp-promo-badge"
+                loading="lazy"
+                width="48"
+                height="48"
+                aria-hidden="true"
+              >
+            {%- endif -%}
+
+          </div>
+
+          <div class="ann-plp-card-info">
+            <p class="ann-plp-vendor">{{ product.vendor }}</p>
+            <p class="ann-plp-title">
+              <a href="{{ product.url }}" style="color:inherit;text-decoration:none;">{{ product.title }}</a>
+            </p>
+            <div class="ann-plp-price-row">
+              {%- if on_sale -%}
+                <span class="ann-plp-price-sale"><span class="ann-plp-price-currency-wrap"><span class="ann-plp-price-currency-box"><span class="ann-plp-price-currency-clip"><img src="{{ 'currency-aed.png' | asset_url }}" alt="" class="ann-plp-price-currency-img" aria-hidden="true" width="12" height="12"></span></span></span><span class="ann-plp-price-amount">{{ product.price | money_without_currency }}</span></span>
+                <span class="ann-plp-price-compare"><span class="ann-plp-price-currency-wrap"><span class="ann-plp-price-currency-box"><span class="ann-plp-price-currency-clip"><img src="{{ 'currency-aed.png' | asset_url }}" alt="" class="ann-plp-price-currency-img" aria-hidden="true" width="12" height="12"></span></span></span><span class="ann-plp-price-amount">{{ product.compare_at_price | money_without_currency }}</span></span>
+                <span class="ann-plp-price-pct">{{ discount_pct }}%</span>
+              {%- else -%}
+                <span class="ann-plp-price-regular"><span class="ann-plp-price-currency-wrap"><span class="ann-plp-price-currency-box"><span class="ann-plp-price-currency-clip"><img src="{{ 'currency-aed.png' | asset_url }}" alt="" class="ann-plp-price-currency-img" aria-hidden="true" width="12" height="12"></span></span></span><span class="ann-plp-price-amount">{{ product.price | money_without_currency }}</span></span>
+              {%- endif -%}
+            </div>
+          </div>
+
+        </div>
+      {%- else -%}
+        <p style="font-family:'Poppins',sans-serif;font-size:14px;color:#7c7c7c;grid-column:1/-1;padding:40px 0;text-align:center;">
+          No products found in this collection.
+        </p>
+      {%- endfor -%}
+
+    </div>
+  </div>
+
+  {%- comment -%} ── Pagination ── {%- endcomment -%}
+  {%- if paginate.pages > 1 -%}
+  <nav class="ann-plp-pagination" aria-label="Pagination">
+
+    {%- if paginate.previous -%}
+      <a class="ann-plp-page-prev is-active" href="{{ paginate.previous.url }}" aria-label="Previous page">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="transform:rotate(90deg)">
+          <path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Prev
+      </a>
+    {%- else -%}
+      <span class="ann-plp-page-prev" aria-disabled="true">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="transform:rotate(90deg)">
+          <path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Prev
+      </span>
+    {%- endif -%}
+
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link -%}
+        <a class="ann-plp-page-link" href="{{ part.url }}" aria-label="Page {{ part.title }}">{{ part.title }}</a>
+      {%- else -%}
+        {%- if part.title == paginate.current_page -%}
+          <span class="ann-plp-page-current" aria-current="page">{{ part.title }}</span>
+        {%- else -%}
+          <span class="ann-plp-page-link" aria-hidden="true">{{ part.title }}</span>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if paginate.next -%}
+      <a class="ann-plp-page-next" href="{{ paginate.next.url }}" aria-label="Next page">
+        Next
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="transform:rotate(-90deg)">
+          <path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    {%- else -%}
+      <span class="ann-plp-page-next is-disabled" aria-disabled="true">
+        Next
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="transform:rotate(-90deg)">
+          <path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    {%- endif -%}
+
+  </nav>
+  {%- endif -%}
+
+</div>
+
+{%- comment -%} ── Filter drawer ── {%- endcomment -%}
+<div class="ann-plp-drawer-overlay" id="ann-plp-drawer-overlay" onclick="annPlpCloseFilters()"></div>
+<aside class="ann-plp-drawer" id="ann-plp-drawer" aria-label="Filters">
+  <div class="ann-plp-drawer-header">
+    <h2 class="ann-plp-drawer-title">Filters</h2>
+    <button class="ann-plp-drawer-close" onclick="annPlpCloseFilters()" aria-label="Close filters">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M15 5L5 15M5 5l10 10" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="ann-plp-drawer-body">
+    {%- if collection.all_tags.size > 0 -%}
+      <div>
+        <p class="ann-plp-filter-group-title">Category</p>
+        <div class="ann-plp-filter-tags">
+          {%- for tag in collection.all_tags -%}
+            {%- assign tag_active = false -%}
+            {%- for active_tag in current_tags -%}
+              {%- if active_tag == tag -%}{%- assign tag_active = true -%}{%- endif -%}
+            {%- endfor -%}
+
+            {%- comment -%} If active: clicking removes this tag (go to base URL). If inactive: apply tag, preserve sort. {%- endcomment -%}
+            {%- assign tag_handle = tag | handle -%}
+            {%- if tag_active -%}
+              {%- assign tag_href = collection.url -%}
+            {%- else -%}
+              {%- assign tag_href = collection.url | append: '/' | append: tag_handle -%}
+            {%- endif -%}
+            {%- if sort_by != collection.default_sort_by -%}
+              {%- assign tag_href = tag_href | append: '?sort_by=' | append: sort_by -%}
+            {%- endif -%}
+
+            <a
+              class="ann-plp-tag-btn{% if tag_active %} is-active{% endif %}"
+              href="{{ tag_href }}"
+            >{{ tag }}</a>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- else -%}
+      <p style="font-family:'Poppins',sans-serif;font-size:14px;color:#7c7c7c;">No filters available for this collection.</p>
+    {%- endif -%}
+  </div>
+  <div class="ann-plp-drawer-footer">
+    {%- assign clear_href = collection.url -%}
+    {%- if sort_by != collection.default_sort_by -%}
+      {%- assign clear_href = clear_href | append: '?sort_by=' | append: sort_by -%}
+    {%- endif -%}
+    <a class="ann-plp-clear-btn" href="{{ clear_href }}">Clear All</a>
+  </div>
+</aside>
+
+{%- comment -%} ── Scroll to top button ── {%- endcomment -%}
+<button class="ann-plp-top-btn" id="ann-plp-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <path d="M10 15V5M5 10l5-5 5 5" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<script>
+(function() {
+  /* ── Filter drawer ── */
+  window.annPlpOpenFilters = function() {
+    document.getElementById('ann-plp-drawer').classList.add('is-open');
+    document.getElementById('ann-plp-drawer-overlay').classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    document.querySelectorAll('.ann-plp-bar').forEach(function(el) { el.style.zIndex = '1'; });
+  };
+  window.annPlpCloseFilters = function() {
+    document.getElementById('ann-plp-drawer').classList.remove('is-open');
+    document.getElementById('ann-plp-drawer-overlay').classList.remove('is-open');
+    document.body.style.overflow = '';
+    document.querySelectorAll('.ann-plp-bar').forEach(function(el) { el.style.zIndex = ''; });
+  };
+
+  /* ── Layout toggle (2-col ↔ 4-col) ── */
+  var _is2col = false;
+  window.annPlpToggleLayout = function(btn) {
+    var grid = document.getElementById('ann-plp-grid-{{ section.id }}');
+    if (!grid) return;
+    _is2col = !_is2col;
+    grid.style.gridTemplateColumns = _is2col ? 'repeat(2, 1fr)' : '';
+    btn.setAttribute('aria-pressed', _is2col ? 'true' : 'false');
+  };
+
+  /* ── Scroll to top visibility ── */
+  var topBtn = document.getElementById('ann-plp-top-btn');
+  if (topBtn) {
+    window.addEventListener('scroll', function() {
+      topBtn.classList.toggle('is-visible', window.scrollY > 400);
+    }, { passive: true });
+  }
+
+  // Track last visited collection so cart page "Continue Shopping" returns here
+  try { sessionStorage.setItem('ann_last_collection', window.location.pathname); } catch(e) {}
+
+  // ── Wishlist ──
+  var WL_KEY = 'ann_wishlist';
+  function plpWlGet() {
+    try { return JSON.parse(localStorage.getItem(WL_KEY) || '[]'); } catch(e) { return []; }
+  }
+  function plpWlSet(items) { localStorage.setItem(WL_KEY, JSON.stringify(items)); }
+
+  function plpSyncHearts() {
+    var wished = plpWlGet().map(function(i) { return i.productId; });
+    document.querySelectorAll('.ann-plp-wl-btn').forEach(function(btn) {
+      var pid = parseInt(btn.dataset.productId, 10);
+      var path = btn.querySelector('path');
+      if (path) path.setAttribute('fill', wished.indexOf(pid) >= 0 ? '#000' : 'none');
+    });
+  }
+  plpSyncHearts();
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('.ann-plp-wl-btn');
+    if (!btn) return;
+    var pid    = parseInt(btn.dataset.productId, 10);
+    var items  = plpWlGet();
+    var idx    = items.findIndex(function(i) { return i.productId === pid; });
+    var path   = btn.querySelector('path');
+    var inWishlist;
+    if (idx >= 0) {
+      items.splice(idx, 1);
+      plpWlSet(items);
+      if (path) path.setAttribute('fill', 'none');
+      inWishlist = false;
+    } else {
+      items.push({
+        productId:      pid,
+        variantId:      parseInt(btn.dataset.variantId, 10),
+        title:          btn.dataset.title || '',
+        vendor:         btn.dataset.vendor || '',
+        price:          parseInt(btn.dataset.price, 10) || 0,
+        compareAtPrice: 0,
+        image:          btn.dataset.image || null,
+        url:            btn.dataset.url || ''
+      });
+      plpWlSet(items);
+      if (path) path.setAttribute('fill', '#000');
+      inWishlist = true;
+    }
+    if (typeof window.annUpdateWlBadge === 'function') window.annUpdateWlBadge();
+    document.dispatchEvent(new CustomEvent('ann:wishlist:updated', { detail: { productId: pid, inWishlist: inWishlist } }));
+  });
+
+  document.addEventListener('ann:wishlist:updated', plpSyncHearts);
+})();
+</script>
+
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection Page",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image",
+      "label": "Promo Badge Image",
+      "info": "Optional 48×48px circular sticker shown at the bottom-right of every product image."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Category"
+        },
+        {
+          "type": "collection",
+          "id": "link_collection",
+          "label": "Link to Collection"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Custom URL (if no collection)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Page"
+    }
+  ]
+}
+{% endschema %}

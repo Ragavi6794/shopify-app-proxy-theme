@@ -1,0 +1,408 @@
+{%- comment -%}
+  Section : Annabelle Our Stores
+  Figma   : node 729:5655
+  Layout  : Breadcrumb → heading → 4 country accordion sections (each with store table)
+            Desktop : padding 0 200px | Mobile : padding 0 16px
+{%- endcomment -%}
+
+<style>
+  /* ── Scope reset ── */
+  #ann-stores-{{ section.id }} * { box-sizing: border-box; }
+  #ann-stores-{{ section.id }} a { text-decoration: none; color: inherit; }
+
+  /* ══════════════════════════════
+     BREADCRUMB
+  ══════════════════════════════ */
+  .ann-stores-breadcrumb {
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 20px;
+    width: 100%;
+  }
+  .ann-stores-breadcrumb a,
+  .ann-stores-breadcrumb span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .ann-stores-breadcrumb a { color: #000; }
+  .ann-stores-bc-sep {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .ann-stores-bc-current { color: #7c7c7c; }
+
+  /* ══════════════════════════════
+     PAGE BODY
+  ══════════════════════════════ */
+  .ann-stores-body {
+    padding: 60px 20px 80px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .ann-stores-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: normal;
+    text-align: center;
+    color: #000;
+    margin: 0 0 32px;
+    padding: 0;
+  }
+  .ann-stores-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 200px;
+  }
+
+  /* ══════════════════════════════
+     ACCORDION
+  ══════════════════════════════ */
+  .ann-stores-accordion {
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .ann-stores-accordion-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+    gap: 12px;
+  }
+  .ann-stores-accordion-btn:hover {
+    background: #fafafa;
+  }
+  .ann-stores-country-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: normal;
+    color: #000;
+  }
+  .ann-stores-chevron {
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+    display: flex;
+    align-items: center;
+  }
+  .ann-stores-accordion[data-open="true"] .ann-stores-chevron {
+    transform: rotate(180deg);
+  }
+  .ann-stores-accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .ann-stores-accordion[data-open="true"] .ann-stores-accordion-content {
+    /* height set by JS */
+  }
+
+  /* ══════════════════════════════
+     TABLE
+  ══════════════════════════════ */
+  .ann-stores-table-wrap {
+    overflow-x: auto;
+    padding: 0 0 12px;
+  }
+  .ann-stores-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+  }
+  .ann-stores-table thead tr {
+    background: #f2f2f2;
+  }
+  .ann-stores-table th {
+    font-weight: 500;
+    color: #000;
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid #d9d9d9;
+    white-space: nowrap;
+  }
+  .ann-stores-table th:not(:last-child) {
+    border-right: 1px solid #d9d9d9;
+  }
+  .ann-stores-table td {
+    font-weight: 300;
+    color: #000;
+    padding: 6px 12px;
+    border-bottom: 1px solid #d9d9d9;
+    line-height: 1.6;
+  }
+  .ann-stores-table td:not(:last-child) {
+    border-right: 1px solid #d9d9d9;
+  }
+  .ann-stores-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .ann-stores-table .ann-stores-phone {
+    white-space: nowrap;
+  }
+
+  /* ══════════════════════════════
+     MOBILE  (≤ 1023px)
+  ══════════════════════════════ */
+  @media (max-width: 1023px) {
+    .ann-stores-body {
+      padding: 0 0 40px;
+    }
+    .ann-stores-title {
+      font-size: 14px;
+      text-align: left;
+      margin: 0 0 16px;
+      padding: 16px 16px 0;
+    }
+    .ann-stores-inner {
+      padding: 12px 16px 0;
+      gap: 10px;
+    }
+    .ann-stores-country-name {
+      font-size: 14px;
+    }
+    .ann-stores-table {
+      font-size: 12px;
+    }
+    .ann-stores-table th,
+    .ann-stores-table td {
+      padding: 6px 8px;
+    }
+  }
+</style>
+
+<div id="ann-stores-{{ section.id }}">
+
+  {%- comment -%} ── Breadcrumb ── {%- endcomment -%}
+  <nav class="ann-stores-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">{{ section.settings.breadcrumb_home }}</a>
+    <span class="ann-stores-bc-sep" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 6l6 6-6 6" stroke="#7c7c7c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="ann-stores-bc-current">{{ section.settings.page_title }}</span>
+  </nav>
+
+  {%- comment -%} ── Main content ── {%- endcomment -%}
+  <div class="ann-stores-body">
+    <h1 class="ann-stores-title">{{ section.settings.page_title }}</h1>
+
+    <div class="ann-stores-inner">
+
+      {%- comment -%} ── UAE ── {%- endcomment -%}
+      <div class="ann-stores-accordion" data-open="true">
+        <button class="ann-stores-accordion-btn" onclick="annStoresToggle(this)" aria-expanded="true">
+          <span class="ann-stores-country-name">UAE</span>
+          <span class="ann-stores-chevron" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 7.5l5 5 5-5" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="ann-stores-accordion-content">
+          <div class="ann-stores-table-wrap">
+            <table class="ann-stores-table">
+              <thead>
+                <tr>
+                  <th>Store</th>
+                  <th>Location</th>
+                  <th>Landline Number</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Bawabat Al Sharq Mall</td><td>Abu Dhabi</td><td class="ann-stores-phone">+(971)25463584</td></tr>
+                <tr><td>Dalma Mall</td><td>Abu Dhabi</td><td class="ann-stores-phone">+(971)25468527</td></tr>
+                <tr><td>The Galleria Al Maryah Island</td><td>Abu Dhabi</td><td class="ann-stores-phone">+(971)24477346</td></tr>
+                <tr><td>Yas Mall</td><td>Abu Dhabi</td><td class="ann-stores-phone">+(971)26426658</td></tr>
+                <tr><td>Dubai Festival City</td><td>Dubai</td><td class="ann-stores-phone">+(971)45485437</td></tr>
+                <tr><td>Dubai Mall</td><td>Dubai</td><td class="ann-stores-phone">+(971)43314602</td></tr>
+                <tr><td>Emirates Coop-Al Twar 3</td><td>Dubai</td><td class="ann-stores-phone">+(971)42648494</td></tr>
+                <tr><td>Mirdif City Center</td><td>Dubai</td><td class="ann-stores-phone">+(971)42854483</td></tr>
+                <tr><td>Dubai Hills</td><td>Dubai</td><td class="ann-stores-phone">+(971)48839189</td></tr>
+                <tr><td>Sharjah Al Zahia</td><td>Sharjah</td><td class="ann-stores-phone">+(971)65462864</td></tr>
+                <tr><td>Sharjah Zero 6 Mall</td><td>Sharjah</td><td class="ann-stores-phone">+(971)65275298</td></tr>
+                <tr><td>City Centre Ajman</td><td>Ajman</td><td class="ann-stores-phone">+(971)65535348</td></tr>
+                <tr><td>Manar Mall</td><td>Ras Al Khaimah</td><td class="ann-stores-phone">+(971)72080139</td></tr>
+                <tr><td>Fujairah City Center</td><td>Fujairah</td><td class="ann-stores-phone">+(971)92430663</td></tr>
+                <tr><td>Bawadi Mall</td><td>Al Ain</td><td class="ann-stores-phone">+(971)37531491</td></tr>
+                <tr><td>Al Jimi Mall</td><td>Al Ain</td><td class="ann-stores-phone">+(971)37531125</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      {%- comment -%} ── Qatar ── {%- endcomment -%}
+      <div class="ann-stores-accordion" data-open="false">
+        <button class="ann-stores-accordion-btn" onclick="annStoresToggle(this)" aria-expanded="false">
+          <span class="ann-stores-country-name">Qatar</span>
+          <span class="ann-stores-chevron" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 7.5l5 5 5-5" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="ann-stores-accordion-content">
+          <div class="ann-stores-table-wrap">
+            <table class="ann-stores-table">
+              <thead>
+                <tr>
+                  <th>Store</th>
+                  <th>Location</th>
+                  <th>Landline Number</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Ezdan Mall-Al Wakrah</td><td>Qatar - Al Wakrah</td><td class="ann-stores-phone">+(974)44278443</td></tr>
+                <tr><td>Mall of Qatar</td><td>Qatar - Al Rayyan</td><td class="ann-stores-phone">+(974)44169189</td></tr>
+                <tr><td>Villaggio Mall</td><td>Qatar - Al Waab St</td><td class="ann-stores-phone">+(974)44678652</td></tr>
+                <tr><td>Doha Festival City</td><td>Qatar - Umm Salal</td><td class="ann-stores-phone">+(974)44811498</td></tr>
+                <tr><td>Landmark Mall</td><td>Qatar - Gharaffa</td><td class="ann-stores-phone">+(974)44881358</td></tr>
+                <tr><td>Vendome Mall</td><td>Qatar - Lusail</td><td class="ann-stores-phone">+(974)44814118</td></tr>
+                <tr><td>City Center Doha</td><td>Qatar - West Bay</td><td class="ann-stores-phone">+(974)44813415</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      {%- comment -%} ── Kuwait ── {%- endcomment -%}
+      <div class="ann-stores-accordion" data-open="false">
+        <button class="ann-stores-accordion-btn" onclick="annStoresToggle(this)" aria-expanded="false">
+          <span class="ann-stores-country-name">Kuwait</span>
+          <span class="ann-stores-chevron" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 7.5l5 5 5-5" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="ann-stores-accordion-content">
+          <div class="ann-stores-table-wrap">
+            <table class="ann-stores-table">
+              <thead>
+                <tr>
+                  <th>Store</th>
+                  <th>Location</th>
+                  <th>Landline Number</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>The Avenues Mall</td><td>Kuwait - Al-Rai</td><td class="ann-stores-phone">+(965)22201327</td></tr>
+                <tr><td>Al Aseema Mall</td><td>Kuwait - Sharq</td><td class="ann-stores-phone">+(965)90076115</td></tr>
+                <tr><td>Boulevard Mall</td><td>Kuwait - Salmiya</td><td class="ann-stores-phone">+(965)25762661</td></tr>
+                <tr><td>Sama Mall</td><td>Kuwait - Egaila</td><td class="ann-stores-phone">+(965)22251309</td></tr>
+                <tr><td>Gate Mall</td><td>Kuwait - Egaila</td><td class="ann-stores-phone">+(965)97666047</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      {%- comment -%} ── Saudi Arabia ── {%- endcomment -%}
+      <div class="ann-stores-accordion" data-open="false">
+        <button class="ann-stores-accordion-btn" onclick="annStoresToggle(this)" aria-expanded="false">
+          <span class="ann-stores-country-name">Saudi Arabia</span>
+          <span class="ann-stores-chevron" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 7.5l5 5 5-5" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="ann-stores-accordion-content">
+          <div class="ann-stores-table-wrap">
+            <table class="ann-stores-table">
+              <thead>
+                <tr>
+                  <th>Store</th>
+                  <th>Location</th>
+                  <th>Landline Number</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Riyadh Park Mall</td><td>Riyadh</td><td class="ann-stores-phone">+(966)552812435</td></tr>
+                <tr><td>Salaam Mall</td><td>Riyadh</td><td class="ann-stores-phone">+(966)597790358</td></tr>
+                <tr><td>Panorama Mall</td><td>Riyadh</td><td class="ann-stores-phone">+(966)535400562</td></tr>
+                <tr><td>Red Sea Mall</td><td>Jeddah</td><td class="ann-stores-phone">+(966)556147110</td></tr>
+                <tr><td>The Village</td><td>Jeddah</td><td class="ann-stores-phone">+(966)543411933</td></tr>
+                <tr><td>Mall of Arabia</td><td>Jeddah</td><td class="ann-stores-phone">+(966)582723099</td></tr>
+                <tr><td>Jouri Mall</td><td>Taif</td><td class="ann-stores-phone">+(966)559779227</td></tr>
+                <tr><td>Makkah Mall</td><td>Makkah</td><td class="ann-stores-phone">+(966)505771792</td></tr>
+                <tr><td>Nakheel</td><td>Dammam</td><td class="ann-stores-phone">+(966)552637904</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function annStoresToggle(btn) {
+    var item = btn.closest('.ann-stores-accordion');
+    var content = item.querySelector('.ann-stores-accordion-content');
+    var isOpen = item.dataset.open === 'true';
+    if (isOpen) {
+      content.style.maxHeight = '0';
+      item.dataset.open = 'false';
+      btn.setAttribute('aria-expanded', 'false');
+    } else {
+      content.style.maxHeight = content.scrollHeight + 'px';
+      item.dataset.open = 'true';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var openItems = document.querySelectorAll('#ann-stores-{{ section.id }} .ann-stores-accordion[data-open="true"]');
+    openItems.forEach(function (item) {
+      var content = item.querySelector('.ann-stores-accordion-content');
+      content.style.maxHeight = content.scrollHeight + 'px';
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Our Stores",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "page_title",
+      "label": "Page Title",
+      "default": "Our Stores"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_home",
+      "label": "Breadcrumb: Home Label",
+      "default": "Home"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Our Stores"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,67 @@
+{% if settings.share_cart_enabled %}
+  <div class="share-cart-wrap">
+    <button
+      type="button"
+      id="share-cart-btn"
+      class="share-cart-btn"
+      data-include-address="{{ settings.share_cart_include_address }}"
+    >
+      {{ 'share_cart.button' | t }}
+    </button>
+  </div>
+
+  {% render 'share-cart-modal' %}
+
+  <script>
+    window.SHARE_CART_I18N = {
+      emptyCart: {{ 'share_cart.empty_cart' | t | json }},
+      requiredFields: {{ 'share_cart.required_fields' | t | json }}
+    };
+  </script>
+  <script src="{{ 'share-cart.js' | asset_url }}" defer></script>
+{% endif %}
+
+{% stylesheet %}
+.share-cart-wrap {
+  margin-top: 12px;
+}
+
+.share-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 13px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: #008060;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.share-cart-btn:hover {
+  background: #006e52;
+}
+
+.share-cart-btn:focus-visible {
+  outline: 2px solid #004c39;
+  outline-offset: 2px;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Share Cart",
+  "tag": "section",
+  "class": "share-cart-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Share Cart"
+    }
+  ]
+}
+{% endschema %}

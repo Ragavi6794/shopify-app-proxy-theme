@@ -1,0 +1,110 @@
+.share-cart { margin: 1rem 0; }
+
+.share-cart__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  width: 100%;
+  min-height: 48px;
+  padding: .8rem 1.4rem;
+  border: 1px solid rgba(var(--color-foreground, 18 18 18), .3);
+  border-radius: var(--buttons-radius, 8px);
+  background: transparent;
+  color: rgb(var(--color-foreground, 18 18 18));
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.share-cart__cta:hover { background: rgba(var(--color-foreground, 18 18 18), .06); }
+.share-cart__cta:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--color-foreground, 18 18 18), .25); }
+.share-cart__icon { flex: 0 0 auto; }
+
+/* ---------- Modal ---------- */
+.sc-modal__overlay {
+  position: fixed; inset: 0; z-index: 99999;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, .5);
+  animation: sc-fade .18s ease;
+}
+.sc-modal {
+  width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
+  padding: 1.75rem;
+  background: #fff; color: #18181b;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+  animation: sc-pop .2s ease;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+@keyframes sc-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sc-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+
+.sc-modal h2 { margin: 0 0 4px; font-size: 19px; font-weight: 700; line-height: 1.3; color: #18181b; }
+.sc-modal .sc-sub { margin: 0 0 18px; font-size: 13px; color: #6b7280; line-height: 1.5; }
+.sc-close {
+  float: right; margin: -6px -6px 0 0;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; background: none; border-radius: 50%;
+  font-size: 22px; line-height: 1; color: #9ca3af; cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.sc-close:hover { color: #4b5563; background: #f3f4f6; }
+
+.sc-field { margin-bottom: 14px; }
+.sc-field label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: #1f2937; letter-spacing: .01em; }
+.sc-field input {
+  width: 100%; box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 14px; font-weight: 500; line-height: 1.4;
+  color: #18181b; background: #fff;
+  border: 1px solid #cbd1d8; border-radius: 8px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.sc-field input::placeholder { color: #9ca3af; font-weight: 400; }
+.sc-field input:focus { outline: none; border-color: #18181b; box-shadow: 0 0 0 3px rgba(0, 0, 0, .08); }
+/* Keep autofilled inputs white with dark text - Chrome tints them light blue otherwise */
+.sc-field input:-webkit-autofill,
+.sc-field input:-webkit-autofill:hover,
+.sc-field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #18181b;
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  box-shadow: 0 0 0 1000px #fff inset;
+  caret-color: #18181b;
+}
+.sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 420px) { .sc-grid { grid-template-columns: 1fr; } }
+
+.sc-btn {
+  width: 100%; margin-top: 8px;
+  min-height: 46px;
+  padding: 12px 16px;
+  font-size: 14px; font-weight: 600;
+  border: 0; border-radius: 8px; cursor: pointer;
+  transition: opacity .15s ease, background .15s ease;
+}
+.sc-btn--primary { background: #18181b; color: #fff; }
+.sc-btn--primary:hover { opacity: .9; }
+.sc-btn--primary:disabled { opacity: .5; cursor: default; }
+.sc-btn--ghost { background: #f3f4f6; color: #18181b; }
+.sc-btn--ghost:hover { background: #e5e7eb; }
+
+.sc-result { display: flex; gap: 8px; margin-top: 16px; }
+.sc-result input {
+  flex: 1; min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #d1d5db; border-radius: 8px;
+  background: #f9fafb; color: #374151;
+}
+.sc-result .sc-btn { width: auto; margin-top: 0; white-space: nowrap; }
+
+.sc-status { min-height: 18px; margin-top: 10px; font-size: 13px; color: #15803d; }
+.sc-status.sc-error { color: #b42318; }

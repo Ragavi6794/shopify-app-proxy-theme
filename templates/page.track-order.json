@@ -1,0 +1,39 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "annabelle-track-order": {
+      "type": "annabelle-track-order",
+      "disabled": true,
+      "settings": {
+        "form_action": ""
+      }
+    },
+    "1776680756a21d67e4": {
+      "type": "apps",
+      "blocks": {
+        "parcelwill_parcel_panel_app_tm7pMr": {
+          "type": "shopify://apps/parcelwill-parcel-panel/blocks/app/fc785c3f-90e0-4c98-a20c-7cde9ba5e4b5",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "parcelwill_parcel_panel_app_tm7pMr"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "annabelle-track-order",
+    "1776680756a21d67e4"
+  ]
+}

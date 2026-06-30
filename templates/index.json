@@ -1,0 +1,531 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Browse our latest products",
+            "heading_size": "h0"
+          }
+        },
+        "button": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Shop all",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "button"
+      ],
+      "disabled": true,
+      "settings": {
+        "image_overlay_opacity": 40,
+        "image_height": "large",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "collection": "all",
+        "products_to_show": 8,
+        "title": "Featured products",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 44,
+        "padding_bottom": 36
+      }
+    },
+    "annabelle_hero_banner_KXihDc": {
+      "type": "annabelle-hero-banner",
+      "blocks": {
+        "slide_BwCqAh": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Copy-of-Website1SADA_1_1.png",
+            "mobile_image": "shopify://shop_images/Copy-of-Website1SADA_1.png",
+            "overlay_line1": "Spring Summer",
+            "overlay_line2": "Collection",
+            "overlay_description": "keep it cozy, keep it trendy, this season's top picks are here!",
+            "heading": "Spring Summer Collection",
+            "link_collection": "trending-now",
+            "link": "shopify://collections/trending-now"
+          }
+        },
+        "slide_qKznjr": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Totedesktop_EN.avif",
+            "mobile_image": "shopify://shop_images/Tote_EN.avif",
+            "overlay_line1": "",
+            "overlay_line2": "",
+            "overlay_description": "",
+            "heading": "",
+            "link_collection": "trending-now",
+            "link": "shopify://collections/trending-now"
+          }
+        },
+        "slide_WwzcdQ": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Mixnmatch_EN.avif",
+            "mobile_image": "shopify://shop_images/Mixnmatch_EN_1.avif",
+            "overlay_line1": "",
+            "overlay_line2": "",
+            "overlay_description": "",
+            "heading": "",
+            "link_collection": "trending-now",
+            "link": "shopify://collections/trending-now"
+          }
+        },
+        "promo_panel_4A69cA": {
+          "type": "promo_panel",
+          "settings": {
+            "image": "shopify://shop_images/c1a6d37bc6124217a69bef2fdbff3953250aef0e.png",
+            "line1": "",
+            "line2": "",
+            "text_color": "#000000",
+            "text_position": "figma-right",
+            "link_collection": "lingerie",
+            "link": "shopify://collections/lingerie"
+          }
+        },
+        "promo_panel_Ngppnc": {
+          "type": "promo_panel",
+          "settings": {
+            "image": "shopify://shop_images/94e37218fc703d054394bba7a78184786c02cf4a.jpg",
+            "line1": "special",
+            "line2": "prices",
+            "text_color": "#000000",
+            "text_position": "figma-right",
+            "link_collection": "lingerie",
+            "link": "shopify://collections/lingerie"
+          }
+        }
+      },
+      "block_order": [
+        "slide_BwCqAh",
+        "slide_qKznjr",
+        "slide_WwzcdQ",
+        "promo_panel_4A69cA",
+        "promo_panel_Ngppnc"
+      ],
+      "disabled": true,
+      "name": "Annabelle Hero Banner",
+      "settings": {}
+    },
+    "annabelle_shop_by_category_TpbzwH": {
+      "type": "annabelle-shop-by-category",
+      "blocks": {
+        "category_tHy76X": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/ea44ee0d70a8716817e98dae345a336167db4f05.jpg",
+            "label": "Pyzamas",
+            "link": "shopify://collections/women"
+          }
+        },
+        "category_KPENnx": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/601966ecd30afc7666859aed26ab492a7843489b.jpg",
+            "label": "Mummy & Me",
+            "link": "shopify://collections/women"
+          }
+        },
+        "category_KLDUaD": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/fcd6dd06afb71637ab5730cea4b47beb3df17dca.png",
+            "label": "Dresses",
+            "link": "shopify://collections/women"
+          }
+        },
+        "category_yLAKTk": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/d16bb1f72ad8f21f8377b8ef6018d0e6859b21c6.png",
+            "label": "Mix & march",
+            "link": "shopify://collections/women"
+          }
+        },
+        "category_tYfrVX": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/7ccdcc0e295f0b882ae1cd02405d1208a359ca9b.png",
+            "label": "Lounge wear",
+            "link": ""
+          }
+        },
+        "category_UdcmfT": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/459248b5585ed903382cd3a5b246507680a1c044_1.png",
+            "label": "Lingerie",
+            "link": "shopify://collections/lingerie"
+          }
+        },
+        "category_bEm3pd": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/71799d84a326068c82e999daa6d932ae0e30f744.png",
+            "label": "Robes",
+            "link": "shopify://collections/trending-now"
+          }
+        },
+        "category_zYXEtC": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/14c1ba10952701fef1a2302afe3e759520f57f22.png",
+            "label": "Girls",
+            "link": "shopify://collections/lingerie"
+          }
+        },
+        "category_n3GFLn": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/a2c83cbe0545dfa707f50d266b48cff15a4b1c2a.png",
+            "label": "Mix & Match",
+            "link": "shopify://collections/lingerie"
+          }
+        },
+        "category_qwXTqq": {
+          "type": "category",
+          "settings": {
+            "label": "Lounge wear",
+            "link": ""
+          }
+        },
+        "category_bHPmJ4": {
+          "type": "category",
+          "settings": {
+            "label": "Lingerie",
+            "link": ""
+          }
+        },
+        "category_iBL7fw": {
+          "type": "category",
+          "settings": {
+            "label": "Robes",
+            "link": ""
+          }
+        },
+        "category_tWKtW6": {
+          "type": "category",
+          "settings": {
+            "label": "Girls",
+            "link": ""
+          }
+        },
+        "category_CcxKr4": {
+          "type": "category",
+          "settings": {
+            "label": "Boys",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_tHy76X",
+        "category_KPENnx",
+        "category_KLDUaD",
+        "category_yLAKTk",
+        "category_tYfrVX",
+        "category_UdcmfT",
+        "category_bEm3pd",
+        "category_zYXEtC",
+        "category_n3GFLn",
+        "category_qwXTqq",
+        "category_bHPmJ4",
+        "category_iBL7fw",
+        "category_tWKtW6",
+        "category_CcxKr4"
+      ],
+      "disabled": true,
+      "name": "Shop by Category",
+      "settings": {
+        "heading": "Shop by Category",
+        "see_all_label": "See All",
+        "see_all_collection": "",
+        "see_all_link": ""
+      }
+    },
+    "annabelle_feature_banner_mHETag": {
+      "type": "annabelle-feature-banner",
+      "disabled": true,
+      "name": "Feature Banner",
+      "settings": {
+        "image": "shopify://shop_images/0a8b16b8f6d71bfd0f1832235c2924fa200eacb8.jpg",
+        "link_collection": "",
+        "link": "shopify://collections/women",
+        "line1": "LOUNGE",
+        "line1_color": "#000000",
+        "line2": "in Style",
+        "line2_color": "#008c96"
+      }
+    },
+    "annabelle_trending_now_CUEr8z": {
+      "type": "annabelle-trending-now",
+      "disabled": true,
+      "name": "Trending Now",
+      "settings": {
+        "heading": "Trending Now",
+        "see_all_label": "See All",
+        "collection": "trending-now",
+        "products_count": 6
+      }
+    },
+    "annabelle_featured_ctas_ei7YD7": {
+      "type": "annabelle-featured-ctas",
+      "blocks": {
+        "promo_banner_qH3gLg": {
+          "type": "promo_banner",
+          "settings": {
+            "image": "shopify://shop_images/49a4d4c978ea81040f864260f2322d5fc7244ce0.jpg",
+            "line1": "CLEARANCE",
+            "line1_color": "#4c5456",
+            "line2": "Sale",
+            "line2_color": "#000000",
+            "text_position": "figma-left",
+            "link_collection": "",
+            "link": "shopify://collections/lingerie"
+          }
+        },
+        "promo_banner_DGCz7Q": {
+          "type": "promo_banner",
+          "settings": {
+            "image": "shopify://shop_images/4c339260dab0afe8435d0c8e7486ab611d18a47c.png",
+            "line1": "",
+            "line1_color": "#4c5456",
+            "line2": "",
+            "line2_color": "#000000",
+            "text_position": "figma-left",
+            "link_collection": "automated-collection",
+            "link": "shopify://collections/lingerie"
+          }
+        },
+        "discount_bar_F8Knyh": {
+          "type": "discount_bar",
+          "settings": {
+            "prefix": "GET EXTRA",
+            "percentage": "15%",
+            "suffix": "OFF",
+            "code_label": "CODE",
+            "code": "SUMMER15",
+            "pill_color": "#f7d9e1"
+          }
+        },
+        "discount_bar_G7dbLX": {
+          "type": "discount_bar",
+          "settings": {
+            "prefix": "GET EXTRA",
+            "percentage": "10%",
+            "suffix": "OFF",
+            "code_label": "CODE",
+            "code": "GET10",
+            "pill_color": "#f7d9e1"
+          }
+        }
+      },
+      "block_order": [
+        "promo_banner_qH3gLg",
+        "promo_banner_DGCz7Q",
+        "discount_bar_F8Knyh",
+        "discount_bar_G7dbLX"
+      ],
+      "disabled": true,
+      "name": "Featured CTAs",
+      "settings": {}
+    },
+    "annabelle_featured_collection_DEAW3P": {
+      "type": "annabelle-featured-collection",
+      "disabled": true,
+      "name": "Featured Collection",
+      "settings": {
+        "heading": "Lingerie",
+        "see_all_label": "See All",
+        "see_all_link": "",
+        "collection": "lingerie",
+        "products_count": 6
+      }
+    },
+    "annabelle_dual_promo_AezBzx": {
+      "type": "annabelle-dual-promo",
+      "blocks": {
+        "promo_panel_8epiwg": {
+          "type": "promo_panel",
+          "settings": {
+            "image": "shopify://shop_images/Dress_0104_EN_1.avif",
+            "link_collection": "women",
+            "link": "",
+            "panel_style": "bold_sans",
+            "line1": "",
+            "line2": "",
+            "text_color": "#ffffff",
+            "text_position": "center-left"
+          }
+        },
+        "promo_panel_P96RNW": {
+          "type": "promo_panel",
+          "settings": {
+            "image": "shopify://shop_images/Footwear_0104_EN.avif",
+            "link_collection": "trending-now",
+            "link": "",
+            "panel_style": "script_serif",
+            "line1": "",
+            "line2": "",
+            "text_color": "#3d2b1f",
+            "text_position": "center-right"
+          }
+        }
+      },
+      "block_order": [
+        "promo_panel_8epiwg",
+        "promo_panel_P96RNW"
+      ],
+      "disabled": true,
+      "name": "Dual Promo Banners",
+      "settings": {}
+    },
+    "shop_by_room_9hr3E4": {
+      "type": "shop-by-room",
+      "blocks": {
+        "hotspot_WnVWQk": {
+          "type": "hotspot",
+          "settings": {
+            "enabled": true,
+            "product": "2-salicylic-acid-anti-acne-face-serum",
+            "is_variant_specific": true,
+            "variant_id": "49569909506288",
+            "x_position": 42,
+            "y_position": 19,
+            "use_mobile_position": false,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "label": "",
+            "hotspot_color": "#ffffff"
+          }
+        },
+        "hotspot_V6bXqg": {
+          "type": "hotspot",
+          "settings": {
+            "enabled": true,
+            "product": "sofa",
+            "is_variant_specific": true,
+            "variant_id": "49831716225264",
+            "x_position": 50,
+            "y_position": 60,
+            "use_mobile_position": true,
+            "x_position_mobile": 50,
+            "y_position_mobile": 60,
+            "label": "",
+            "hotspot_color": "#ffffff"
+          }
+        },
+        "hotspot_mkQzfy": {
+          "type": "hotspot",
+          "settings": {
+            "enabled": true,
+            "product": "teapoy",
+            "is_variant_specific": true,
+            "variant_id": "49834844356848",
+            "x_position": 42,
+            "y_position": 80,
+            "use_mobile_position": true,
+            "x_position_mobile": 40,
+            "y_position_mobile": 80,
+            "label": "",
+            "hotspot_color": "#ffffff"
+          }
+        },
+        "hotspot_JdtAbr": {
+          "type": "hotspot",
+          "settings": {
+            "enabled": true,
+            "product": "chair",
+            "is_variant_specific": false,
+            "variant_id": "",
+            "x_position": 87,
+            "y_position": 76,
+            "use_mobile_position": true,
+            "x_position_mobile": 85,
+            "y_position_mobile": 80,
+            "label": "",
+            "hotspot_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_WnVWQk",
+        "hotspot_V6bXqg",
+        "hotspot_mkQzfy",
+        "hotspot_JdtAbr"
+      ],
+      "name": "Shop By Room",
+      "settings": {
+        "section_width": "full",
+        "title": "Shop The Room",
+        "room_image": "shopify://shop_images/Home_Page_DSK_1_4.webp",
+        "room_image_mobile": "shopify://shop_images/Home_Page_DSK_1_4.webp",
+        "hotspot_icon_style": "plus",
+        "show_shop_all": true,
+        "shop_all_label": "Shop Entire Room",
+        "custom_css": ""
+      }
+    }
+  },
+  "order": [
+    "image_banner",
+    "featured_collection",
+    "annabelle_hero_banner_KXihDc",
+    "annabelle_shop_by_category_TpbzwH",
+    "annabelle_feature_banner_mHETag",
+    "annabelle_trending_now_CUEr8z",
+    "annabelle_featured_ctas_ei7YD7",
+    "annabelle_featured_collection_DEAW3P",
+    "annabelle_dual_promo_AezBzx",
+    "shop_by_room_9hr3E4"
+  ]
+}

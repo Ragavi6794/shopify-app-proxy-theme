@@ -1,0 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "annabelle-payment": {
+      "type": "annabelle-payment",
+      "settings": {
+        "page_title": "Payment",
+        "breadcrumb_home": "Home",
+        "cards_label": "We accept the below payment cards:",
+        "body_text_1": "We take your security very seriously and have invested in the latest technology which encrypts information as it is sent to us.",
+        "body_text_2": "Credit and debit cards must be registered to the account address. Card details are checked and verified by a third party and goods are dispatched once authorisation has been obtained. Please also make sure that your payment card is set up by your card issuer for international payments."
+      }
+    }
+  },
+  "order": [
+    "annabelle-payment"
+  ]
+}

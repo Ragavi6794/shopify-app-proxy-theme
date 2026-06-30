@@ -1,0 +1,59 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-bar-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free shipping in uaE on all orders above 100 aed",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement-bar-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "color_scheme": "scheme-1",
+        "show_line_separator": true,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "annabelle-header": {
+      "type": "annabelle-header",
+      "settings": {
+        "whatsapp_number": "+971563980606",
+        "email_address": "customercare@annabelleme.com",
+        "announcement_text": "Free shipping in uaE on all orders above 100 aed",
+        "announcement_link": "",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "menu": "annabelle-menu",
+        "highlight_nav_item": "Last Chance",
+        "loyalty_page": "",
+        "wishlist_page": ""
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "annabelle-header"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "share-cart-backend",
+  "version": "1.0.0",
+  "description": "App Proxy backend for the Annabelle theme Share Cart feature (Scenario 2: token + encrypted address).",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "genkey": "node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

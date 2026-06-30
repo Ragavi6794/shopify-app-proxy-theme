@@ -1,0 +1,329 @@
+{%- comment -%}
+  Section : Annabelle Shop by Category
+  Figma   : node 227:1854
+  Layout  : Section heading + "See All" link  →  horizontally scrollable
+            category card strip (single row desktop, scroll on mobile/tablet)
+  Blocks  : "category" – one block per category card (image, label, link)
+{%- endcomment -%}
+
+<style>
+  /* ── Scope ── */
+  #annabelle-category-{{ section.id }} * { box-sizing: border-box; }
+
+  /* ── Section wrapper ── */
+  #annabelle-category-{{ section.id }} {
+    padding: 36px 20px 0;
+  }
+
+  /* ── Header row ── */
+  #annabelle-category-{{ section.id }} .cat-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;    /* gap-20 from Figma */
+  }
+  #annabelle-category-{{ section.id }} .cat-title {
+    flex: 1;
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 600;       /* SemiBold */
+    line-height: 1;
+    color: #000;
+    margin: 0;
+  }
+  #annabelle-category-{{ section.id }} .cat-see-all {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;       /* Medium */
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  #annabelle-category-{{ section.id }} .cat-see-all:hover {
+    opacity: 0.7;
+  }
+
+  /* ── Grid strip ── */
+  /* Desktop: all cards fit in one row (9 × 137.78px + 8 × 20px = 1400px)
+     Mobile/Tablet: horizontal scroll with fixed card size               */
+  #annabelle-category-{{ section.id }} .cat-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    /* hide scrollbar but keep scroll */
+    scrollbar-width: none;
+    padding-bottom: 4px;    /* prevent card shadow clipping */
+  }
+  #annabelle-category-{{ section.id }} .cat-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* On large screens: wrap naturally — all 9 cards sit in one row */
+  @media (min-width: 1400px) {
+    #annabelle-category-{{ section.id }} .cat-grid {
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
+  }
+
+  /* ── Category card ── */
+  #annabelle-category-{{ section.id }} .cat-card {
+    flex: 0 0 120px;         /* mobile default */
+    height: 185px;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  @media (min-width: 640px) {
+    #annabelle-category-{{ section.id }} .cat-card {
+      flex: 0 0 130px;
+      height: 200px;
+    }
+  }
+  @media (min-width: 1024px) {
+    #annabelle-category-{{ section.id }} .cat-card {
+      flex: 0 0 137.778px;   /* Figma exact */
+      height: 213.256px;
+    }
+  }
+
+  /* ── Cards grow proportionally beyond 1440px ── */
+  @media (min-width: 1440px) {
+    #annabelle-category-{{ section.id }} .cat-card {
+      flex: 1 1 137.778px;
+      height: auto;
+      aspect-ratio: 137.778 / 213.256;
+    }
+  }
+
+  /* ── Card image layers ── */
+  #annabelle-category-{{ section.id }} .cat-card .card-bg {
+    position: absolute;
+    inset: 0;
+    background: #d9d9d9;    /* Figma placeholder colour */
+    border-radius: 4px;
+  }
+  #annabelle-category-{{ section.id }} .cat-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+  #annabelle-category-{{ section.id }} .cat-card:hover img {
+    transform: scale(1.06);
+  }
+  #annabelle-category-{{ section.id }} .cat-card .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.20);   /* Figma exact */
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  /* ── Card label ── */
+  #annabelle-category-{{ section.id }} .cat-card .cat-label {
+    position: relative;
+    z-index: 1;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 700;       /* Bold */
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    padding-bottom: 16px;   /* Figma: py-16 → label at bottom */
+    line-height: 1;
+    margin: 0;
+    pointer-events: none;
+  }
+  @media (max-width: 639px) {
+    #annabelle-category-{{ section.id }} .cat-card .cat-label {
+      font-size: 14px;
+      padding-bottom: 12px;
+    }
+  }
+
+  /* ── Placeholder card (no image) ── */
+  #annabelle-category-{{ section.id }} .cat-card .placeholder-box {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    background: #f3f4f6;
+    border-radius: 4px;
+  }
+</style>
+
+<section id="annabelle-category-{{ section.id }}" aria-label="Shop by category">
+
+  {%- comment -%} ── HEADER ROW ── {%- endcomment -%}
+  {%- assign cat_blocks = section.blocks | where: 'type', 'category' -%}
+
+  {%- assign see_all_coll = section.settings.see_all_collection -%}
+  {%- if see_all_coll != blank -%}
+    {%- assign see_all_url = '/collections/' | append: see_all_coll.handle -%}
+  {%- elsif section.settings.see_all_link != blank -%}
+    {%- assign see_all_url = section.settings.see_all_link -%}
+  {%- else -%}
+    {%- assign see_all_url = '/collections/all' -%}
+  {%- endif -%}
+
+  <div class="cat-header">
+    <h2 class="cat-title">{{ section.settings.heading }}</h2>
+
+    {%- comment -%}
+      "See All" appears automatically only when category blocks exceed 9.
+      Priority: collection picker → custom URL → /collections/all
+    {%- endcomment -%}
+    {%- if cat_blocks.size > 9 -%}
+      <a
+        href="{{ see_all_url }}"
+        class="cat-see-all"
+        aria-label="See all categories"
+      >
+        {{ section.settings.see_all_label }}
+      </a>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} ── CATEGORY CARDS (max 9 shown) ── {%- endcomment -%}
+  {%- if cat_blocks.size > 0 -%}
+    <div class="cat-grid" role="list" aria-label="Category list">
+
+      {%- for block in cat_blocks limit: 9 -%}
+        <a
+          class="cat-card"
+          href="{{ block.settings.link | default: '#' }}"
+          role="listitem"
+          aria-label="{{ block.settings.label }}"
+          {{ block.shopify_attributes }}
+        >
+          {%- comment -%} Base background colour {%- endcomment -%}
+          <div class="card-bg" aria-hidden="true"></div>
+
+          {%- comment -%} Photo {%- endcomment -%}
+          {%- if block.settings.image != blank -%}
+            {%- assign c_img = block.settings.image -%}
+            <img
+              src="{{ c_img | image_url: width: 300 }}"
+              srcset="
+                {{ c_img | image_url: width: 200 }} 200w,
+                {{ c_img | image_url: width: 300 }} 300w
+              "
+              sizes="138px"
+              alt="{{ c_img.alt | default: block.settings.label | escape }}"
+              loading="lazy"
+              width="{{ c_img.width }}"
+              height="{{ c_img.height }}"
+            >
+          {%- else -%}
+            <div class="placeholder-box" aria-hidden="true">No image</div>
+          {%- endif -%}
+
+          {%- comment -%} Dark tint overlay {%- endcomment -%}
+          <div class="card-overlay" aria-hidden="true"></div>
+
+          {%- comment -%} Label {%- endcomment -%}
+          {%- if block.settings.label != blank -%}
+            <p class="cat-label">{{ block.settings.label }}</p>
+          {%- endif -%}
+
+        </a>
+      {%- endfor -%}
+
+    </div>
+  {%- endif -%}
+
+</section>
+
+
+{% schema %}
+{
+  "name": "Shop by Category",
+  "tag": "section",
+  "class": "annabelle-category-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "text",
+      "id": "see_all_label",
+      "label": "\"See All\" link text",
+      "default": "See All"
+    },
+    {
+      "type": "collection",
+      "id": "see_all_collection",
+      "label": "\"See All\" collection"
+    },
+    {
+      "type": "url",
+      "id": "see_all_link",
+      "label": "\"See All\" custom URL (fallback if no collection)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Category name",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by Category",
+      "blocks": [
+        { "type": "category", "settings": { "label": "Pyjamas" } },
+        { "type": "category", "settings": { "label": "Mummy & Me" } },
+        { "type": "category", "settings": { "label": "Dresses" } },
+        { "type": "category", "settings": { "label": "Mix & Match" } },
+        { "type": "category", "settings": { "label": "Lounge wear" } },
+        { "type": "category", "settings": { "label": "Lingerie" } },
+        { "type": "category", "settings": { "label": "Robes" } },
+        { "type": "category", "settings": { "label": "Girls" } },
+        { "type": "category", "settings": { "label": "Boys" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

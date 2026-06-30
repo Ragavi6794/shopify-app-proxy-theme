@@ -1,0 +1,402 @@
+{{- 'shop-by-room.css' | asset_url | stylesheet_tag -}}
+
+{%- if section.settings.custom_css != blank -%}
+  <style>
+    #shopify-section-{{ section.id }} { {{ section.settings.custom_css }} }
+  </style>
+{%- endif -%}
+
+{%- liquid
+  assign section_id  = section.id
+  assign sec_title   = section.settings.title
+  assign show_cta    = section.settings.show_shop_all
+  assign cta_label   = section.settings.shop_all_label | default: 'Shop Entire Room'
+  assign room_image  = section.settings.room_image
+  assign room_image_m = section.settings.room_image_mobile
+-%}
+
+<section
+  class="sbr-section"
+  data-sbr-section
+  id="shopify-section-sbr-{{ section_id }}"
+  aria-label="{{ sec_title | default: 'Shop By Room' | escape }}"
+>
+  <div class="sbr-section__inner{% if section.settings.section_width == 'full' %} sbr-section__inner--full{% endif %}">
+
+    {%- if sec_title != blank or show_cta -%}
+      <div class="sbr-section__header">
+        {%- if sec_title != blank -%}
+          <h2 class="sbr-section__title">{{ sec_title | escape }}</h2>
+        {%- endif -%}
+
+        {%- if show_cta -%}
+          <div class="sbr-shop-all-wrap">
+            <button
+              class="sbr-shop-all-btn"
+              type="button"
+              data-sbr-shop-all
+              aria-label="{{ cta_label | escape }}"
+            >
+              <span class="sbr-spinner" aria-hidden="true"></span>
+              {{- cta_label | escape -}}
+            </button>
+            <p
+              class="sbr-shop-all-status"
+              data-sbr-shop-all-status
+              aria-live="assertive"
+              aria-atomic="true"
+            ></p>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if room_image != blank -%}
+
+      <div
+        class="sbr-room-wrapper"
+        aria-label="{{ room_image.alt | default: sec_title | default: 'Shop the room' | escape }}"
+      >
+
+        {%- assign img_widths = '375,550,750,1100,1500,1780' -%}
+        {%- assign img_sizes  = '(max-width: 750px) 100vw, 100vw' -%}
+        {%- assign img_alt    = room_image.alt | default: sec_title | default: 'Shop the room' | escape -%}
+
+        {%- if room_image_m != blank -%}
+          <picture>
+            <source
+              media="(max-width: 750px)"
+              srcset="
+                {{- room_image_m | image_url: width: 375 }} 375w,
+                {{- room_image_m | image_url: width: 550 }} 550w,
+                {{- room_image_m | image_url: width: 750 }} 750w
+              "
+              sizes="100vw"
+            >
+            {{ room_image | image_url: width: 1780 | image_tag: loading: 'eager', fetchpriority: 'high', widths: img_widths, sizes: img_sizes, alt: img_alt, class: 'sbr-room-img' }}
+          </picture>
+        {%- else -%}
+          {{ room_image | image_url: width: 1780 | image_tag: loading: 'eager', fetchpriority: 'high', widths: img_widths, sizes: img_sizes, alt: img_alt, class: 'sbr-room-img' }}
+        {%- endif -%}
+
+        {%- assign icon_style = section.settings.hotspot_icon_style | default: 'plus' -%}
+
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'hotspot' -%}{%- continue -%}{%- endif -%}
+          {%- unless block.settings.enabled -%}{%- continue -%}{%- endunless -%}
+          {%- assign b_product = block.settings.product -%}
+          {%- if b_product == blank -%}{%- continue -%}{%- endif -%}
+
+          {%- assign b_color = block.settings.hotspot_color | default: '#ffffff' -%}
+          {%- if b_color == blank -%}{%- assign b_color = '#ffffff' -%}{%- endif -%}
+          {%- assign b_x = block.settings.x_position | default: 50 -%}
+          {%- assign b_y = block.settings.y_position | default: 50 -%}
+          {%- if block.settings.use_mobile_position -%}
+            {%- assign b_x_m = block.settings.x_position_mobile -%}
+            {%- assign b_y_m = block.settings.y_position_mobile -%}
+          {%- else -%}
+            {%- assign b_x_m = b_x -%}
+            {%- assign b_y_m = b_y -%}
+          {%- endif -%}
+
+          {%- capture b_vars_arr -%}
+            {%- for v in b_product.variants -%}
+              {%- unless forloop.first -%},{%- endunless -%}
+              {"id":{{ v.id }},"title":{{ v.title | json }},"available":{{ v.available }},"price":{{ v.price }},"compare_at_price":{{ v.compare_at_price | default: 0 }},"sku":{{ v.sku | json }},"option1":{{ v.option1 | json }},"option2":{{ v.option2 | json }},"option3":{{ v.option3 | json }},"featured_image":{% if v.featured_image %}{"src":{{ v.featured_image | image_url: width: 600 | json }},"alt":{{ v.featured_image.alt | default: '' | json }}}{% else %}null{% endif %}}
+            {%- endfor -%}
+          {%- endcapture -%}
+
+          {%- capture b_imgs_arr -%}
+            {%- for img in b_product.images -%}
+              {%- unless forloop.first -%},{%- endunless -%}
+              {"src":{{ img | image_url: width: 800 | json }},"alt":{{ img.alt | default: '' | json }}}
+            {%- endfor -%}
+          {%- endcapture -%}
+
+          {%- capture b_product_json -%}
+            {"id":{{ b_product.id }},"handle":{{ b_product.handle | json }},"title":{{ b_product.title | json }},"url":{{ b_product.url | json }},"vendor":{{ b_product.vendor | json }},"options":{{ b_product.options | json }},"variants":[{{ b_vars_arr | strip }}],"images":[{{ b_imgs_arr | strip }}],"featured_image":{{ b_product.featured_image | image_url: width: 800 | json }}}
+          {%- endcapture -%}
+          <button
+            class="sbr-hotspot sbr-hotspot--{{ icon_style }}"
+            type="button"
+            style="left:{{ b_x }}%; top:{{ b_y }}%; --sbr-hotspot-color:{{ b_color }};"
+            data-sbr-hotspot
+            data-x-desktop="{{ b_x }}"
+            data-y-desktop="{{ b_y }}"
+            data-x-mobile="{{ b_x_m }}"
+            data-y-mobile="{{ b_y_m }}"
+            data-product-handle="{{ b_product.handle }}"
+            data-product-json="{{ b_product_json | strip | escape }}"
+            data-variant-specific="{{ block.settings.is_variant_specific }}"
+            data-variant-id="{{ block.settings.variant_id | strip | default: '' }}"
+            aria-label="View {{ b_product.title | escape }}{% if block.settings.label != blank %} -- {{ block.settings.label | escape }}{% endif %}"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            {{ block.shopify_attributes }}
+          >
+            <span class="sbr-hotspot__pulse" aria-hidden="true"></span>
+            <span class="sbr-hotspot__dot" aria-hidden="true">
+              {%- if icon_style == 'dot' -%}
+                {%- comment -%}Dot: filled circle — no inner SVG needed, styled via CSS{%- endcomment -%}
+              {%- elsif icon_style == 'plus' -%}
+                <svg class="sbr-hotspot__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              {%- elsif icon_style == 'tag' -%}
+                <svg class="sbr-hotspot__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                  <line x1="7" y1="7" x2="7.01" y2="7"/>
+                </svg>
+              {%- elsif icon_style == 'bag' -%}
+                <svg class="sbr-hotspot__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+              {%- endif -%}
+            </span>
+            {%- if block.settings.label != blank -%}
+              <span class="sbr-hotspot__tip" aria-hidden="true">{{ block.settings.label | escape }}</span>
+            {%- endif -%}
+          </button>
+
+        {%- endfor -%}
+
+      </div>
+
+    {%- else -%}
+
+      {%- if request.design_mode -%}
+        <div class="sbr-placeholder" role="img" aria-label="Room image placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.2" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="2"/>
+            <path d="M2 16l5-5 4 4 3-3 5 5"/>
+            <circle cx="15" cy="8" r="2"/>
+          </svg>
+          <p>Upload a room image to get started</p>
+        </div>
+      {%- endif -%}
+
+    {%- endif -%}
+
+
+  </div>
+</section>
+
+{%- unless sbr_modal_rendered -%}
+  {%- assign sbr_modal_rendered = true -%}
+  <script>
+    window.SBR_MONEY_FORMAT = {{ shop.money_format | json }};
+    window.SBR_I18N = {
+      addToCart:  {{ 'products.product.add_to_cart' | t | json }},
+      soldOut:    {{ 'products.product.sold_out'    | t | json }},
+      close:      {{ 'accessibility.close' | t | json }}
+    };
+  </script>
+  <script src="{{ 'shop-by-room.js' | asset_url }}" defer></script>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Shop By Room",
+  "tag": "section",
+  "class": "shopify-section-sbr",
+  "settings": [
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "options": [
+        { "value": "container", "label": "Container (page width)" },
+        { "value": "full",      "label": "Full width" }
+      ],
+      "default": "container"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section heading",
+      "default": "Shop The Room"
+    },
+    {
+      "type": "header",
+      "content": "Room Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "room_image",
+      "label": "Room image (desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "room_image_mobile",
+      "label": "Room image (mobile)",
+      "info": "Optional. Falls back to desktop image when empty."
+    },
+    {
+      "type": "header",
+      "content": "Hotspots"
+    },
+    {
+      "type": "select",
+      "id": "hotspot_icon_style",
+      "label": "Hotspot icon style",
+      "options": [
+        { "value": "dot",  "label": "Dot"  },
+        { "value": "plus", "label": "Plus" },
+        { "value": "tag",  "label": "Tag"  },
+        { "value": "bag",  "label": "Bag"  }
+      ],
+      "default": "plus"
+    },
+    {
+      "type": "header",
+      "content": "Shop Entire Room"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shop_all",
+      "label": "Show 'Shop Entire Room' button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shop_all_label",
+      "label": "Button label",
+      "default": "Shop Entire Room"
+    },
+    {
+      "type": "header",
+      "content": "Custom CSS"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "Custom CSS",
+      "info": "CSS applied inside this section only."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Hotspot",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enabled",
+          "label": "Enable hotspot",
+          "default": true
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "header",
+          "content": "Variant"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_variant_specific",
+          "label": "Is Variant Specific?",
+          "default": false,
+          "info": "Enable to manually specify a variant for this hotspot."
+        },
+        {
+          "type": "text",
+          "id": "variant_id",
+          "label": "Variant ID",
+          "info": "Only used when Is Variant Specific is enabled. Shopify Admin → Products → click product → click variant → copy the number at the end of the URL."
+        },
+        {
+        "type": "header",
+        "content": "Desktop Position",
+        "info": "Hotspot position on screens above 750px"
+        },
+        {
+          "type": "range",
+          "id": "x_position",
+          "label": "X position (left -> right)",
+          "info": "0 = left edge, 100 = right edge",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y_position",
+          "label": "Y position (top -> bottom)",
+          "info": "0 = top edge, 100 = bottom edge",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "header",
+          "content": "Mobile Position",
+          "info": "Override hotspot position on screens 750px and below."
+        },
+        {
+          "type": "checkbox",
+          "id": "use_mobile_position",
+          "label": "Use separate mobile position",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "x_position_mobile",
+          "label": "Mobile X position (left -> right)",
+          "info": "0 = left edge, 100 = right edge",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y_position_mobile",
+          "label": "Mobile Y position (top -> bottom)",
+          "info": "0 = top edge, 100 = bottom edge",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Tooltip label",
+          "info": "Short label shown on hover (optional)."
+        },
+        {
+          "type": "color",
+          "id": "hotspot_color",
+          "label": "Hotspot colour",
+          "default": "#ffffff"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop By Room",
+      "blocks": [
+        { "type": "hotspot", "settings": { "x_position": 28, "y_position": 42 } },
+        { "type": "hotspot", "settings": { "x_position": 62, "y_position": 58 } },
+        { "type": "hotspot", "settings": { "x_position": 75, "y_position": 35 } }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "enabled_on": {
+    "templates": ["*"]
+  }
+}
+{% endschema %}

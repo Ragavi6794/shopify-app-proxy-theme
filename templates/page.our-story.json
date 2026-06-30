@@ -1,0 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "annabelle-our-story": {
+      "type": "annabelle-our-story",
+      "settings": {
+        "page_title": "Our Story",
+        "breadcrumb_home": "Home",
+        "hero_image": "shopify://shop_images/e6d9525f8cb91516cf12d61df840b6d7185473b7.png",
+        "intro_text": "As keen travellers in the Middle East, Aman and Rajan Gill were quick to identify a gap in the market and a need for quality nightwear and loungewear at affordable prices for both ladies and children.\n\nCurrently, Annabelle has 32 stores across the Gulf region and is increasing its presence globally through its e-commerce platform Annabelleme.com from which it serves its loyal customer base from across the globe.",
+        "award_image": "shopify://shop_images/52a7987fcfa880ad344e5df4f298523b4840b7fa.png",
+        "award_heading": "Award Winning Disney Fashion",
+        "award_text": "Annabelle is an award-winning brand and in a testament to our creativity and quality of Disney clothing, Annabelle was awarded best retailer in 2013 at the Walt Disney Licensee meeting, out of hundreds of other licensees and retailers.\n\nFashion design has always been at the heart and core of the Annabelle business. We are committed to continuously enhance the consumer experience through design and innovation."
+      }
+    }
+  },
+  "order": [
+    "annabelle-our-story"
+  ]
+}

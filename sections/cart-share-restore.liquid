@@ -1,0 +1,20 @@
+<script>
+  window.SHARE_CART_I18N = {
+    invalid: {{ 'share_cart.invalid' | t | json }},
+    expired: {{ 'share_cart.expired' | t | json }},
+    error: {{ 'share_cart.error' | t | json }},
+    partial: {{ 'share_cart.partial_restore' | t | json }},
+    none_available: {{ 'share_cart.none_available' | t | json }},
+    address_title: {{ 'share_cart.address_title' | t | json }},
+    continue_to_cart: {{ 'share_cart.continue_to_cart' | t | json }}
+  };
+</script>
+<script src="{{ 'share-cart-restore.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Cart Share Restore",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

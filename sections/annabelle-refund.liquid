@@ -1,0 +1,317 @@
+{%- comment -%}
+  Section : Annabelle Refund and Return Policy
+  Figma   : node 985:9694
+  Layout  : Breadcrumb → heading → body (two bullet-list blocks) → "Refund procedure" sub-section
+            Desktop : padding 0 200px | Mobile : padding 0 16px
+{%- endcomment -%}
+
+<style>
+  /* ── Scope reset ── */
+  #ann-refund-{{ section.id }} * { box-sizing: border-box; }
+  #ann-refund-{{ section.id }} a { text-decoration: none; color: inherit; }
+
+  /* ══════════════════════════════
+     BREADCRUMB
+  ══════════════════════════════ */
+  .ann-refund-breadcrumb {
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 20px;
+    width: 100%;
+  }
+  .ann-refund-breadcrumb a,
+  .ann-refund-breadcrumb span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .ann-refund-breadcrumb a { color: #000; }
+  .ann-refund-bc-sep {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .ann-refund-bc-current { color: #7c7c7c; }
+
+  /* ══════════════════════════════
+     PAGE BODY
+  ══════════════════════════════ */
+  .ann-refund-body {
+    padding: 60px 20px 80px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .ann-refund-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: normal;
+    text-align: center;
+    color: #000;
+    margin: 0 0 20px;
+    padding: 0;
+  }
+  .ann-refund-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 200px;
+  }
+
+  /* ══════════════════════════════
+     CONTENT TYPOGRAPHY
+  ══════════════════════════════ */
+  .ann-refund-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #000;
+    margin: 0;
+    white-space: pre-wrap;
+  }
+  .ann-refund-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ann-refund-list li {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #000;
+  }
+  .ann-refund-subheading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: normal;
+    color: #000;
+    margin: 4px 0 0;
+    padding: 0;
+  }
+  .ann-refund-contact {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #000;
+    margin: 0;
+  }
+  .ann-refund-contact a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  /* ══════════════════════════════
+     MOBILE  (≤ 1023px)
+  ══════════════════════════════ */
+  @media (max-width: 1023px) {
+    .ann-refund-body {
+      padding: 0 0 40px;
+    }
+    .ann-refund-title {
+      font-size: 14px;
+      text-align: left;
+      margin: 0;
+      padding: 16px 16px 0;
+    }
+    .ann-refund-inner {
+      padding: 12px 16px 0;
+      gap: 12px;
+    }
+    .ann-refund-text,
+    .ann-refund-list li,
+    .ann-refund-contact {
+      font-size: 12px;
+    }
+    .ann-refund-subheading {
+      font-size: 16px;
+    }
+  }
+</style>
+
+<div id="ann-refund-{{ section.id }}">
+
+  {%- comment -%} ── Breadcrumb ── {%- endcomment -%}
+  <nav class="ann-refund-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">{{ section.settings.breadcrumb_home | default: 'Home' }}</a>
+    <span class="ann-refund-bc-sep" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 6l6 6-6 6" stroke="#7c7c7c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="ann-refund-bc-current">{{ section.settings.page_title | default: 'Refund and Return Policy' }}</span>
+  </nav>
+
+  {%- comment -%} ── Main content ── {%- endcomment -%}
+  <div class="ann-refund-body">
+    <h1 class="ann-refund-title">{{ section.settings.page_title | default: 'Refund and Return Policy' }}</h1>
+
+    <div class="ann-refund-inner">
+
+      {%- comment -%} ── Intro paragraph ── {%- endcomment -%}
+      <p class="ann-refund-text">{{ section.settings.intro_text }}</p>
+
+      {%- comment -%} ── Full refund block ── {%- endcomment -%}
+      <p class="ann-refund-text">{{ section.settings.full_refund_text }}</p>
+      <ul class="ann-refund-list">
+        <li>{{ section.settings.fr_li1 }}</li>
+        <li>{{ section.settings.fr_li2 }}</li>
+        <li>{{ section.settings.fr_li3 }}</li>
+        {%- if section.settings.fr_li4 != blank -%}
+          <li>{{ section.settings.fr_li4 }}</li>
+        {%- endif -%}
+      </ul>
+
+      {%- comment -%} ── Change of mind block ── {%- endcomment -%}
+      <p class="ann-refund-text">{{ section.settings.change_mind_text }}</p>
+      <ul class="ann-refund-list">
+        <li>{{ section.settings.cm_li1 }}</li>
+        <li>{{ section.settings.cm_li2 }}</li>
+        <li>{{ section.settings.cm_li3 }}</li>
+      </ul>
+
+      {%- comment -%} ── Shipping note ── {%- endcomment -%}
+      <p class="ann-refund-text">{{ section.settings.shipping_note }}</p>
+
+      {%- comment -%} ── Refund procedure sub-section ── {%- endcomment -%}
+      <h2 class="ann-refund-subheading">{{ section.settings.procedure_heading | default: 'Refund procedure/timescale' }}</h2>
+      <p class="ann-refund-text">{{ section.settings.procedure_text }}</p>
+      <p class="ann-refund-contact">
+        Please contact
+        <a href="mailto:{{ section.settings.contact_email | default: 'customercare@annabelleme.com' }}">{{ section.settings.contact_email | default: 'customercare@annabelleme.com' }}</a>
+        for any return related enquiries or alternatively WhatsApp or call us on
+        <a href="tel:{{ section.settings.contact_phone | default: '+971563980606' }}">{{ section.settings.contact_phone | default: '+971 56 398 0606' }}</a>.
+      </p>
+
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Refund & Returns",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "page_title",
+      "label": "Page Title",
+      "default": "Refund and Return Policy"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_home",
+      "label": "Breadcrumb: Home Label",
+      "default": "Home"
+    },
+    {
+      "type": "textarea",
+      "id": "intro_text",
+      "label": "Intro Paragraph",
+      "default": "If you have received a wrong product that is not as per described on our website or if the product is damaged"
+    },
+    {
+      "type": "textarea",
+      "id": "full_refund_text",
+      "label": "Full Refund – Intro Text",
+      "default": "We will offer a full refund including delivery charges and collections charges as long as the following conditions are met:"
+    },
+    {
+      "type": "text",
+      "id": "fr_li1",
+      "label": "Full Refund – List item 1",
+      "default": "Product is unused, in it's original unbroken packaging and includes all the tags."
+    },
+    {
+      "type": "text",
+      "id": "fr_li2",
+      "label": "Full Refund – List item 2",
+      "default": "Product is returned within 7 days from the date of delivery."
+    },
+    {
+      "type": "text",
+      "id": "fr_li3",
+      "label": "Full Refund – List item 3",
+      "default": "Product is returned with its original receipt which was included in the delivery."
+    },
+    {
+      "type": "text",
+      "id": "fr_li4",
+      "label": "Full Refund – List item 4 (optional)",
+      "default": "If you would like to return the products if you simply change your mind"
+    },
+    {
+      "type": "textarea",
+      "id": "change_mind_text",
+      "label": "Change of Mind – Intro Text",
+      "default": "We will offer a refund for the product amount minus the delivery charge and the collection charge must be paid by you as well. The following conditions must be met to get a refund:"
+    },
+    {
+      "type": "text",
+      "id": "cm_li1",
+      "label": "Change of Mind – List item 1",
+      "default": "Product is unused, in original unbroken packaging and includes all the tags."
+    },
+    {
+      "type": "text",
+      "id": "cm_li2",
+      "label": "Change of Mind – List item 2",
+      "default": "Product is returned within 7 days of the date of delivery."
+    },
+    {
+      "type": "text",
+      "id": "cm_li3",
+      "label": "Change of Mind – List item 3",
+      "default": "Product is returned with its original receipt which was included in the delivery."
+    },
+    {
+      "type": "textarea",
+      "id": "shipping_note",
+      "label": "Shipping Note Paragraph",
+      "default": "In case the return is initiated after the item is shipped but before it is delivered, then the customer would pay for the shipping charges both ways."
+    },
+    {
+      "type": "text",
+      "id": "procedure_heading",
+      "label": "Procedure Section Heading",
+      "default": "Refund procedure/timescale"
+    },
+    {
+      "type": "textarea",
+      "id": "procedure_text",
+      "label": "Procedure Body Text",
+      "default": "Your refund will be initiated once your product is received back in our customer fulfilment centre and inspected by our team, and the final refund will be received by you back on the credit/debit card used within 14 working days."
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact Email",
+      "default": "customercare@annabelleme.com"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "Contact Phone",
+      "default": "+971 56 398 0606"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Refund & Returns"
+    }
+  ]
+}
+{% endschema %}

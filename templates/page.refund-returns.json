@@ -1,0 +1,38 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "annabelle-refund": {
+      "type": "annabelle-refund",
+      "settings": {
+        "page_title": "Refund and Return Policy",
+        "breadcrumb_home": "Home",
+        "intro_text": "If you have received a wrong product that is not as per described on our website or if the product is damaged",
+        "full_refund_text": "We will offer a full refund including delivery charges and collections charges as long as the following conditions are met:",
+        "fr_li1": "Product is unused, in it's original unbroken packaging and includes all the tags.",
+        "fr_li2": "Product is returned within 7 days from the date of delivery.",
+        "fr_li3": "Product is returned with its original receipt which was included in the delivery.",
+        "fr_li4": "If you would like to return the products if you simply change your mind",
+        "change_mind_text": "We will offer a refund for the product amount minus the delivery charge and the collection charge must be paid by you as well. The following conditions must be met to get a refund:",
+        "cm_li1": "Product is unused, in original unbroken packaging and includes all the tags.",
+        "cm_li2": "Product is returned within 7 days of the date of delivery.",
+        "cm_li3": "Product is returned with its original receipt which was included in the delivery.",
+        "shipping_note": "In case the return is initiated after the item is shipped but before it is delivered, then the customer would pay for the shipping charges both ways.",
+        "procedure_heading": "Refund procedure/timescale",
+        "procedure_text": "Your refund will be initiated once your product is received back in our customer fulfilment centre and inspected by our team, and the final refund will be received by you back on the credit/debit card used within 14 working days.",
+        "contact_email": "customercare@annabelleme.com",
+        "contact_phone": "+971 56 398 0606"
+      }
+    }
+  },
+  "order": [
+    "annabelle-refund"
+  ]
+}

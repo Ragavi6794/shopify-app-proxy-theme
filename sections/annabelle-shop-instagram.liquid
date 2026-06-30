@@ -1,0 +1,393 @@
+{%- comment -%}
+  Section : Annabelle Shop Instagram
+  Figma   : node 227:1543
+  Layout  : "Shop Our Instagram" heading + mosaic photo grid.
+            Pattern: [short-pair] [tall] [short-pair] [tall] [short-pair] [tall]
+            Short pair = 2 stacked square images | Tall = portrait image spanning full row height.
+            Total 9 image blocks: 3 groups × (2 short + 1 tall).
+{%- endcomment -%}
+
+<style>
+  /* ── Scope ── */
+  #annabelle-ig-{{ section.id }} * { box-sizing: border-box; }
+
+  /* ── Section ── */
+  #annabelle-ig-{{ section.id }} {
+    padding: 40px 20px;
+  }
+
+  /* ── Header row ── */
+  #annabelle-ig-{{ section.id }} .ig-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  #annabelle-ig-{{ section.id }} .ig-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #000;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  #annabelle-ig-{{ section.id }} .ig-follow {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #000;
+    text-decoration: none;
+    border-bottom: 1px solid #000;
+    padding-bottom: 1px;
+    transition: opacity 0.2s;
+  }
+  #annabelle-ig-{{ section.id }} .ig-follow:hover { opacity: 0.6; }
+
+  /* ── Mosaic row ── */
+  #annabelle-ig-{{ section.id }} .ig-row {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    height: 420px;
+  }
+
+  /* ── Short column: two stacked squares ── */
+  #annabelle-ig-{{ section.id }} .ig-col-short {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  /* ── Short cell: square (fills half of col height) ── */
+  #annabelle-ig-{{ section.id }} .ig-cell-short {
+    flex: 1;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    background: #d9d9d9;
+  }
+
+  /* ── Tall cell: portrait (full row height) ── */
+  #annabelle-ig-{{ section.id }} .ig-cell-tall {
+    flex: 3;
+    height: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    background: #d9d9d9;
+  }
+
+  /* ── Cell image ── */
+  #annabelle-ig-{{ section.id }} .ig-cell-short img,
+  #annabelle-ig-{{ section.id }} .ig-cell-tall img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  /* ── Hover overlay ── */
+  #annabelle-ig-{{ section.id }} .ig-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+    z-index: 2;
+  }
+
+  #annabelle-ig-{{ section.id }} .ig-overlay svg {
+    width: 32px;
+    height: 32px;
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  #annabelle-ig-{{ section.id }} .ig-cell-link:hover .ig-overlay {
+    background: rgba(0,0,0,0.28);
+  }
+  #annabelle-ig-{{ section.id }} .ig-cell-link:hover .ig-overlay svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+  #annabelle-ig-{{ section.id }} .ig-cell-link:hover img {
+    transform: scale(1.04);
+  }
+
+  /* ── Link wrapper ── */
+  #annabelle-ig-{{ section.id }} .ig-cell-link {
+    position: absolute;
+    inset: 0;
+    display: block;
+    text-decoration: none;
+  }
+
+  /* ── Placeholder ── */
+  #annabelle-ig-{{ section.id }} .ig-placeholder {
+    position: absolute;
+    inset: 0;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.7rem;
+  }
+
+  /* ── Touch: always show overlay icon ── */
+  @media (hover: none) {
+    #annabelle-ig-{{ section.id }} .ig-overlay svg { opacity: 0.7; transform: scale(1); }
+    #annabelle-ig-{{ section.id }} .ig-overlay { background: rgba(0,0,0,0.15); }
+  }
+
+  /* ── Tablet: allow horizontal scroll ── */
+  @media (max-width: 1023px) {
+    #annabelle-ig-{{ section.id }} .ig-row {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    #annabelle-ig-{{ section.id }} .ig-row::-webkit-scrollbar { display: none; }
+    #annabelle-ig-{{ section.id }} .ig-col-short { flex: none; width: 160px; }
+    #annabelle-ig-{{ section.id }} .ig-cell-tall  { flex: none; width: 240px; height: 340px; scroll-snap-align: start; }
+    #annabelle-ig-{{ section.id }} .ig-row { height: 340px; }
+  }
+
+  /* ── Mobile: 3-col grid ── */
+  @media (max-width: 767px) {
+    #annabelle-ig-{{ section.id }} { padding: 28px 16px; }
+    #annabelle-ig-{{ section.id }} .ig-heading { font-size: 20px; }
+    #annabelle-ig-{{ section.id }} .ig-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: auto;
+      gap: 8px;
+      overflow-x: visible;
+    }
+    #annabelle-ig-{{ section.id }} .ig-col-short {
+      display: contents; /* flatten short-pair divs into grid */
+    }
+    #annabelle-ig-{{ section.id }} .ig-cell-short,
+    #annabelle-ig-{{ section.id }} .ig-cell-tall {
+      flex: none;
+      width: auto;
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+  }
+</style>
+
+{%- comment -%} ── Instagram icon SVG ── {%- endcomment -%}
+{%- capture ig_icon -%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+</svg>
+{%- endcapture -%}
+
+<section id="annabelle-ig-{{ section.id }}">
+
+  {%- comment -%} ── HEADER ── {%- endcomment -%}
+  <div class="ig-header">
+    <h2 class="ig-heading">{{ section.settings.heading }}</h2>
+    {%- if section.settings.instagram_url != blank -%}
+      <a href="{{ section.settings.instagram_url }}" class="ig-follow" target="_blank" rel="noopener">
+        {{- section.settings.follow_label | default: 'Follow us on Instagram' -}}
+      </a>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} ── MOSAIC GRID ── {%- endcomment -%}
+  <div class="ig-row">
+
+    {%- for group_idx in (0..2) -%}
+      {%- assign idx_s1   = group_idx | times: 3 -%}
+      {%- assign idx_s2   = group_idx | times: 3 | plus: 1 -%}
+      {%- assign idx_tall = group_idx | times: 3 | plus: 2 -%}
+
+      {%- assign b_s1   = section.blocks[idx_s1] -%}
+      {%- assign b_s2   = section.blocks[idx_s2] -%}
+      {%- assign b_tall = section.blocks[idx_tall] -%}
+
+      {%- comment -%} ── Short pair column ── {%- endcomment -%}
+      <div class="ig-col-short">
+
+        {%- comment -%} Short image 1 {%- endcomment -%}
+        <div class="ig-cell-short"
+          {%- if b_s1 != nil -%}{{ b_s1.shopify_attributes }}{%- endif -%}
+        >
+          {%- if b_s1 != nil and b_s1.settings.image != blank -%}
+            {%- assign s1_img = b_s1.settings.image -%}
+            <img
+              src="{{ s1_img | image_url: width: 300 }}"
+              srcset="{{ s1_img | image_url: width: 200 }} 200w, {{ s1_img | image_url: width: 300 }} 300w, {{ s1_img | image_url: width: 400 }} 400w"
+              sizes="(max-width: 767px) 33vw, 15vw"
+              alt="{{ s1_img.alt | default: section.settings.heading | escape }}"
+              loading="lazy"
+              width="{{ s1_img.width }}"
+              height="{{ s1_img.height }}"
+            >
+            <a
+              href="{{ b_s1.settings.link | default: section.settings.instagram_url | default: '#' }}"
+              class="ig-cell-link"
+              {%- if b_s1.settings.link == blank and section.settings.instagram_url != blank -%}
+                target="_blank" rel="noopener"
+              {%- endif -%}
+              aria-label="View on Instagram"
+            >
+              <div class="ig-overlay">{{ ig_icon }}</div>
+            </a>
+          {%- else -%}
+            <div class="ig-placeholder">{{ 'image' | placeholder_svg_tag }}</div>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Short image 2 {%- endcomment -%}
+        <div class="ig-cell-short"
+          {%- if b_s2 != nil -%}{{ b_s2.shopify_attributes }}{%- endif -%}
+        >
+          {%- if b_s2 != nil and b_s2.settings.image != blank -%}
+            {%- assign s2_img = b_s2.settings.image -%}
+            <img
+              src="{{ s2_img | image_url: width: 300 }}"
+              srcset="{{ s2_img | image_url: width: 200 }} 200w, {{ s2_img | image_url: width: 300 }} 300w, {{ s2_img | image_url: width: 400 }} 400w"
+              sizes="(max-width: 767px) 33vw, 15vw"
+              alt="{{ s2_img.alt | default: section.settings.heading | escape }}"
+              loading="lazy"
+              width="{{ s2_img.width }}"
+              height="{{ s2_img.height }}"
+            >
+            <a
+              href="{{ b_s2.settings.link | default: section.settings.instagram_url | default: '#' }}"
+              class="ig-cell-link"
+              {%- if b_s2.settings.link == blank and section.settings.instagram_url != blank -%}
+                target="_blank" rel="noopener"
+              {%- endif -%}
+              aria-label="View on Instagram"
+            >
+              <div class="ig-overlay">{{ ig_icon }}</div>
+            </a>
+          {%- else -%}
+            <div class="ig-placeholder">{{ 'image' | placeholder_svg_tag }}</div>
+          {%- endif -%}
+        </div>
+
+      </div>
+
+      {%- comment -%} ── Tall image ── {%- endcomment -%}
+      <div class="ig-cell-tall"
+        {%- if b_tall != nil -%}{{ b_tall.shopify_attributes }}{%- endif -%}
+      >
+        {%- if b_tall != nil and b_tall.settings.image != blank -%}
+          {%- assign t_img = b_tall.settings.image -%}
+          <img
+            src="{{ t_img | image_url: width: 450 }}"
+            srcset="{{ t_img | image_url: width: 300 }} 300w, {{ t_img | image_url: width: 450 }} 450w, {{ t_img | image_url: width: 600 }} 600w"
+            sizes="(max-width: 767px) 33vw, 22vw"
+            alt="{{ t_img.alt | default: section.settings.heading | escape }}"
+            loading="lazy"
+            width="{{ t_img.width }}"
+            height="{{ t_img.height }}"
+          >
+          <a
+            href="{{ b_tall.settings.link | default: section.settings.instagram_url | default: '#' }}"
+            class="ig-cell-link"
+            {%- if b_tall.settings.link == blank and section.settings.instagram_url != blank -%}
+              target="_blank" rel="noopener"
+            {%- endif -%}
+            aria-label="View on Instagram"
+          >
+            <div class="ig-overlay">{{ ig_icon }}</div>
+          </a>
+        {%- else -%}
+          <div class="ig-placeholder">{{ 'image' | placeholder_svg_tag }}</div>
+        {%- endif -%}
+      </div>
+
+    {%- endfor -%}
+
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Shop Instagram",
+  "tag": "section",
+  "class": "annabelle-shop-instagram-section",
+  "max_blocks": 9,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Shop Our Instagram"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram profile URL"
+    },
+    {
+      "type": "text",
+      "id": "follow_label",
+      "label": "Follow link text",
+      "default": "Follow us on Instagram"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Instagram Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (leave blank to use profile URL)",
+          "info": "Links to a product, collection, or Instagram post"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop Instagram",
+      "settings": {
+        "heading": "Shop Our Instagram",
+        "follow_label": "Follow us on Instagram"
+      },
+      "blocks": [
+        { "type": "photo" },
+        { "type": "photo" },
+        { "type": "photo" },
+        { "type": "photo" },
+        { "type": "photo" },
+        { "type": "photo" },
+        { "type": "photo" },
+        { "type": "photo" },
+        { "type": "photo" }
+      ]
+    }
+  ]
+}
+{% endschema %}

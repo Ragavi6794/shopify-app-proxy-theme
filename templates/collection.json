@@ -1,0 +1,75 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "annabelle-collection": {
+      "type": "annabelle-collection",
+      "blocks": {
+        "cat-1": {
+          "type": "category",
+          "settings": {
+            "label": "Pyjamas"
+          }
+        },
+        "cat-2": {
+          "type": "category",
+          "settings": {
+            "label": "LoungeWear"
+          }
+        },
+        "cat-3": {
+          "type": "category",
+          "settings": {
+            "label": "Dresses"
+          }
+        },
+        "cat-4": {
+          "type": "category",
+          "settings": {
+            "label": "Mix & Match"
+          }
+        },
+        "cat-5": {
+          "type": "category",
+          "settings": {
+            "label": "Robes"
+          }
+        },
+        "cat-6": {
+          "type": "category",
+          "settings": {
+            "label": "Onesie"
+          }
+        },
+        "cat-7": {
+          "type": "category",
+          "settings": {
+            "label": "Slippers"
+          }
+        }
+      },
+      "block_order": [
+        "cat-1",
+        "cat-2",
+        "cat-3",
+        "cat-4",
+        "cat-5",
+        "cat-6",
+        "cat-7"
+      ],
+      "settings": {
+        "products_per_page": 16
+      }
+    }
+  },
+  "order": [
+    "annabelle-collection"
+  ]
+}

@@ -1,0 +1,1251 @@
+{%- comment -%}
+  Section : Annabelle PDP (Product Detail Page)
+  Figma   : node 169:636
+  Layout  : Breadcrumb → Image Gallery + Details → Recommended For You → Bought Together
+{%- endcomment -%}
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- if current_variant.available == false -%}
+  {%- for v in product.variants -%}
+    {%- if v.available -%}
+      {%- assign current_variant = v -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign on_sale = false -%}
+{%- assign discount_pct = 0 -%}
+{%- if current_variant.compare_at_price > current_variant.price -%}
+  {%- assign on_sale = true -%}
+  {%- assign discount_pct = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price | round -%}
+{%- endif -%}
+
+{%- comment -%} Find Size option index {%- endcomment -%}
+{%- assign size_option_idx = nil -%}
+{%- for opt in product.options -%}
+  {%- assign opt_down = opt | downcase -%}
+  {%- if opt_down == 'size' -%}
+    {%- assign size_option_idx = forloop.index0 -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<style>
+  /* Hard-reset qty stepper buttons against Dawn global overrides */
+  #ann-pdp-qty-minus,
+  #ann-pdp-qty-plus {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: #000;
+    flex-shrink: 0;
+  }
+  #ann-pdp-qty-minus svg,
+  #ann-pdp-qty-plus svg {
+    display: block;
+    pointer-events: none;
+  }
+  /* Wishlist button reset */
+  #ann-pdp-wishlist {
+    appearance: none;
+    -webkit-appearance: none;
+    background: #fff;
+    border: 1px solid #000;
+    border-radius: 4px;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    color: #000;
+  }
+  #ann-pdp-wishlist:hover { background: #fafafa; }
+  #ann-pdp-wishlist svg { display: block; pointer-events: none; }
+  #ann-pdp-wishlist.is-wishlisted svg { fill: #000; }
+
+  .ann-pdp-accordion {
+    background: transparent;
+    border: unset;
+    cursor: pointer;
+  }
+
+  div#ann-pdp-sizes button {
+    background: transparent;
+    padding: 14px 20px;
+  }
+
+  /* Reset browser default margins on product description HTML in Details accordion */
+  #ann-pdp-details-body p,
+  #ann-pdp-details-body h1,
+  #ann-pdp-details-body h2,
+  #ann-pdp-details-body h3,
+  #ann-pdp-details-body h4,
+  #ann-pdp-details-body h5,
+  #ann-pdp-details-body h6 {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #000;
+    line-height: normal;
+  }
+  #ann-pdp-details-body strong,
+  #ann-pdp-details-body b {
+    font-weight: 600;
+  }
+  #ann-pdp-details-body ul,
+  #ann-pdp-details-body ol {
+    margin: 0;
+    padding-left: 21px;
+  }
+  #ann-pdp-details-body li {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #000;
+    line-height: normal;
+  }
+
+  /* Reset browser default margins in Washcare accordion */
+  #ann-pdp-washcare-body p,
+  #ann-pdp-washcare-body h1,
+  #ann-pdp-washcare-body h2,
+  #ann-pdp-washcare-body h3,
+  #ann-pdp-washcare-body h4,
+  #ann-pdp-washcare-body h5,
+  #ann-pdp-washcare-body h6 {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #000;
+    line-height: normal;
+  }
+  #ann-pdp-washcare-body strong,
+  #ann-pdp-washcare-body b {
+    font-weight: 600;
+  }
+  #ann-pdp-washcare-body ul,
+  #ann-pdp-washcare-body ol {
+    margin: 0;
+    padding-left: 21px;
+  }
+  #ann-pdp-washcare-body li {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #000;
+    line-height: normal;
+  }
+
+  /* Thumbnail strip — hidden on mobile, block on desktop.
+     Using ID here because Dawn's .hidden uses display:none !important
+     which Tailwind's lg:block media query cannot override. */
+  #ann-pdp-thumbs-wrap {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    #ann-pdp-thumbs-wrap {
+      display: block;
+    }
+  }
+
+  /* ── Scale main product layout proportionally beyond 1440px ── */
+  @media (min-width: 1440px) {
+    /* Image gallery */
+    #ann-pdp-main-img-wrap {
+      width: calc((100vw - 40px) * 0.36) !important;
+      height: auto !important;
+      aspect-ratio: 2 / 3;
+    }
+    #ann-pdp-thumbs-wrap {
+      width: calc((100vw - 40px) * 0.064) !important;
+      height: auto !important;
+    }
+    #ann-pdp-thumbs { width: 100% !important; }
+
+    /* Info panel — uncap and scale text */
+    #ann-pdp-info { max-width: none !important; }
+
+    /* Vendor */
+    #ann-pdp-info .h-\[91px\] { height: calc(100vw * 0.063) !important; }
+
+    /* Title */
+    #ann-pdp-title    { font-size: 1.389vw !important; }
+
+    /* Prices */
+    #ann-pdp-price-sale     { font-size: 1.944vw !important; }
+    #ann-pdp-price-compare,
+    #ann-pdp-price-discount,
+    #ann-pdp-price-regular  { font-size: 1.389vw !important; }
+
+    /* SKU + material */
+    #ann-pdp-sku            { font-size: 0.972vw !important; }
+    #ann-pdp-info .bg-\[#f1e7de\] span { font-size: 0.972vw !important; }
+    #ann-pdp-info .bg-\[#f1e7de\] svg  { width: 1.667vw !important; height: 1.667vw !important; }
+
+    /* Size label + guide */
+    #ann-pdp-info .flex.items-center.justify-between p { font-size: 0.972vw !important; }
+    #ann-pdp-info .flex.items-center.justify-between a { font-size: 0.833vw !important; }
+
+    /* Size buttons */
+    .ann-pdp-size-btn {
+      font-size: 0.972vw !important;
+      padding: 0.972vw 1.389vw !important;
+    }
+
+    /* Qty stepper */
+    #ann-pdp-qty-display { font-size: 0.972vw !important; }
+    #ann-pdp-qty-minus,
+    #ann-pdp-qty-plus    { width: 1.667vw !important; height: 1.667vw !important; }
+
+    /* Add to Cart */
+    #ann-pdp-atc {
+      font-size: 0.833vw !important;
+      padding-top: 1.042vw !important;
+      padding-bottom: 1.042vw !important;
+    }
+
+    /* Wishlist button */
+    #ann-pdp-wishlist {
+      width: 3.333vw !important;
+      height: 3.333vw !important;
+    }
+
+    /* Recommended / Bought Together grids */
+    #ann-pdp-recommended-grid,
+    #ann-bt-grid { grid-template-columns: repeat(6, 1fr); }
+  }
+</style>
+
+{%- comment -%} Embed variant data for JS {%- endcomment -%}
+<script id="ann-pdp-product" type="application/json">{{ product | json }}</script>
+
+{%- comment -%} ── BREADCRUMB ── {%- endcomment -%}
+<nav class="flex items-center flex-wrap gap-[8px] bg-[#fafafa] px-5 py-2" aria-label="Breadcrumb">
+  <a href="{{ routes.root_url }}" class="font-[Poppins] text-[12px] text-black leading-normal whitespace-nowrap hover:underline">Home</a>
+  <svg class="w-6 h-6 -rotate-90 flex-shrink-0 text-[#7c7c7c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+
+  {%- if collection != blank -%}
+    {%- if collection.parent_collections.size > 0 -%}
+      {%- assign parent = collection.parent_collections.first -%}
+      <a href="{{ parent.url }}" class="font-[Poppins] text-[12px] text-black leading-normal whitespace-nowrap hover:underline">{{ parent.title }}</a>
+      <svg class="w-6 h-6 -rotate-90 flex-shrink-0 text-[#7c7c7c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    {%- endif -%}
+    <a href="{{ collection.url }}" class="font-[Poppins] text-[12px] text-black leading-normal whitespace-nowrap hover:underline">{{ collection.title }}</a>
+    <svg class="w-6 h-6 -rotate-90 flex-shrink-0 text-[#7c7c7c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  {%- endif -%}
+
+  <span class="font-[Poppins] text-[12px] text-[#7c7c7c] leading-normal line-clamp-1">{{ product.title }}</span>
+</nav>
+
+{%- comment -%} ── PRODUCT MAIN AREA ── {%- endcomment -%}
+<div class="px-5 pt-8 pb-10 flex flex-col lg:flex-row gap-5 items-start">
+
+  {%- comment -%} ── LEFT: IMAGE GALLERY ── {%- endcomment -%}
+  <div class="flex gap-5 items-start shrink-0 w-full lg:w-auto">
+
+    {%- comment -%} Thumbnail strip (desktop: vertical, mobile: hidden, only when 2+ images) {%- endcomment -%}
+    {%- if product.images.size > 1 -%}
+    <div class="relative w-[85px] h-[756px] overflow-hidden flex-shrink-0" id="ann-pdp-thumbs-wrap">
+      <div class="flex flex-col gap-5 w-[85px]" id="ann-pdp-thumbs">
+        {%- for img in product.images limit: 8 -%}
+          <button
+            type="button"
+            class="ann-pdp-thumb block w-full aspect-[2/3] rounded-[4px] overflow-hidden flex-shrink-0 ring-[1.5px] ring-transparent transition-all duration-150 {% if forloop.first %}ring-black{% endif %}"
+            data-image-src="{{ img | image_url: width: 900 }}"
+            data-image-alt="{{ img.alt | default: product.title | escape }}"
+            data-index="{{ forloop.index0 }}"
+            aria-label="View image {{ forloop.index }}"
+          >
+            <img
+              src="{{ img | image_url: width: 120 }}"
+              alt="{{ img.alt | default: product.title | escape }}"
+              loading="lazy"
+              class="w-full h-full object-cover object-top"
+            >
+          </button>
+        {%- endfor -%}
+      </div>
+      {%- comment -%} Fade top {%- endcomment -%}
+      <div class="absolute top-0 left-0 w-full h-[69px] bg-gradient-to-b from-white to-transparent pointer-events-none z-10"></div>
+      {%- comment -%} Fade bottom {%- endcomment -%}
+      <div class="absolute bottom-0 left-0 w-full h-[69px] bg-gradient-to-t from-white to-transparent pointer-events-none z-10"></div>
+    </div>
+    {%- endif -%}
+
+    {%- comment -%} Main image {%- endcomment -%}
+    <div id="ann-pdp-main-img-wrap" class="relative w-full lg:w-[504px] aspect-[2/3] lg:h-[756px] lg:aspect-auto rounded-[4px] overflow-hidden bg-[#f3f4f6] flex-shrink-0">
+      {%- if product.featured_image -%}
+        <img
+          id="ann-pdp-main-img"
+          src="{{ product.featured_image | image_url: width: 900 }}"
+          alt="{{ product.featured_image.alt | default: product.title | escape }}"
+          loading="eager"
+          class="absolute inset-0 w-full h-full object-cover object-top"
+        >
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'absolute inset-0 w-full h-full object-cover' }}
+      {%- endif -%}
+
+      {%- comment -%} Mobile thumbnail dots {%- endcomment -%}
+      {%- if product.images.size > 1 -%}
+        <div class="lg:hidden absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
+          {%- for img in product.images limit: 8 -%}
+            <button
+              type="button"
+              class="ann-pdp-dot w-2 h-2 rounded-full transition-all {% if forloop.first %}bg-black{% else %}bg-[#ccc]{% endif %}"
+              data-image-src="{{ img | image_url: width: 900 }}"
+              data-image-alt="{{ img.alt | default: product.title | escape }}"
+              data-index="{{ forloop.index0 }}"
+              aria-label="View image {{ forloop.index }}"
+            ></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Expand button {%- endcomment -%}
+      <button
+        id="ann-pdp-zoom-btn"
+        type="button"
+        class="absolute bottom-6 right-3 w-9 h-9 bg-white rounded-[36px] overflow-hidden flex items-center justify-center shadow-sm z-10 hover:opacity-80 transition-opacity"
+        aria-label="Expand image"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      </button>
+    </div>
+  </div>
+
+  {%- comment -%} ── RIGHT: PRODUCT DETAILS ── {%- endcomment -%}
+  <div id="ann-pdp-info" class="flex flex-col gap-6 min-w-0 flex-1 lg:max-w-[755px]">
+
+    {%- comment -%} Vendor logo / brand {%- endcomment -%}
+    {%- if product.metafields.custom.vendor_logo != blank -%}
+      <img
+        src="{{ product.metafields.custom.vendor_logo | image_url: width: 190 }}"
+        alt="{{ product.vendor | escape }}"
+        class="h-[91px] w-auto max-w-[95px] object-contain object-left"
+        loading="lazy"
+      >
+    {%- elsif product.vendor != blank -%}
+      <div class="h-[91px] w-[95px] flex items-center justify-start">
+        <span class="font-[Poppins] text-[14px] font-medium text-[#7c7c7c] uppercase tracking-[0.06em]">{{ product.vendor }}</span>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Title + Price + SKU + Material {%- endcomment -%}
+    <div class="flex flex-col gap-5">
+      <div class="flex flex-col gap-2">
+
+        {%- comment -%} Title {%- endcomment -%}
+        <h1 class="font-[Poppins] text-[20px] font-semibold text-black leading-normal m-0" id="ann-pdp-title">{{ product.title }}</h1>
+
+        {%- comment -%} Price row {%- endcomment -%}
+        <div class="flex items-center gap-3 flex-wrap" id="ann-pdp-price-row">
+          {%- if on_sale -%}
+            <span class="font-[Poppins] text-[28px] font-semibold text-[#d33593] leading-normal whitespace-nowrap" id="ann-pdp-price-sale">{{ current_variant.price | money }}</span>
+            <span class="font-[Poppins] text-[20px] text-black line-through leading-normal whitespace-nowrap" id="ann-pdp-price-compare">{{ current_variant.compare_at_price | money }}</span>
+            <span class="font-[Poppins] text-[20px] font-semibold text-[#f31b1b] leading-normal whitespace-nowrap" id="ann-pdp-price-discount">{{ discount_pct }}%</span>
+          {%- else -%}
+            <span class="font-[Poppins] text-[20px] font-semibold text-black leading-normal whitespace-nowrap" id="ann-pdp-price-regular">{{ current_variant.price | money }}</span>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} SKU {%- endcomment -%}
+        <p class="font-[Poppins] text-[14px] text-black leading-normal" id="ann-pdp-sku">
+          SKU - <span id="ann-pdp-sku-val">{{ current_variant.sku | default: product.variants.first.sku }}</span>
+        </p>
+      </div>
+
+      {%- comment -%} Material badge — priority: custom metafield → Shopify taxonomy metafield → tag-based {%- endcomment -%}
+      {%- assign mat_text = '' -%}
+      {%- if product.metafields.custom.materials != blank -%}
+        {%- assign mat_text = product.metafields.custom.materials -%}
+      {%- elsif product.metafields.shopify.material != blank -%}
+        {%- assign mat_text = product.metafields.shopify.material -%}
+      {%- else -%}
+        {%- for tag in product.tags -%}
+          {%- assign tag_down = tag | downcase -%}
+          {%- if tag_down contains 'viscose' or tag_down contains 'cotton' or tag_down contains 'woven' or tag_down contains 'polyester' or tag_down contains 'elastane' or tag_down contains 'silk' or tag_down contains 'linen' or tag_down contains 'satin' or tag_down contains 'nylon' or tag_down contains 'spandex' -%}
+            {%- assign mat_text = tag -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      {%- if mat_text != blank -%}
+        <div class="inline-flex items-center gap-2 bg-[#f1e7de] px-2 py-1.5 rounded-[4px] w-fit">
+          <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+            <path d="M16 8H8"/>
+            <path d="M16 12H8"/>
+            <path d="M16 16H8"/>
+          </svg>
+          <span class="font-[Poppins] text-[14px] text-black leading-normal whitespace-nowrap">{{ mat_text }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} ── SIZE SELECTOR ── {%- endcomment -%}
+    {%- comment -%}
+      Priority order for size source:
+      1. product.metafields.shopify.size  — Shopify category taxonomy metafield (S, M, L, XL)
+      2. product.metafields.custom.sizes  — custom List of single line text metafield
+      3. product.options variant fallback — Shopify variant option named "Size"
+    {%- endcomment -%}
+    {%- assign taxonomy_sizes = product.metafields.shopify.size.value -%}
+    {%- assign custom_sizes   = product.metafields.custom.sizes.value -%}
+    {%- assign size_guide_url = product.metafields.custom.size_guide_url.value | default: '/pages/size-guide' -%}
+    {%- assign has_sizes = false -%}
+    {%- if taxonomy_sizes != blank or custom_sizes != blank or size_option_idx != nil -%}
+      {%- assign has_sizes = true -%}
+    {%- endif -%}
+
+    {%- if has_sizes -%}
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <p class="font-[Poppins] text-[14px] font-medium text-black leading-normal">
+            Size <span class="text-[#f31b1b]">*</span>
+          </p>
+          <a href="{{ size_guide_url }}" class="font-[Poppins] text-[12px] font-medium text-[#d33593] underline uppercase leading-normal" target="_blank">Size Guide</a>
+        </div>
+        <div class="flex flex-wrap gap-5" id="ann-pdp-sizes">
+
+          {%- if taxonomy_sizes != blank -%}
+            {%- comment -%} Shopify category metafield: product.metafields.shopify.size (list of taxonomy values) {%- endcomment -%}
+            {%- for size_entry in taxonomy_sizes -%}
+              {%- assign size_label = size_entry.name | default: size_entry.label | default: size_entry -%}
+              {%- assign label_down = size_label | downcase -%}
+              {%- assign matched_variant = nil -%}
+              {%- assign matched_available = true -%}
+              {%- assign matched_price = current_variant.price -%}
+              {%- assign matched_compare = current_variant.compare_at_price -%}
+              {%- assign matched_sku = current_variant.sku -%}
+              {%- for v in product.variants -%}
+                {%- assign v_matched = false -%}
+                {%- if size_option_idx != nil -%}
+                  {%- assign v_size_down = v.options[size_option_idx] | downcase -%}
+                  {%- if v_size_down == label_down -%}{%- assign v_matched = true -%}{%- endif -%}
+                {%- else -%}
+                  {%- for opt_val in v.options -%}
+                    {%- assign opt_val_down = opt_val | downcase -%}
+                    {%- if opt_val_down == label_down -%}{%- assign v_matched = true -%}{%- break -%}{%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+                {%- if v_matched -%}
+                  {%- assign matched_variant = v -%}
+                  {%- assign matched_available = v.available -%}
+                  {%- assign matched_price = v.price -%}
+                  {%- assign matched_compare = v.compare_at_price -%}
+                  {%- assign matched_sku = v.sku -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+              <button
+                type="button"
+                class="ann-pdp-size-btn font-[Poppins] text-[14px] font-medium text-black leading-normal border border-[#cacaca] rounded-[4px] px-5 py-3.5 transition-all duration-150 hover:border-black {% if matched_variant and matched_variant.id == current_variant.id %}!border-2 !border-black{% endif %} {% unless matched_available %}opacity-40 cursor-default line-through{% endunless %}"
+                {% if matched_variant %}data-variant-id="{{ matched_variant.id }}"{% else %}data-variant-id="{{ current_variant.id }}"{% endif %}
+                data-size="{{ size_label | escape }}"
+                data-available="{{ matched_available }}"
+                data-price="{{ matched_price }}"
+                data-compare-price="{{ matched_compare }}"
+                data-sku="{{ matched_sku | escape }}"
+                {% unless matched_available %}aria-disabled="true"{% endunless %}
+                aria-label="Size {{ size_label | escape }}{% unless matched_available %} - Sold out{% endunless %}"
+              >{{ size_label }}</button>
+            {%- endfor -%}
+
+          {%- elsif custom_sizes != blank -%}
+            {%- comment -%} Custom metafield: product.metafields.custom.sizes (list of single line text) {%- endcomment -%}
+            {%- for size_val in custom_sizes -%}
+              {%- assign size_val_down = size_val | downcase -%}
+              {%- assign matched_variant = nil -%}
+              {%- assign matched_available = true -%}
+              {%- assign matched_price = current_variant.price -%}
+              {%- assign matched_compare = current_variant.compare_at_price -%}
+              {%- assign matched_sku = current_variant.sku -%}
+              {%- for v in product.variants -%}
+                {%- assign v_matched = false -%}
+                {%- if size_option_idx != nil -%}
+                  {%- if v.options[size_option_idx] == size_val -%}{%- assign v_matched = true -%}{%- endif -%}
+                {%- else -%}
+                  {%- for opt_val in v.options -%}
+                    {%- assign opt_val_down = opt_val | downcase -%}
+                    {%- if opt_val_down == size_val_down -%}{%- assign v_matched = true -%}{%- break -%}{%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+                {%- if v_matched -%}
+                  {%- assign matched_variant = v -%}
+                  {%- assign matched_available = v.available -%}
+                  {%- assign matched_price = v.price -%}
+                  {%- assign matched_compare = v.compare_at_price -%}
+                  {%- assign matched_sku = v.sku -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+              <button
+                type="button"
+                class="ann-pdp-size-btn font-[Poppins] text-[14px] font-medium text-black leading-normal border border-[#cacaca] rounded-[4px] px-5 py-3.5 transition-all duration-150 hover:border-black {% if matched_variant and matched_variant.id == current_variant.id %}!border-2 !border-black{% endif %} {% unless matched_available %}opacity-40 cursor-default line-through{% endunless %}"
+                {% if matched_variant %}data-variant-id="{{ matched_variant.id }}"{% else %}data-variant-id="{{ current_variant.id }}"{% endif %}
+                data-size="{{ size_val | escape }}"
+                data-available="{{ matched_available }}"
+                data-price="{{ matched_price }}"
+                data-compare-price="{{ matched_compare }}"
+                data-sku="{{ matched_sku | escape }}"
+                {% unless matched_available %}aria-disabled="true"{% endunless %}
+                aria-label="Size {{ size_val | escape }}{% unless matched_available %} - Sold out{% endunless %}"
+              >{{ size_val }}</button>
+            {%- endfor -%}
+
+          {%- elsif size_option_idx != nil -%}
+            {%- comment -%} Fallback: variant option named "Size" {%- endcomment -%}
+            {%- assign seen_sizes = '' -%}
+            {%- for variant in product.variants -%}
+              {%- assign size_val = variant.options[size_option_idx] -%}
+              {%- unless seen_sizes contains size_val -%}
+                {%- assign seen_sizes = seen_sizes | append: '|' | append: size_val -%}
+                <button
+                  type="button"
+                  class="ann-pdp-size-btn font-[Poppins] text-[14px] font-medium text-black leading-normal border border-[#cacaca] rounded-[4px] px-5 py-3.5 transition-all duration-150 hover:border-black {% if variant.id == current_variant.id %}!border-2 !border-black{% endif %} {% unless variant.available %}opacity-40 cursor-default line-through{% endunless %}"
+                  data-variant-id="{{ variant.id }}"
+                  data-size="{{ size_val | escape }}"
+                  data-available="{{ variant.available }}"
+                  data-price="{{ variant.price }}"
+                  data-compare-price="{{ variant.compare_at_price }}"
+                  data-sku="{{ variant.sku | escape }}"
+                  {% unless variant.available %}aria-disabled="true"{% endunless %}
+                  aria-label="Size {{ size_val | escape }}{% unless variant.available %} - Sold out{% endunless %}"
+                >{{ size_val }}</button>
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- endif -%}
+
+        </div>
+        <p id="ann-
+        e-error" class="hidden font-[Poppins] text-[12px] text-[#f31b1b] leading-normal">Please select a size.</p>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} ── DIVIDER ── {%- endcomment -%}
+    <hr class="h-px bg-[#e5e5e5] border-0 m-0 w-full">
+
+    {%- comment -%} ── QTY + ATC + WISHLIST ── {%- endcomment -%}
+    <form id="ann-pdp-form" action="/cart/add" method="post">
+      <input type="hidden" name="id" id="ann-pdp-variant-id" value="{{ current_variant.id }}">
+      <div class="flex gap-5 items-center">
+
+        {%- comment -%} Qty stepper {%- endcomment -%}
+        <div class="flex items-center gap-3 border-[0.5px] border-black rounded-[4px] px-4 py-3 flex-shrink-0 bg-white">
+          <button type="button" id="ann-pdp-qty-minus" class="w-6 h-6 flex items-center justify-center text-black bg-transparent border-0 p-0 cursor-pointer" aria-label="Decrease quantity">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <span id="ann-pdp-qty-display" class="font-[Poppins] text-[14px] text-black min-w-[24px] text-center leading-normal select-none">01</span>
+          <input type="hidden" name="quantity" id="ann-pdp-qty-input" value="1">
+          <button type="button" id="ann-pdp-qty-plus" class="w-6 h-6 flex items-center justify-center text-black bg-transparent border-0 p-0 cursor-pointer" aria-label="Increase quantity">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+
+        {%- comment -%} Add to Cart {%- endcomment -%}
+        <button
+          type="submit"
+          id="ann-pdp-atc"
+          class="flex-1 bg-black text-white font-[Poppins] text-[12px] font-medium uppercase tracking-normal py-[15px] px-6 rounded-[4px] leading-normal transition-opacity duration-150 hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
+          {%- unless current_variant.available -%} disabled aria-disabled="true"{%- endunless -%}
+        >
+          {%- if current_variant.available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
+        </button>
+
+        {%- comment -%} Wishlist {%- endcomment -%}
+        <button
+          type="button"
+          id="ann-pdp-wishlist"
+          class="w-12 h-12 border border-black rounded-[4px] flex items-center justify-center flex-shrink-0 bg-white text-black cursor-pointer transition-colors duration-150 hover:bg-[#fafafa]"
+          aria-label="Add to wishlist"
+          data-product-id="{{ product.id }}"
+          style="padding:0;"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+
+      {%- comment -%} ATC feedback {%- endcomment -%}
+      <p id="ann-pdp-atc-msg" class="hidden font-[Poppins] text-[12px] mt-3 leading-normal"></p>
+    </form>
+
+    {%- comment -%} ── DIVIDER ── {%- endcomment -%}
+    <hr class="h-px bg-[#e5e5e5] border-0 m-0 w-full">
+
+    {%- comment -%} ── DETAILS ACCORDION ── {%- endcomment -%}
+    <div class="flex flex-col gap-4">
+      <button
+        type="button"
+        class="ann-pdp-accordion flex items-start gap-5 w-full"
+        aria-expanded="true"
+        aria-controls="ann-pdp-details-body"
+        onclick="annPdpToggleAccordion(this)"
+      >
+        <span class="font-[Poppins] text-[16px] font-medium text-black leading-normal flex-1 min-w-0 text-left">Details</span>
+        <svg class="ann-pdp-chevron w-6 h-6 text-black transition-transform duration-200 rotate-180 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id="ann-pdp-details-body" class="ann-pdp-accordion-body">
+        <div class="flex flex-col gap-2 font-[Poppins] text-[14px] text-black">
+          {%- assign desc_div = product.description | strip_html -%}
+          {%- if product.description != blank -%}
+            {{ product.description }}
+          {%- else -%}
+            <ul><li class="list-disc ms-[21px]"><span class="leading-normal">{{ product.title }}</span></li></ul>
+            {%- if current_variant.sku != blank -%}
+              <ul><li class="list-disc ms-[21px]"><span class="leading-normal">SKU: {{ current_variant.sku }}</span></li></ul>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} ── DIVIDER ── {%- endcomment -%}
+    <hr class="h-px bg-[#e5e5e5] border-0 m-0 w-full">
+
+    {%- comment -%} ── WASH CARE ACCORDION ── {%- endcomment -%}
+    <div class="flex flex-col gap-4">
+      <button type="button"
+        class="ann-pdp-accordion flex items-start gap-5 w-full"
+        aria-expanded="false"
+        aria-controls="ann-pdp-washcare-body"
+        onclick="annPdpToggleAccordion(this)">
+        <span class="font-[Poppins] text-[16px] font-medium text-black leading-normal flex-1 min-w-0 text-left">Washcare Instructions</span>
+        <svg class="ann-pdp-chevron w-6 h-6 text-black transition-transform duration-200 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
+        </svg>
+      </button>
+      <div id="ann-pdp-washcare-body" class="ann-pdp-accordion-body hidden">
+        <div class="flex flex-col gap-2 font-[Poppins] text-[14px] text-black">
+          {%- if product.metafields.custom.washcare != blank -%}
+            {%- assign washcare_lines = product.metafields.custom.washcare | newline_to_br | split: '<br />' -%}
+            {%- for line in washcare_lines -%}
+              {%- unless line == blank -%}
+                <ul><li class="list-disc ms-[21px]"><span class="leading-normal">{{ line | strip }}</span></li></ul>
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- else -%}
+            <ul><li class="list-disc ms-[21px]"><span class="leading-normal">Machine wash only</span></li></ul>
+            <ul><li class="list-disc ms-[21px]"><span class="leading-normal">Iron on reverse</span></li></ul>
+            <ul><li class="list-disc ms-[21px]"><span class="leading-normal">Wash dark clothes separately</span></li></ul>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} ── DIVIDER ── {%- endcomment -%}
+    <hr class="h-px bg-[#e5e5e5] border-0 m-0 w-full">
+
+  </div>
+</div>
+
+{%- comment -%} ── LIGHTBOX OVERLAY ── {%- endcomment -%}
+<div id="ann-pdp-lightbox" class="hidden fixed inset-0 bg-black/80 z-[500] flex items-center justify-center p-5" role="dialog" aria-modal="true" aria-label="Product image zoom">
+  <button type="button" id="ann-pdp-lightbox-close" class="absolute top-4 right-4 w-10 h-10 flex items-center justify-center bg-white rounded-full text-black hover:opacity-80" aria-label="Close">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <img id="ann-pdp-lightbox-img" src="" alt="" class="max-w-full max-h-[90vh] object-contain rounded-[4px]">
+</div>
+
+
+{%- comment -%} ══════════════════════════════════════
+  RECOMMENDED FOR YOU
+══════════════════════════════════════ {%- endcomment -%}
+<div class="px-5 py-5 flex flex-col gap-5" id="ann-pdp-recommended-section">
+  <div class="flex items-center justify-between">
+    <h2 class="font-[Poppins] text-[28px] font-semibold text-black leading-normal flex-1">Recommended For You</h2>
+  </div>
+  <div id="ann-pdp-recommended-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+    {%- comment -%} Placeholder skeletons while loading {%- endcomment -%}
+    {%- for i in (1..6) -%}
+      <div class="ann-rec-skeleton flex flex-col gap-3">
+        <div class="aspect-[2/3] bg-[#f3f4f6] rounded-[4px] animate-pulse"></div>
+        <div class="h-3 bg-[#f3f4f6] rounded animate-pulse w-1/2"></div>
+        <div class="h-4 bg-[#f3f4f6] rounded animate-pulse w-full"></div>
+        <div class="h-4 bg-[#f3f4f6] rounded animate-pulse w-1/3"></div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+
+{%- comment -%} ══════════════════════════════════════
+  BOUGHT TOGETHER
+══════════════════════════════════════ {%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+<div class="px-5 py-5 flex flex-col gap-5">
+  <h2 class="font-[Poppins] text-[28px] font-semibold text-black leading-normal">Bought Together</h2>
+
+  {%- comment -%} Category tabs {%- endcomment -%}
+  <div class="relative">
+    <div class="flex items-stretch overflow-x-auto" id="ann-bt-tabs" role="tablist">
+      <button
+        type="button"
+        role="tab"
+        class="ann-bt-tab font-[Poppins] text-[14px] font-semibold text-black leading-normal px-4 py-2.5 whitespace-nowrap relative"
+        data-tab="all"
+        aria-selected="true"
+      >All Categories</button>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'bought_together_tab' and block.settings.collection != blank -%}
+          {%- assign bt_col = collections[block.settings.collection] -%}
+          <button
+            type="button"
+            role="tab"
+            class="ann-bt-tab font-[Poppins] text-[14px] font-semibold text-[#a8a8a8] leading-normal px-4 py-2.5 whitespace-nowrap relative hover:text-black transition-colors duration-150"
+            data-tab="{{ block.id }}"
+            data-collection="{{ block.settings.collection }}"
+            aria-selected="false"
+            {{ block.shopify_attributes }}
+          >{{ bt_col.title | default: block.settings.label }}</button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- comment -%} Tab underline bar {%- endcomment -%}
+    <div class="h-px bg-[#e5e5e5] w-full relative">
+      <div id="ann-bt-indicator" class="absolute h-[4px] bg-black bottom-0 left-0 transition-all duration-200" style="width: 132px; left: 0;"></div>
+    </div>
+  </div>
+
+  {%- comment -%} Products grid {%- endcomment -%}
+  <div id="ann-bt-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+    {%- assign first_block = section.blocks | first -%}
+    {%- if first_block and first_block.settings.collection != blank -%}
+      {%- assign bt_first_col = collections[first_block.settings.collection] -%}
+    {%- endif -%}
+
+    {%- comment -%} Pre-render all products from all blocks for "All" tab {%- endcomment -%}
+    {%- assign bt_all_products = '' -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'bought_together_tab' and block.settings.collection != blank -%}
+        {%- assign bt_col_inner = collections[block.settings.collection] -%}
+        {%- for p in bt_col_inner.products limit: 2 -%}
+          {%- assign p_on_sale = false -%}
+          {%- if p.compare_at_price > p.price -%}{%- assign p_on_sale = true -%}{%- endif -%}
+          <div class="flex flex-col gap-3" data-tab-id="all {{ block.id }}">
+            <a href="{{ p.url }}" class="block aspect-[2/3] rounded-[4px] overflow-hidden bg-[#f3f4f6] relative">
+              {%- if p.featured_image -%}
+                <img
+                  src="{{ p.featured_image | image_url: width: 400 }}"
+                  alt="{{ p.featured_image.alt | default: p.title | escape }}"
+                  loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover object-top"
+                >
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'absolute inset-0 w-full h-full object-cover' }}
+              {%- endif -%}
+            </a>
+            <a href="{{ p.url }}" class="flex flex-col gap-1 no-underline">
+              {%- if p.vendor != blank -%}
+                <p class="font-[Poppins] text-[12px] text-[#7c7c7c] uppercase leading-normal truncate">{{ p.vendor }}</p>
+              {%- endif -%}
+              <p class="font-[Poppins] text-[14px] text-black leading-normal line-clamp-2">{{ p.title }}</p>
+              <div class="flex items-center gap-2 flex-wrap">
+                {%- if p_on_sale -%}
+                  <span class="font-[Poppins] text-[14px] font-semibold text-[#d33593] leading-normal whitespace-nowrap">{{ p.price | money }}</span>
+                  <span class="font-[Poppins] text-[14px] text-[#7c7c7c] line-through leading-normal whitespace-nowrap">{{ p.compare_at_price | money }}</span>
+                  {%- assign p_disc = p.compare_at_price | minus: p.price | times: 100 | divided_by: p.compare_at_price | round -%}
+                  <span class="font-[Poppins] text-[14px] font-semibold text-[#f31b1b] leading-normal whitespace-nowrap">{{ p_disc }}%</span>
+                {%- else -%}
+                  <span class="font-[Poppins] text-[14px] font-semibold text-black leading-normal whitespace-nowrap">{{ p.price | money }}</span>
+                {%- endif -%}
+              </div>
+            </a>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+
+
+<script>
+(function() {
+
+  // ── Embed product JSON for JS ──
+  var productData = JSON.parse(document.getElementById('ann-pdp-product').textContent);
+  var variants    = productData.variants || [];
+  var moneyFormat = {{ shop.money_format | json }};
+  var selectedVariantId = {{ current_variant.id }};
+  var qty = 1;
+
+  function fmt(cents) {
+    return (cents / 100).toFixed(2);
+  }
+
+  function fmtMoney(cents) {
+    var placeholderRegex = /\{\{\s*(\w+)\s*\}\}/;
+    function withDelimiters(n, precision, thousands, decimal) {
+      precision = precision == null ? 2 : precision;
+      thousands = thousands || ',';
+      decimal   = decimal   || '.';
+      var fixed = (n / 100).toFixed(precision);
+      var parts = fixed.split('.');
+      var whole = parts[0].replace(/(\d)(?=(\d\d\d)+(?!\d))/g, '$1' + thousands);
+      return whole + (parts[1] ? decimal + parts[1] : '');
+    }
+    var match = moneyFormat.match(placeholderRegex);
+    if (!match) return String(cents / 100);
+    var value;
+    switch (match[1]) {
+      case 'amount':                              value = withDelimiters(cents, 2); break;
+      case 'amount_no_decimals':                  value = withDelimiters(cents, 0); break;
+      case 'amount_with_comma_separator':         value = withDelimiters(cents, 2, '.', ','); break;
+      case 'amount_no_decimals_with_comma_separator': value = withDelimiters(cents, 0, '.', ','); break;
+      case 'amount_no_decimals_with_space_separator': value = withDelimiters(cents, 0, ' '); break;
+      case 'amount_with_apostrophe_separator':    value = withDelimiters(cents, 2, "'"); break;
+      default: value = withDelimiters(cents, 2);
+    }
+    return moneyFormat.replace(placeholderRegex, value);
+  }
+
+  // ── Thumbnail gallery ──
+  var mainImg    = document.getElementById('ann-pdp-main-img');
+  var thumbBtns  = document.querySelectorAll('.ann-pdp-thumb');
+  var dotBtns    = document.querySelectorAll('.ann-pdp-dot');
+
+  function setActiveThumb(index) {
+    thumbBtns.forEach(function(b, i) {
+      b.classList.toggle('ring-black', i === index);
+      b.classList.toggle('ring-transparent', i !== index);
+    });
+    dotBtns.forEach(function(d, i) {
+      d.classList.toggle('bg-black', i === index);
+      d.classList.toggle('bg-[#ccc]', i !== index);
+    });
+  }
+
+  function switchImage(src, alt, index) {
+    if (!mainImg) return;
+    mainImg.src = src;
+    mainImg.alt = alt;
+    setActiveThumb(index);
+    // Scroll thumb into view
+    var thumbsWrap = document.getElementById('ann-pdp-thumbs-wrap');
+    if (thumbsWrap && thumbBtns[index]) {
+      var thumbTop = thumbBtns[index].offsetTop;
+      var wrapH    = thumbsWrap.clientHeight;
+      var thumbH   = thumbBtns[index].clientHeight;
+      thumbsWrap.scrollTop = thumbTop - wrapH / 2 + thumbH / 2;
+    }
+  }
+
+  thumbBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      switchImage(this.dataset.imageSrc, this.dataset.imageAlt, parseInt(this.dataset.index, 10));
+    });
+  });
+  dotBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      switchImage(this.dataset.imageSrc, this.dataset.imageAlt, parseInt(this.dataset.index, 10));
+    });
+  });
+
+  // Center thumb strip on load (matches Figma -translate-y-1/2 top-50% centering)
+  var thumbsWrapInit = document.getElementById('ann-pdp-thumbs-wrap');
+  if (thumbsWrapInit) {
+    setTimeout(function() {
+      thumbsWrapInit.scrollTop = Math.max(0, (thumbsWrapInit.scrollHeight - thumbsWrapInit.clientHeight) / 2);
+    }, 0);
+  }
+
+  // ── Lightbox ──
+  var lightbox      = document.getElementById('ann-pdp-lightbox');
+  var lightboxImg   = document.getElementById('ann-pdp-lightbox-img');
+  var lightboxClose = document.getElementById('ann-pdp-lightbox-close');
+  var zoomBtn       = document.getElementById('ann-pdp-zoom-btn');
+
+  function openLightbox() {
+    if (!lightbox || !mainImg) return;
+    lightboxImg.src = mainImg.src.replace(/width=\d+/, 'width=1400');
+    lightboxImg.alt = mainImg.alt;
+    lightbox.classList.remove('hidden');
+    lightbox.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+  if (zoomBtn) zoomBtn.addEventListener('click', openLightbox);
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', function(e) { if (e.target === lightbox) closeLightbox(); });
+  }
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+
+  // ── Size / Variant selector ──
+  var sizeBtns    = document.querySelectorAll('.ann-pdp-size-btn');
+  var variantIdEl = document.getElementById('ann-pdp-variant-id');
+  var sizeError   = document.getElementById('ann-pdp-size-error');
+  var atcBtn      = document.getElementById('ann-pdp-atc');
+  var skuEl       = document.getElementById('ann-pdp-sku-val');
+  var priceRow    = document.getElementById('ann-pdp-price-row');
+
+  function updatePriceRow(variant) {
+    if (!priceRow) return;
+    var price    = variant.price;
+    var compare  = variant.compare_at_price;
+    if (compare && compare > price) {
+      var disc = Math.round((1 - price / compare) * 100);
+      priceRow.innerHTML =
+        '<span class="font-[Poppins] text-[28px] font-semibold text-[#d33593] leading-normal whitespace-nowrap">' + fmtMoney(price) + '</span>' +
+        '<span class="font-[Poppins] text-[20px] text-black line-through leading-normal whitespace-nowrap">' + fmtMoney(compare) + '</span>' +
+        '<span class="font-[Poppins] text-[20px] font-semibold text-[#f31b1b] leading-normal whitespace-nowrap">' + disc + '%</span>';
+    } else {
+      priceRow.innerHTML =
+        '<span class="font-[Poppins] text-[20px] font-semibold text-black leading-normal whitespace-nowrap">' + fmtMoney(price) + '</span>';
+    }
+  }
+
+  function updateVariant(variantId) {
+    selectedVariantId = variantId;
+    if (variantIdEl) variantIdEl.value = variantId;
+    var variant = variants.find(function(v) { return v.id === variantId; });
+    if (!variant) return;
+    // Price
+    updatePriceRow(variant);
+    // SKU
+    if (skuEl) skuEl.textContent = variant.sku || '';
+    // ATC availability
+    if (atcBtn) {
+      atcBtn.disabled = !variant.available;
+      atcBtn.textContent = variant.available ? 'Add to Cart' : 'Sold Out';
+    }
+    // Variant image
+    if (variant.featured_image && mainImg) {
+      var vImg = variant.featured_image;
+      var vSrc = vImg.src + (vImg.src.indexOf('?') >= 0 ? '&' : '?') + 'width=900';
+      mainImg.src = vSrc;
+      mainImg.alt = vImg.alt || productData.title;
+      // Find matching thumb index
+      var imgIndex = productData.images.findIndex(function(img) { return img.id === vImg.id; });
+      if (imgIndex >= 0) setActiveThumb(imgIndex);
+    }
+  }
+
+  sizeBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      if (this.dataset.available === 'false') return;
+      sizeBtns.forEach(function(b) {
+        b.classList.remove('!border-2', '!border-black');
+        b.classList.add('border', 'border-[#cacaca]');
+      });
+      this.classList.add('!border-2', '!border-black');
+      this.classList.remove('border', 'border-[#cacaca]');
+      if (sizeError) sizeError.classList.add('hidden');
+      updateVariant(parseInt(this.dataset.variantId, 10));
+    });
+  });
+
+  // Auto-select first available size if the URL-loaded variant is sold out
+  (function() {
+    var currentData = variants.find(function(v) { return v.id === selectedVariantId; });
+    if (currentData && !currentData.available) {
+      var firstAvailBtn = Array.from(sizeBtns).find(function(b) { return b.dataset.available !== 'false'; });
+      if (firstAvailBtn) {
+        firstAvailBtn.click();
+      } else {
+        var firstAvail = variants.find(function(v) { return v.available; });
+        if (firstAvail) updateVariant(firstAvail.id);
+      }
+    }
+  })();
+
+  // ── Qty stepper ──
+  var qtyDisplay = document.getElementById('ann-pdp-qty-display');
+  var qtyInput   = document.getElementById('ann-pdp-qty-input');
+
+  document.getElementById('ann-pdp-qty-minus') && document.getElementById('ann-pdp-qty-minus').addEventListener('click', function() {
+    qty = Math.max(1, qty - 1);
+    if (qtyDisplay) qtyDisplay.textContent = qty < 10 ? '0' + qty : qty;
+    if (qtyInput)   qtyInput.value = qty;
+  });
+  document.getElementById('ann-pdp-qty-plus') && document.getElementById('ann-pdp-qty-plus').addEventListener('click', function() {
+    qty = qty + 1;
+    if (qtyDisplay) qtyDisplay.textContent = qty < 10 ? '0' + qty : qty;
+    if (qtyInput)   qtyInput.value = qty;
+  });
+
+  // ── Add to Cart ──
+  var pdpForm  = document.getElementById('ann-pdp-form');
+  var atcMsg   = document.getElementById('ann-pdp-atc-msg');
+
+  if (pdpForm) {
+    pdpForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      // Require size selection if size option exists
+      if (sizeBtns.length > 0) {
+        var anySelected = Array.from(sizeBtns).some(function(b) {
+          return b.classList.contains('!border-black');
+        });
+        if (!anySelected) {
+          if (sizeError) sizeError.classList.remove('hidden');
+          return;
+        }
+      }
+      if (!atcBtn || atcBtn.disabled) return;
+      atcBtn.disabled = true;
+      atcBtn.textContent = 'Adding…';
+      var formData = new FormData();
+      formData.append('id', selectedVariantId);
+      formData.append('quantity', qty);
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        body: formData
+      })
+      .then(function(r) {
+        if (!r.ok) {
+          return r.json().then(function(data) {
+            throw new Error(data.description || data.message || 'Could not add to cart.');
+          });
+        }
+        return r.json();
+      })
+      .then(function() {
+        atcBtn.textContent = 'Added!';
+        if (atcMsg) {
+          atcMsg.textContent = '✓ Added to your cart.';
+          atcMsg.className = 'font-[Poppins] text-[12px] mt-3 leading-normal text-[#2e7d32]';
+        }
+        fetch('/cart.js', { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+          .then(function(r) { return r.json(); })
+          .then(function(cart) {
+            document.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart: cart } }));
+            var el = document.getElementById('ann-cart-count');
+            if (el) el.textContent = cart.item_count;
+          });
+        setTimeout(function() {
+          atcBtn.textContent = 'Add to Cart';
+          atcBtn.disabled = false;
+          if (atcMsg) atcMsg.className = 'hidden';
+        }, 2000);
+      })
+      .catch(function(err) {
+        atcBtn.textContent = 'Add to Cart';
+        atcBtn.disabled = false;
+        if (atcMsg) {
+          atcMsg.textContent = err.message || 'Something went wrong. Please try again.';
+          atcMsg.className = 'font-[Poppins] text-[12px] mt-3 leading-normal text-[#f31b1b]';
+        }
+      });
+    });
+  }
+
+  // ── Wishlist ──
+  (function() {
+    var WL_KEY = 'ann_wishlist';
+    function wlGet() {
+      try { return JSON.parse(localStorage.getItem(WL_KEY) || '[]'); } catch(e) { return []; }
+    }
+    function wlSet(items) { localStorage.setItem(WL_KEY, JSON.stringify(items)); }
+
+    var wlBtn = document.getElementById('ann-pdp-wishlist');
+    if (!wlBtn) return;
+
+    var productId = parseInt(wlBtn.dataset.productId, 10);
+
+    function setWlState(wished) {
+      var svg = wlBtn.querySelector('svg');
+      if (svg) svg.setAttribute('fill', wished ? '#000' : 'none');
+      wlBtn.setAttribute('aria-label', wished ? 'Remove from favourites' : 'Add to favourites');
+    }
+
+    // Set initial heart state from localStorage
+    setWlState(wlGet().some(function(i) { return i.productId === productId; }));
+
+    wlBtn.addEventListener('click', function() {
+      var items  = wlGet();
+      var idx    = items.findIndex(function(i) { return i.productId === productId; });
+      var wished = idx >= 0;
+      if (wished) {
+        items.splice(idx, 1);
+        wlSet(items);
+        setWlState(false);
+      } else {
+        var variant  = variants.find(function(v) { return v.id === selectedVariantId; });
+        var rawImg   = productData.featured_image;
+        var imgSrc   = rawImg ? (rawImg.src || rawImg) : null;
+        if (imgSrc) imgSrc += (imgSrc.indexOf('?') >= 0 ? '&' : '?') + 'width=160';
+        items.push({
+          productId:      productId,
+          variantId:      selectedVariantId,
+          title:          productData.title,
+          vendor:         productData.vendor || '',
+          price:          variant ? variant.price : (productData.price_min || 0),
+          compareAtPrice: variant ? (variant.compare_at_price || 0) : 0,
+          image:          imgSrc,
+          url:            productData.url
+        });
+        wlSet(items);
+        setWlState(true);
+      }
+      // Update badge in header (if already loaded)
+      if (typeof window.annUpdateWlBadge === 'function') window.annUpdateWlBadge();
+      document.dispatchEvent(new CustomEvent('ann:wishlist:updated', {
+        detail: { productId: productId, inWishlist: !wished }
+      }));
+    });
+
+    // Sync heart if moved-to-cart or removed from another tab/drawer
+    document.addEventListener('ann:wishlist:updated', function(e) {
+      if (e.detail && e.detail.productId === productId) {
+        setWlState(e.detail.inWishlist);
+      }
+    });
+  })();
+
+  // ── Accordion ──
+  window.annPdpToggleAccordion = function(btn) {
+    var isOpen  = btn.getAttribute('aria-expanded') === 'true';
+    var bodyId  = btn.getAttribute('aria-controls');
+    var body    = document.getElementById(bodyId);
+    var chevron = btn.querySelector('.ann-pdp-chevron');
+    btn.setAttribute('aria-expanded', !isOpen);
+    if (body)   body.classList.toggle('hidden', isOpen);
+    if (chevron) chevron.classList.toggle('rotate-180', !isOpen);
+  };
+
+  // ── Recommended For You ──
+  var recGrid = document.getElementById('ann-pdp-recommended-grid');
+
+  function renderProductCard(p) {
+    var onSale = p.compare_at_price_max && p.compare_at_price_max > p.price_min;
+    var imgUrl = p.featured_image
+      ? (p.featured_image.url || p.featured_image)
+      : null;
+    if (imgUrl && imgUrl.indexOf('?') < 0) imgUrl += '?width=400';
+    else if (imgUrl) imgUrl += '&width=400';
+
+    var priceHtml;
+    if (onSale) {
+      var disc = Math.round((1 - p.price_min / p.compare_at_price_max) * 100);
+      priceHtml = '<span class="font-[Poppins] text-[14px] font-semibold text-[#d33593] leading-normal whitespace-nowrap">' + fmtMoney(p.price_min) + '</span>' +
+        '<span class="font-[Poppins] text-[14px] text-[#7c7c7c] line-through leading-normal whitespace-nowrap">' + fmtMoney(p.compare_at_price_max) + '</span>' +
+        '<span class="font-[Poppins] text-[14px] font-semibold text-[#f31b1b] leading-normal whitespace-nowrap">' + disc + '%</span>';
+    } else {
+      priceHtml = '<span class="font-[Poppins] text-[14px] font-semibold text-black leading-normal whitespace-nowrap">' + fmtMoney(p.price_min) + '</span>';
+    }
+
+    return '<div class="flex flex-col gap-3">' +
+      '<a href="' + p.url + '" class="block aspect-[2/3] rounded-[4px] overflow-hidden bg-[#f3f4f6] relative">' +
+        (imgUrl ? '<img src="' + imgUrl + '" alt="' + (p.title || '') + '" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-top">' : '') +
+      '</a>' +
+      '<a href="' + p.url + '" class="flex flex-col gap-1 no-underline">' +
+        (p.vendor ? '<p class="font-[Poppins] text-[12px] text-[#7c7c7c] uppercase leading-normal truncate">' + p.vendor + '</p>' : '') +
+        '<p class="font-[Poppins] text-[14px] text-black leading-normal line-clamp-2">' + p.title + '</p>' +
+        '<div class="flex items-center gap-2 flex-wrap">' + priceHtml + '</div>' +
+      '</a>' +
+      '</div>';
+  }
+
+  if (recGrid) {
+    fetch('/recommendations/products.json?product_id={{ product.id }}&limit=6')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        var products = data.products || [];
+        if (products.length) {
+          recGrid.innerHTML = products.map(renderProductCard).join('');
+        } else {
+          document.getElementById('ann-pdp-recommended-section').style.display = 'none';
+        }
+      })
+      .catch(function() {
+        document.getElementById('ann-pdp-recommended-section').style.display = 'none';
+      });
+  }
+
+  // ── Bought Together tabs ──
+  var btTabs      = document.querySelectorAll('.ann-bt-tab');
+  var btGrid      = document.getElementById('ann-bt-grid');
+  var btIndicator = document.getElementById('ann-bt-indicator');
+
+  function moveIndicator(tab) {
+    if (!btIndicator || !tab) return;
+    btIndicator.style.width = tab.offsetWidth + 'px';
+    btIndicator.style.left  = tab.offsetLeft + 'px';
+  }
+
+  btTabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      btTabs.forEach(function(t) {
+        t.setAttribute('aria-selected', 'false');
+        t.classList.replace('text-black', 'text-[#a8a8a8]');
+      });
+      this.setAttribute('aria-selected', 'true');
+      this.classList.replace('text-[#a8a8a8]', 'text-black');
+      moveIndicator(this);
+
+      var tabId = this.dataset.tab;
+      if (btGrid) {
+        Array.from(btGrid.children).forEach(function(card) {
+          var tabs = card.dataset.tabId || '';
+          card.style.display = (tabId === 'all' || tabs.indexOf(tabId) >= 0) ? '' : 'none';
+        });
+      }
+    });
+  });
+
+  // Init indicator on first tab
+  if (btTabs[0]) {
+    setTimeout(function() { moveIndicator(btTabs[0]); }, 50);
+  }
+
+})();
+</script>
+
+
+{% schema %}
+{
+  "name": "Product Page",
+  "tag": "section",
+  "class": "annabelle-pdp-section",
+  "blocks": [
+    {
+      "type": "bought_together_tab",
+      "name": "Bought Together Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Tab label",
+          "default": "Category"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ]
+    }
+  ],
+  "settings": [],
+  "presets": [
+    {
+      "name": "Product Page"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+<style>
+  /* ── Annabelle Announcement Bar ── */
+  #annabelle-announcement-bar * { box-sizing: border-box; }
+
+  #annabelle-announcement-bar .announcement-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;        /* 12.8px — visible, not oversized */
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #333;
+    text-align: center;
+  }
+</style>
+
+<div
+  id="annabelle-announcement-bar"
+  class="border-b border-gray-200"
+  style="background: #f6f6f8; position: fixed; top: 0; left: 0; width: 100%; z-index: 201;"
+  style="position: fixed; top: 0; left: 0; width: 100%; z-index: 201;"
+  role="banner"
+  aria-label="Announcement"
+>
+  <div class="max-w-[1440px] mx-auto px-4 h-[32px] flex items-center justify-center">
+    {%- if section.settings.announcement_link != blank -%}
+      <a
+        href="{{ section.settings.announcement_link }}"
+        class="announcement-text hover:underline transition-all"
+      >
+        {{ section.settings.announcement_text }}
+      </a>
+    {%- else -%}
+      <p class="announcement-text m-0 p-0">
+        {{ section.settings.announcement_text }}
+      </p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "class": "annabelle-announcement-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement Text",
+      "default": "Free shipping in uaE on all orders above 100 aed"
+    },
+    {
+      "type": "url",
+      "id": "announcement_link",
+      "label": "Announcement Link (optional)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Annabelle Announcement Bar"
+    }
+  ]
+}
+{% endschema %}

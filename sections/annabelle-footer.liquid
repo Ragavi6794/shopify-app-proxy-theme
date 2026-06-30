@@ -1,0 +1,923 @@
+{%- comment -%}
+  Section : Annabelle Footer
+  Figma   : node 1074:9323
+  Layout  : Two-part footer:
+            1. Trust bar — bg-#f8f8f8, 4 badges (icon + title + description), separated by vertical dividers.
+            2. Main footer — bg-black:
+               • Top row: Contact Us | Logo + Social Commitment | We Accept (payment icons)
+               • Bottom: horizontal rule + 9 nav links (centered) + rule + copyright
+{%- endcomment -%}
+
+<style>
+  /* ── Scope ── */
+  #annabelle-footer-{{ section.id }} * { box-sizing: border-box; }
+
+  /* Black base prevents page-white bleeding through any sub-pixel gaps
+     between ft-trust-slider-wrap and ft-main */
+  #annabelle-footer-{{ section.id }} {
+    background: #000;
+  }
+
+  /* ════════════════════════════════════
+     TRUST BAR
+  ════════════════════════════════════ */
+  #annabelle-footer-{{ section.id }} .ft-trust-bar {
+    background: #f8f8f8;
+    padding: 24px 20px;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-trust-item {
+    flex: 1;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 0 24px;
+  }
+  #annabelle-footer-{{ section.id }} .ft-trust-item:first-child { padding-left: 0; }
+  #annabelle-footer-{{ section.id }} .ft-trust-item:last-child  { padding-right: 0; }
+  #annabelle-footer-{{ section.id }} .ft-trust-item + .ft-trust-item {
+    border-left: 1px solid #d4d4d4;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-trust-icon {
+    width: 36px;
+    height: 36px;
+    background: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+  }
+  #annabelle-footer-{{ section.id }} .ft-trust-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-trust-text {
+    flex: 1 0 0;
+    min-width: 1px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-trust-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #000;
+    text-transform: uppercase;
+    line-height: normal;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-trust-desc {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #000;
+    line-height: normal;
+    margin: 0;
+  }
+
+  /* ════════════════════════════════════
+     MAIN FOOTER
+  ════════════════════════════════════ */
+  #annabelle-footer-{{ section.id }} .ft-main {
+    background: #000;
+    padding: 72px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  /* ── Top 3-col row ── */
+  #annabelle-footer-{{ section.id }} .ft-top-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  /* ── Contact column ── */
+  #annabelle-footer-{{ section.id }} .ft-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 266px;
+    flex-shrink: 0;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-contact-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    margin: 0;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-contact-item a,
+  #annabelle-footer-{{ section.id }} .ft-contact-item span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #fff;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  #annabelle-footer-{{ section.id }} .ft-contact-item a:hover { opacity: 0.75; }
+
+  #annabelle-footer-{{ section.id }} .ft-contact-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #annabelle-footer-{{ section.id }} .ft-contact-icon svg { width: 16px; height: 16px; }
+
+  /* ── Center column ── */
+  #annabelle-footer-{{ section.id }} .ft-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    flex: 1;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-logo {
+    display: block;
+    max-height: 60px;
+    max-width: 220px;
+    object-fit: contain;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-style: italic;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-commitment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 616px;
+    width: 100%;
+    text-align: center;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-commitment-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+  }
+  #annabelle-footer-{{ section.id }} .ft-commitment-heading svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-commitment-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #fff;
+    line-height: normal;
+    margin: 0;
+  }
+  #annabelle-footer-{{ section.id }} .ft-commitment-text .ft-line     { display: block; font-size:12px; }
+  #annabelle-footer-{{ section.id }} .ft-commitment-text .text-red    { color: red; }
+  #annabelle-footer-{{ section.id }} .ft-commitment-text .text-teal   { color: #008c96; }
+
+  #annabelle-footer-{{ section.id }} .ft-charity-logos {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: center;
+  }
+  #annabelle-footer-{{ section.id }} .ft-charity-logos img {
+    height: 39px;
+    width: 153px;
+    object-fit: cover;
+  }
+
+  /* ── Payment column ── */
+  #annabelle-footer-{{ section.id }} .ft-payment {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 266px;
+    flex-shrink: 0;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-payment-heading {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    margin: 0;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-payment-img {
+    max-width: 202px;
+    height: auto;
+    display: block;
+  }
+
+  /* ── Bottom: nav + copyright ── */
+  #annabelle-footer-{{ section.id }} .ft-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin: 0;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 48px;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  #annabelle-footer-{{ section.id }} .ft-nav a {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: normal;
+    transition: opacity 0.2s;
+  }
+  #annabelle-footer-{{ section.id }} .ft-nav a:hover { opacity: 0.65; }
+
+  #annabelle-footer-{{ section.id }} .ft-copyright {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: normal;
+    margin: 0;
+  }
+
+  /* ════════════════════════════════════
+     RESPONSIVE
+  ════════════════════════════════════ */
+  /* ── Tight desktop: 1024px–1279px ── */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #annabelle-footer-{{ section.id }} .ft-main { padding-left: 16px; padding-right: 16px; }
+    #annabelle-footer-{{ section.id }} .ft-top-row { gap: 20px; }
+    #annabelle-footer-{{ section.id }} .ft-contact,
+    #annabelle-footer-{{ section.id }} .ft-payment { width: 190px; }
+  }
+
+  /* ════ MOBILE (≤ 1023px) ════ */
+  @media (max-width: 1023px) {
+    /* Main footer: tight padding + 24px gap matching Figma */
+    #annabelle-footer-{{ section.id }} .ft-main {
+      padding: 24px 16px;
+      gap: 24px;
+    }
+
+    /* Collapse 3-col row into a single centered column */
+    #annabelle-footer-{{ section.id }} .ft-top-row {
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0;
+    }
+
+    /* ── 1st: Logo + Social Commitment ── */
+    #annabelle-footer-{{ section.id }} .ft-center {
+      order: 0;
+      width: 100%;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+    #annabelle-footer-{{ section.id }} .ft-logo {
+      max-height: 40px;
+      max-width: 145px;
+    }
+    #annabelle-footer-{{ section.id }} .ft-commitment { gap: 20px; }
+    #annabelle-footer-{{ section.id }} .ft-commitment-heading { font-size: 12px; }
+    #annabelle-footer-{{ section.id }} .ft-commitment-text {
+      font-size: 12px;
+      line-height: normal;
+    }
+    /* Flow as one paragraph (not two stacked blocks) */
+    #annabelle-footer-{{ section.id }} .ft-commitment-text .ft-line { display: inline; }
+
+    /* ── 2nd: Contact Us ── */
+    #annabelle-footer-{{ section.id }} .ft-contact {
+      order: 1;
+      width: 100%;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+    #annabelle-footer-{{ section.id }} .ft-contact-heading {
+      font-size: 12px;
+      text-align: center;
+    }
+    #annabelle-footer-{{ section.id }} .ft-contact-list { align-items: center; }
+    #annabelle-footer-{{ section.id }} .ft-contact-item a,
+    #annabelle-footer-{{ section.id }} .ft-contact-item span {
+      font-size: 12px;
+      font-weight: 300;
+    }
+
+    /* ── 3rd: We Accept ── */
+    #annabelle-footer-{{ section.id }} .ft-payment {
+      order: 2;
+      width: 100%;
+      align-items: center;
+      padding: 24px 0;
+    }
+    #annabelle-footer-{{ section.id }} .ft-payment-heading {
+      display: block;
+      font-size: 12px;
+      text-align: center;
+    }
+    #annabelle-footer-{{ section.id }} .ft-payment-img { margin: 0 auto; }
+    #annabelle-footer-{{ section.id }} .ft-payment > div { justify-content: center; }
+
+    /* ── Bottom: nav gap 16px ── */
+    #annabelle-footer-{{ section.id }} .ft-nav { gap: 10px 16px; }
+  }
+
+  /* ── Mobile trust slider ── */
+  @media (max-width: 1023px) {
+    #annabelle-footer-{{ section.id }} .ft-trust-slider-wrap {
+      overflow: hidden;
+      background: #f8f8f8;
+    }
+    #annabelle-footer-{{ section.id }} .ft-trust-bar {
+      flex-wrap: nowrap;
+      /* Remove horizontal padding from bar so item width === bar width === 100vw */
+      /* This ensures translateX(-100% * n) snaps exactly to each slide */
+      padding: 24px 0;
+      gap: 0;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+    #annabelle-footer-{{ section.id }} .ft-trust-item {
+      flex: 0 0 100%;
+      width: 100%;
+      /* Horizontal padding lives inside each item now */
+      padding: 0 16px;
+      border-left: none !important;
+    }
+    /* Dot indicators */
+    #annabelle-footer-{{ section.id }} .ft-trust-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 0 0 16px;
+      background: #f8f8f8;
+    }
+    #annabelle-footer-{{ section.id }} .ft-trust-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c8c8c8;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+    #annabelle-footer-{{ section.id }} .ft-trust-dot.is-active {
+      background: #000;
+      transform: scale(1.4);
+    }
+  }
+  /* Dots hidden on desktop */
+  @media (min-width: 1024px) {
+    #annabelle-footer-{{ section.id }} .ft-trust-dots { display: none; }
+    #annabelle-footer-{{ section.id }} .ft-trust-slider-wrap { overflow: visible; }
+  }
+
+  /* ≤480px: split commitment sentences into separate blocks so each wraps to ~2 lines
+     giving 4 lines total instead of a dangling "Department" on line 4 */
+  @media (max-width: 480px) {
+    #annabelle-footer-{{ section.id }} .ft-commitment-text .ft-line {
+      display: block;
+      font-size:12px;
+    }
+    /* Prevent browser from hyphenating or breaking words mid-character */
+    #annabelle-footer-{{ section.id }} .ft-commitment-text,
+    #annabelle-footer-{{ section.id }} .ft-commitment-text span {
+      word-break: normal;
+      overflow-wrap: normal;
+      hyphens: none;
+    }
+  }
+
+  /* ≤375px: compress nav gap + shrink font so all 9 links wrap into exactly 3 rows
+     Row 1: OUR STORY · STORES · SIZE GUIDE · PAYMENTS
+     Row 2: SHIPPING INFO · REFUNDS & RETURNS · PRIVACY POLICY
+     Row 3: TERMS & CONDITIONS · TRACK ORDER                          */
+  @media (max-width: 375px) {
+    #annabelle-footer-{{ section.id }} .ft-nav {
+      gap: 10px 8px;
+    }
+    #annabelle-footer-{{ section.id }} .ft-nav a {
+      font-size: 11px;
+    }
+  }
+</style>
+
+{%- comment -%} ── SVG icon library ── {%- endcomment -%}
+{%- capture icon_shipping -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7z"/>
+  <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+</svg>
+{%- endcapture -%}
+{%- capture icon_support -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+</svg>
+{%- endcapture -%}
+{%- capture icon_return -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/>
+</svg>
+{%- endcapture -%}
+{%- capture icon_secure -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  <polyline points="9 12 11 14 15 10"/>
+</svg>
+{%- endcapture -%}
+{%- capture icon_whatsapp -%}
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+</svg>
+{%- endcapture -%}
+{%- capture icon_email -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+  <polyline points="22,6 12,13 2,6"/>
+</svg>
+{%- endcapture -%}
+
+<footer id="annabelle-footer-{{ section.id }}" role="contentinfo">
+
+  {%- comment -%} ════ TRUST BAR ════ {%- endcomment -%}
+  {%- assign trust_blocks = section.blocks | where: 'type', 'trust_item' -%}
+  {%- if trust_blocks.size > 0 -%}
+    <div class="ft-trust-slider-wrap" id="ft-trust-wrap-{{ section.id }}">
+      <div class="ft-trust-bar" id="ft-trust-bar-{{ section.id }}">
+        {%- for block in trust_blocks -%}
+          <div class="ft-trust-item" {{ block.shopify_attributes }}>
+            <div class="ft-trust-icon">
+              {%- case block.settings.icon -%}
+                {%- when 'shipping' -%}{{ icon_shipping }}
+                {%- when 'support' -%}{{ icon_support }}
+                {%- when 'return' -%}{{ icon_return }}
+                {%- when 'secure' -%}{{ icon_secure }}
+                {%- else -%}{{ icon_secure }}
+              {%- endcase -%}
+            </div>
+            <div class="ft-trust-text">
+              {%- if block.settings.title != blank -%}
+                <p class="ft-trust-title">{{ block.settings.title }}</p>
+              {%- endif -%}
+              {%- if block.settings.description != blank -%}
+                <p class="ft-trust-desc">{{ block.settings.description }}</p>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- comment -%} Dot indicators (mobile slider only) {%- endcomment -%}
+      <div class="ft-trust-dots" id="ft-trust-dots-{{ section.id }}" role="tablist" aria-label="USP slides">
+        {%- for block in trust_blocks -%}
+          <button
+            class="ft-trust-dot{% if forloop.first %} is-active{% endif %}"
+            data-index="{{ forloop.index0 }}"
+            aria-label="Slide {{ forloop.index }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          ></button>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} ════ MAIN FOOTER ════ {%- endcomment -%}
+  <div class="ft-main">
+
+    {%- comment -%} ── Top row: 3 columns ── {%- endcomment -%}
+    <div class="ft-top-row">
+
+      {%- comment -%} ── Contact Us ── {%- endcomment -%}
+      <div class="ft-contact">
+        <p class="ft-contact-heading">Contact Us:</p>
+        <ul class="ft-contact-list">
+          {%- if section.settings.contact_phone != blank -%}
+            <li class="ft-contact-item">
+              <span class="ft-contact-icon">{{ icon_whatsapp }}</span>
+              <a href="https://wa.me/{{ section.settings.contact_phone | remove: '+' | remove: ' ' }}">
+                {{ section.settings.contact_phone }}
+              </a>
+            </li>
+          {%- endif -%}
+          {%- if section.settings.contact_email != blank -%}
+            <li class="ft-contact-item">
+              <span class="ft-contact-icon">{{ icon_email }}</span>
+              <a href="mailto:{{ section.settings.contact_email }}">
+                {{ section.settings.contact_email }}
+              </a>
+            </li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      {%- comment -%} ── Center: Logo + Commitment ── {%- endcomment -%}
+      <div class="ft-center">
+        {%- if section.settings.footer_logo != blank -%}
+          <img
+            class="ft-logo"
+            src="{{ section.settings.footer_logo | image_url: width: 440 }}"
+            alt="{{ shop.name }}"
+            loading="lazy"
+            width="{{ section.settings.footer_logo.width }}"
+            height="{{ section.settings.footer_logo.height }}"
+          >
+        {%- else -%}
+          <a href="{{ routes.root_url }}" class="ft-logo-text">{{ shop.name }}</a>
+        {%- endif -%}
+
+        {%- if section.settings.show_commitment -%}
+          <div class="ft-commitment">
+            <p class="ft-commitment-heading">
+              <svg viewBox="0 0 2048 2048" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M1344 0q26 0 45 19l640 640q19 19 19 45t-19 45l-243 243q25 25 49 48t42 47t30 54t12 67q0 40-15 76t-41 63t-61 43t-75 17q-2 41-17 75t-40 60t-60 41t-75 16q-1 40-17 75t-43 61t-63 42t-76 15q-32 0-65-11q-11 31-29 56t-44 44t-55 29t-63 10q-26 0-46-4t-37-14t-34-22t-35-29q-35 32-68 50t-84 19q-40 0-76-15t-63-41t-43-61t-17-76q-39-1-74-16t-61-41t-41-61t-16-74q-40-1-74-16t-60-41t-41-61t-17-74q-41-1-76-17t-61-43t-41-62t-15-76t15-77t44-65l106-107L19 749Q0 730 0 704t19-45L659 19q19-19 45-19t45 19l132 132q13-4 50-17t87-29t103-35t102-34t81-26t40-10M312 960q-29 0-50 21l-113 112q-21 21-21 51t20 50t51 21q31 0 51-20l113-112q21-21 21-51t-21-51t-51-21m192 192q-14 0-27 5t-24 16l-112 113q-21 21-21 51q0 29 21 49t51 21q14 0 27-5t24-15l112-113q21-21 21-50q0-30-21-51t-51-21m192 192q-29 0-50 21l-113 112q-21 21-21 51t20 50t51 21q31 0 51-20l113-112q21-21 21-51t-21-51t-51-21m8 377q0 29 21 49t51 21q14 0 27-5t24-15l112-113q21-21 21-50q0-30-21-51t-51-21q-14 0-27 5t-24 16l-112 113q-21 21-21 51m1016-441q29 0 50-21t22-50q0-30-21-51l-632-633q-3-3-10-5t-14-4t-15-3t-12-1q-26 0-49 10t-41 27t-28 41t-10 50q0 53-20 99t-55 82t-81 55t-100 20q-40 0-75-15t-61-41t-41-61t-15-75q0-24 5-53t16-52l187-375q9-16 27-26l-43-43l-550 549l135 134q45-5 85 6t70 37t48 63t19 83q40 2 75 16t60 40t41 60t16 76q40 2 75 16t60 40t41 60t16 76q41 2 76 17t61 41t41 62t15 77q0 45-18 84t-52 68q15 14 27 23t35 9q29 0 50-21t22-50q0-30-21-51l90-91l65 64q23 21 50 21q29 0 50-21t22-50q0-30-21-51l-113-113l91-90l112 112q21 21 51 21t51-21t21-51t-21-51l-113-112l91-91l113 113q21 21 50 21m173-576l-566-567l-504 168l-174 348q-5 9-7 25t-2 26q0 26 19 45t45 19q27 0 50-10t40-27t28-41t10-50q0-53 20-99t55-82t81-55t100-20q16 0 34 3t38 8t35 14t29 21l472 472z"/>
+              </svg>
+              Our Social Commitment
+            </p>
+            <p class="ft-commitment-text">
+              <span class="ft-line">Annabelle pledges to donate 1 USD per online transaction to the <span class="text-red">Emirates Red Crescent.</span></span>
+              <span class="ft-line">This license is approved by <span class="text-teal">Islamic affairs &amp; Charitable Activities Department</span></span>
+            </p>
+            {%- if section.settings.charity_logo_1 != blank or section.settings.charity_logo_2 != blank -%}
+              <div class="ft-charity-logos">
+                {%- if section.settings.charity_logo_1 != blank -%}
+                  <img
+                    src="{{ section.settings.charity_logo_1 | image_url: width: 200 }}"
+                    alt="{{ section.settings.charity_logo_1.alt | default: 'Charity partner' | escape }}"
+                    loading="lazy"
+                    width="200"
+                    height="{{ 200 | divided_by: section.settings.charity_logo_1.aspect_ratio | round }}"
+                  >
+                {%- endif -%}
+                {%- if section.settings.charity_logo_2 != blank -%}
+                  <img
+                    src="{{ section.settings.charity_logo_2 | image_url: width: 200 }}"
+                    alt="{{ section.settings.charity_logo_2.alt | default: 'Charity partner' | escape }}"
+                    loading="lazy"
+                    width="200"
+                    height="{{ 200 | divided_by: section.settings.charity_logo_2.aspect_ratio | round }}"
+                  >
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} ── We Accept ── {%- endcomment -%}
+      <div class="ft-payment">
+        <p class="ft-payment-heading">We Accept:</p>
+        {%- if section.settings.payment_icons != blank -%}
+          <img
+            class="ft-payment-img"
+            src="{{ section.settings.payment_icons | image_url: width: 300 }}"
+            alt="Accepted payment methods"
+            loading="lazy"
+            width="{{ section.settings.payment_icons.width }}"
+            height="{{ section.settings.payment_icons.height }}"
+          >
+        {%- else -%}
+          {%- comment -%} Shopify native payment icons fallback ─ {%- endcomment -%}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            {%- for type in shop.enabled_payment_types -%}
+              {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+    </div>
+
+    {%- comment -%} ── Bottom nav + copyright ── {%- endcomment -%}
+    <div class="ft-bottom">
+      <hr class="ft-divider" aria-hidden="true">
+
+      {%- assign nav_blocks = section.blocks | where: 'type', 'nav_link' -%}
+      {%- if nav_blocks.size > 0 -%}
+        <nav aria-label="Footer navigation">
+          <ul class="ft-nav">
+            {%- for block in nav_blocks -%}
+              {%- if block.settings.label != blank -%}
+                <li {{ block.shopify_attributes }}>
+                  <a href="{{ block.settings.link | default: '#' }}">
+                    {{- block.settings.label -}}
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      <hr class="ft-divider" aria-hidden="true">
+
+      <p class="ft-copyright">
+        {{ section.settings.copyright | default: '&copy; 2021 Annabelle. All Rights Reserved.' }}
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+(function() {
+  if (window.innerWidth >= 1024) return; // desktop: no slider
+
+  var bar     = document.getElementById('ft-trust-bar-{{ section.id }}');
+  var dots    = document.querySelectorAll('#ft-trust-dots-{{ section.id }} .ft-trust-dot');
+  var items   = bar ? bar.querySelectorAll('.ft-trust-item') : [];
+  var total   = items.length;
+  if (!bar || total < 2) return;
+
+  var current = 0;
+  var timer;
+
+  function goTo(index) {
+    current = (index + total) % total;
+    bar.style.transform = 'translateX(-' + (100 * current) + '%)';
+    dots.forEach(function(dot, i) {
+      var active = i === current;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  function startAuto() {
+    clearInterval(timer);
+    timer = setInterval(function() { goTo(current + 1); }, 3500);
+  }
+
+  // Dot clicks
+  dots.forEach(function(dot) {
+    dot.addEventListener('click', function() {
+      goTo(parseInt(this.dataset.index, 10));
+      startAuto();
+    });
+  });
+
+  // Touch swipe
+  var touchStartX = 0;
+  bar.addEventListener('touchstart', function(e) {
+    touchStartX = e.touches[0].clientX;
+    clearInterval(timer);
+  }, { passive: true });
+  bar.addEventListener('touchend', function(e) {
+    var diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
+    startAuto();
+  }, { passive: true });
+
+  startAuto();
+})();
+</script>
+
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "section",
+  "class": "annabelle-footer-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "footer_logo",
+      "label": "Footer logo (white version)",
+      "info": "Recommended: white/transparent PNG, max height 60px"
+    },
+    {
+      "type": "header",
+      "content": "Contact"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "WhatsApp / Phone",
+      "default": "+971563980606"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Email address",
+      "default": "customercare@annabelleme.com"
+    },
+    {
+      "type": "header",
+      "content": "Social Commitment"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_commitment",
+      "label": "Show Social Commitment block",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "charity_logo_1",
+      "label": "Charity logo 1 (Islamic Affairs)"
+    },
+    {
+      "type": "image_picker",
+      "id": "charity_logo_2",
+      "label": "Charity logo 2 (Emirates Red Crescent)"
+    },
+    {
+      "type": "header",
+      "content": "Payment icons"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icons",
+      "label": "Payment icons image",
+      "info": "Upload a combined image of accepted payment methods. Falls back to Shopify's enabled payment types."
+    },
+    {
+      "type": "header",
+      "content": "Copyright"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright text",
+      "default": "© 2021 Annabelle. All Rights Reserved."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust Badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "shipping", "label": "Delivery / Shipping" },
+            { "value": "support",  "label": "Support / Headset" },
+            { "value": "return",   "label": "Return / Refresh" },
+            { "value": "secure",   "label": "Secure / Shield" }
+          ],
+          "default": "shipping"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "FREE DELIVERY"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Free UAE delivery on orders above AED 150 & GCC delivery above AED 250."
+        }
+      ]
+    },
+    {
+      "type": "nav_link",
+      "name": "Nav Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Link label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "settings": {
+        "contact_phone": "+971563980606",
+        "contact_email": "customercare@annabelleme.com",
+        "show_commitment": true,
+        "copyright": "© 2021 Annabelle. All Rights Reserved."
+      },
+      "blocks": [
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "shipping",
+            "title": "FREE DELIVERY",
+            "description": "Free UAE delivery on orders above AED 150 & GCC delivery above AED 250."
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "support",
+            "title": "SUPPORT 24/7",
+            "description": "Contact us 24 hours a day, 7 days a week"
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "return",
+            "title": "7 DAYS RETURN",
+            "description": "Simply return it within 7 days for an exchange"
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "secure",
+            "title": "100% PAYMENT SECURE",
+            "description": "We ensure secure card payments"
+          }
+        },
+        { "type": "nav_link", "settings": { "label": "Our Story" } },
+        { "type": "nav_link", "settings": { "label": "Stores" } },
+        { "type": "nav_link", "settings": { "label": "Size Guide" } },
+        { "type": "nav_link", "settings": { "label": "Payments" } },
+        { "type": "nav_link", "settings": { "label": "Shipping Info" } },
+        { "type": "nav_link", "settings": { "label": "Refunds & Returns" } },
+        { "type": "nav_link", "settings": { "label": "Privacy Policy" } },
+        { "type": "nav_link", "settings": { "label": "Terms & Conditions" } },
+        { "type": "nav_link", "settings": { "label": "Track Order" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

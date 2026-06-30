@@ -1,0 +1,260 @@
+{% doc %}
+  Share Cart modal.
+
+  Renders the overlay shown when a customer clicks the Share Cart button.
+  Holds five regions, each driven by share-cart.js:
+    - sc-address-form : delivery address fields (Scenario 2, hidden by default)
+    - sc-link-box     : generated share URL + copy control (hidden by default)
+    - sc-loading      : busy state while a link is generated (hidden by default)
+    - sc-error        : failure message (hidden by default)
+    - sc-modal-close  : dismiss control
+
+  All copy is sourced from the share_cart locale namespace. Address field
+  labels reuse the existing customer.addresses keys.
+
+  Usage:
+    {% render 'share-cart-modal' %}
+{% enddoc %}
+<div
+  id="share-cart-modal"
+  class="sc-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="sc-modal-title"
+  aria-hidden="true"
+  hidden
+>
+  <div class="sc-modal__box" role="document">
+    <button
+      type="button"
+      id="sc-modal-close"
+      class="sc-modal__close"
+      aria-label="{{ 'accessibility.close' | t }}"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+
+    <h2 id="sc-modal-title" class="sc-modal__title">{{ 'share_cart.modal_title' | t }}</h2>
+
+    <form id="sc-address-form" class="sc-form" novalidate hidden>
+      <div class="sc-form__row">
+        <div class="sc-form__field">
+          <label for="sc-first-name">{{ 'customer.addresses.first_name' | t }}</label>
+          <input type="text" id="sc-first-name" name="firstName" autocomplete="given-name">
+        </div>
+        <div class="sc-form__field">
+          <label for="sc-last-name">{{ 'customer.addresses.last_name' | t }}</label>
+          <input type="text" id="sc-last-name" name="lastName" autocomplete="family-name">
+        </div>
+      </div>
+
+      <div class="sc-form__field">
+        <label for="sc-address1">{{ 'customer.addresses.address1' | t }}</label>
+        <input type="text" id="sc-address1" name="address1" autocomplete="address-line1">
+      </div>
+
+      <div class="sc-form__row">
+        <div class="sc-form__field">
+          <label for="sc-city">{{ 'customer.addresses.city' | t }}</label>
+          <input type="text" id="sc-city" name="city" autocomplete="address-level2">
+        </div>
+        <div class="sc-form__field">
+          <label for="sc-province">{{ 'customer.addresses.province' | t }}</label>
+          <input type="text" id="sc-province" name="province" autocomplete="address-level1">
+        </div>
+      </div>
+
+      <div class="sc-form__row">
+        <div class="sc-form__field">
+          <label for="sc-zip">{{ 'customer.addresses.zip' | t }}</label>
+          <input type="text" id="sc-zip" name="zip" autocomplete="postal-code">
+        </div>
+        <div class="sc-form__field">
+          <label for="sc-country">{{ 'customer.addresses.country' | t }}</label>
+          <input type="text" id="sc-country" name="country" autocomplete="country-name">
+        </div>
+      </div>
+
+      <div class="sc-form__row">
+        <div class="sc-form__field">
+          <label for="sc-phone">{{ 'customer.addresses.phone' | t }}</label>
+          <input type="tel" id="sc-phone" name="phone" autocomplete="tel">
+        </div>
+      </div>
+
+      <button type="button" id="sc-generate-btn" class="sc-btn">{{ 'share_cart.generate_link' | t }}</button>
+    </form>
+
+    <div id="sc-link-box" class="sc-link-box" hidden>
+      <div class="sc-link-box__row">
+        <input
+          type="text"
+          id="sc-link-input"
+          class="sc-input"
+          readonly
+          aria-label="{{ 'share_cart.modal_title' | t }}"
+        >
+        <button type="button" id="sc-copy-btn" class="sc-btn sc-btn--copy">{{ 'share_cart.copy_link' | t }}</button>
+      </div>
+      <div id="sc-copy-msg" class="sc-link-box__msg" role="status" hidden>{{ 'share_cart.copied' | t }}</div>
+    </div>
+
+    <div id="sc-loading" class="sc-state" role="status" hidden>{{ 'share_cart.generating' | t }}</div>
+
+    <div id="sc-error" class="sc-state sc-state--error" role="alert" hidden>{{ 'share_cart.error' | t }}</div>
+  </div>
+</div>
+
+{% stylesheet %}
+.sc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.sc-modal:not([hidden]) {
+  display: flex;
+}
+
+.sc-modal__box {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 28px 24px 24px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.sc-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  font-size: 26px;
+  line-height: 1;
+  color: #333;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.sc-modal__close:hover {
+  background: #f2f2f2;
+}
+
+.sc-modal__title {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.sc-form:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 4px;
+}
+
+.sc-form__row {
+  display: flex;
+  gap: 12px;
+}
+
+.sc-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sc-form__field label {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sc-form input,
+.sc-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.sc-form input:focus,
+.sc-input:focus {
+  outline: none;
+  border-color: #008060;
+}
+
+.sc-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: #008060;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sc-btn:hover {
+  background: #006e52;
+}
+
+.sc-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sc-btn--copy {
+  width: auto;
+  margin-top: 0;
+  flex-shrink: 0;
+  background: #333;
+}
+
+.sc-btn--copy:hover {
+  background: #1a1a1a;
+}
+
+.sc-link-box__row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.sc-link-box__msg {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #008060;
+}
+
+.sc-state {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #555;
+}
+
+.sc-state--error {
+  color: #c0392b;
+}
+
+@media (max-width: 480px) {
+  .sc-form__row {
+    flex-direction: column;
+  }
+}
+{% endstylesheet %}

@@ -1,0 +1,96 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "annabelle-collection": {
+      "type": "annabelle-collection",
+      "blocks": {
+        "cat-1": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/4e7ee23a494b532079e5db77edfa13f5c45a2811.png",
+            "label": "Pyjamas",
+            "link_collection": "trending-now",
+            "link_url": ""
+          }
+        },
+        "cat-2": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/601966ecd30afc7666859aed26ab492a7843489b.jpg",
+            "label": "LoungeWear",
+            "link_collection": "trending-now",
+            "link_url": ""
+          }
+        },
+        "cat-3": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Frame_213.png",
+            "label": "Dresses",
+            "link_collection": "women",
+            "link_url": ""
+          }
+        },
+        "cat-4": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Frame_214.png",
+            "label": "Mix & Match",
+            "link_collection": "lingerie",
+            "link_url": ""
+          }
+        },
+        "cat-5": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/71799d84a326068c82e999daa6d932ae0e30f744_1.png",
+            "label": "Robes",
+            "link_collection": "trending-now",
+            "link_url": ""
+          }
+        },
+        "cat-6": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Frame_216.png",
+            "label": "Onesie",
+            "link_collection": "women",
+            "link_url": ""
+          }
+        },
+        "cat-7": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Frame_217.png",
+            "label": "Slippers",
+            "link_collection": "lingerie",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "cat-1",
+        "cat-2",
+        "cat-3",
+        "cat-4",
+        "cat-5",
+        "cat-6",
+        "cat-7"
+      ],
+      "settings": {
+        "products_per_page": 16
+      }
+    }
+  },
+  "order": [
+    "annabelle-collection"
+  ]
+}

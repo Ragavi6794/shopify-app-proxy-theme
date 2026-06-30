@@ -1,0 +1,664 @@
+{%- comment -%}
+  Section : Annabelle Featured Collection
+  Figma   : node 227:1473
+  Layout  : Heading + "See All" link, 6-col product grid with color variant swatches.
+            No hover overlays — clean product cards only.
+{%- endcomment -%}
+
+<style>
+  /* ── Scope ── */
+  #annabelle-fc-{{ section.id }} * { box-sizing: border-box; }
+
+  /* ── Section wrapper ── */
+  #annabelle-fc-{{ section.id }} {
+    padding: 40px 20px;
+    background: #fff;
+  }
+
+  /* ── Header row ── */
+  /* Section header row (Figma 227:1474) */
+  #annabelle-fc-{{ section.id }} .fc-header {
+    display: flex;
+    align-content: stretch;
+    align-items: center;
+    line-height: normal;
+    font-style: normal;
+    position: relative;
+    width: 100%;
+    color: #000;
+    margin-bottom: 24px;
+  }
+  /* Section title (Figma 227:1475) */
+  #annabelle-fc-{{ section.id }} .fc-heading {
+    flex: 1 0 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: normal;
+    min-width: 1px;
+    position: relative;
+    margin: 0;
+  }
+  /* See All link (Figma 227:1476) */
+  #annabelle-fc-{{ section.id }} .fc-see-all {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    font-style: normal;
+    line-height: normal;
+    color: #000;
+    text-align: right;
+    text-decoration: underline;
+    text-decoration-style: solid;
+    white-space: nowrap;
+    flex-shrink: 0;
+    position: relative;
+    transition: opacity 0.2s;
+  }
+  #annabelle-fc-{{ section.id }} .fc-see-all:hover { opacity: 0.6; }
+
+  /* ── Product grid ── */
+  #annabelle-fc-{{ section.id }} .fc-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+  }
+
+  /* ── Product card (Figma 227:1479) ── */
+  #annabelle-fc-{{ section.id }} .fc-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-content: stretch;
+    gap: 12px;
+    position: relative;
+    width: 100%;
+    flex: 1 0 0;
+    cursor: pointer;
+  }
+  /* Info block (Figma 227:1482) */
+  #annabelle-fc-{{ section.id }} .fc-card-link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-content: stretch;
+    gap: 4px;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* ── Quick View button ── */
+  #annabelle-fc-{{ section.id }} .fc-qv-btn {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 11px 8px;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 3;
+  }
+  #annabelle-fc-{{ section.id }} .fc-card-img:hover .fc-qv-btn {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (hover: none) {
+    #annabelle-fc-{{ section.id }} .fc-qv-btn { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Card image wrapper ── */
+  #annabelle-fc-{{ section.id }} .fc-card-img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #d9d9d9;
+    flex-shrink: 0;
+  }
+
+  #annabelle-fc-{{ section.id }} .fc-card-img img:not(.fc-badge) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  #annabelle-fc-{{ section.id }} .fc-card-img .card-img-primary {
+    opacity: 1;
+    transition: opacity 0.4s ease;
+  }
+  #annabelle-fc-{{ section.id }} .fc-card-img .card-img-hover {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  #annabelle-fc-{{ section.id }} .fc-card:hover .fc-card-img .card-img-primary {
+    opacity: 0;
+  }
+  #annabelle-fc-{{ section.id }} .fc-card:hover .fc-card-img .card-img-hover {
+    opacity: 1;
+  }
+
+  /* ── Swatches row (bottom of image) ── */
+  #annabelle-fc-{{ section.id }} .fc-swatches {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    z-index: 2;
+  }
+
+  #annabelle-fc-{{ section.id }} .fc-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  #annabelle-fc-{{ section.id }} .fc-swatch img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ── Image link overlay (sits over img, below badge/swatches/button) ── */
+  #annabelle-fc-{{ section.id }} .fc-img-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+  }
+
+  /* ── Promo badge image (Figma 515:5723 "image 13") ── */
+  #annabelle-fc-{{ section.id }} .fc-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 2;
+    display: block;
+  }
+
+  /* ── Promo badge (bottom-right of image) — Figma 227:1481 "image 12" ── */
+  #annabelle-fc-{{ section.id }} .fc-promo-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 4;
+    display: block;
+  }
+
+  /* ── Card text ── */
+  /* Vendor (Figma 227:1483) */
+  #annabelle-fc-{{ section.id }} .fc-vendor {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    font-style: normal;
+    color: #7c7c7c;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    line-height: normal;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    margin: 0;
+  }
+  /* Title (Figma 227:1484) */
+  #annabelle-fc-{{ section.id }} .fc-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    font-style: normal;
+    color: #000;
+    line-height: normal;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    margin: 0;
+    min-height: 1.4em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    {% comment %} text-overflow: ellipsis; {% endcomment %}
+  }
+
+
+  @media (max-width: 767px) {
+    #annabelle-fc-{{ section.id }} .fc-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    font-style: normal;
+    color: #000;
+    line-height: normal;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    margin: 0;
+    min-height: 1.4em;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  }
+  /* Price row (Figma 227:1485) */
+  #annabelle-fc-{{ section.id }} .fc-price-row {
+    display: flex;
+    align-content: stretch;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+  }
+
+  /* Price spans (icon + number) */
+  #annabelle-fc-{{ section.id }} .fc-price,
+  #annabelle-fc-{{ section.id }} .fc-compare {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  /* Currency icon wrapper (Figma 227:1486) */
+  #annabelle-fc-{{ section.id }} .price-currency-wrap {
+    display: flex;
+    align-content: stretch;
+    align-items: center;
+    padding-bottom: 2px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  /* Currency icon box (Figma 227:1487) */
+  #annabelle-fc-{{ section.id }} .price-currency-box {
+    position: relative;
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+  }
+  #annabelle-fc-{{ section.id }} .price-currency-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  #annabelle-fc-{{ section.id }} .price-currency-img {
+    position: absolute;
+    height: 87%;
+    left: 0;
+    top: 7.69%;
+    width: 100%;
+    max-width: none;
+  }
+  /* Price number (Figma 227:1488) */
+  #annabelle-fc-{{ section.id }} .price-amount {
+    position: relative;
+    flex-shrink: 0;
+    white-space: nowrap;
+    line-height: normal;
+    font-style: normal;
+  }
+
+  #annabelle-fc-{{ section.id }} .fc-price {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  #annabelle-fc-{{ section.id }} .fc-price.sale { color: #d33593; }
+
+  #annabelle-fc-{{ section.id }} .fc-compare {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #7c7c7c;
+    text-decoration: line-through;
+    line-height: normal;
+    white-space: nowrap;
+  }
+
+  #annabelle-fc-{{ section.id }} .fc-discount {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f31b1b;
+    line-height: normal;
+    white-space: nowrap;
+  }
+
+  /* ── Placeholder card ── */
+  #annabelle-fc-{{ section.id }} .fc-placeholder {
+    aspect-ratio: 2 / 3;
+    background: #f3f4f6;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    color: #9ca3af;
+  }
+  #annabelle-fc-{{ section.id }} .fc-placeholder svg {
+    opacity: 0.4;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1399px) {
+    #annabelle-fc-{{ section.id }} .fc-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  @media (max-width: 1023px) {
+    #annabelle-fc-{{ section.id }} .fc-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+  }
+  @media (max-width: 767px) {
+    #annabelle-fc-{{ section.id }} {
+      padding: 28px 16px;
+    }
+    #annabelle-fc-{{ section.id }} .fc-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+  }
+</style>
+
+<section id="annabelle-fc-{{ section.id }}">
+
+  {%- assign fc_collection = collections[section.settings.collection] -%}
+  {%- assign fc_limit = section.settings.products_count | default: 6 -%}
+
+  {%- comment -%} ── HEADER ── {%- endcomment -%}
+  <div class="fc-header">
+    <h2 class="fc-heading">{{ section.settings.heading }}</h2>
+
+    {%- if fc_collection != blank -%}
+      <a
+        href="{{ fc_collection.url }}"
+        class="fc-see-all"
+        aria-label="See all {{ fc_collection.title }} products"
+      >
+        {{- section.settings.see_all_label | default: 'See All' -}}
+      </a>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} ── PRODUCT GRID ── {%- endcomment -%}
+  <div class="fc-grid">
+
+
+    {%- if fc_collection != blank and fc_collection.products_count > 0 -%}
+
+      {%- for product in fc_collection.products limit: fc_limit -%}
+
+        {%- assign fc_on_sale = false -%}
+        {%- if product.compare_at_price > product.price -%}
+          {%- assign fc_on_sale = true -%}
+          {%- assign fc_discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | round -%}
+        {%- endif -%}
+
+        <div class="fc-card">
+
+          {%- comment -%} ── Embedded product data (no AJAX needed for Quick View) ── {%- endcomment -%}
+          <script type="application/json" class="ann-qv-data">{{ product | json }}</script>
+
+          {%- comment -%} ── IMAGE + SWATCHES ── {%- endcomment -%}
+          <div class="fc-card-img">
+
+            {%- if fc_on_sale -%}
+              <img src="{{ 'product-sale-banner.png' | asset_url }}" alt="3 for 149, 5 for 239" class="fc-badge" width="48" height="48">
+            {%- endif -%}
+
+            {%- if product.featured_image -%}
+              <img
+                class="card-img-primary"
+                src="{{ product.featured_image | image_url: width: 400 }}"
+                srcset="
+                  {{ product.featured_image | image_url: width: 300 }} 300w,
+                  {{ product.featured_image | image_url: width: 400 }} 400w,
+                  {{ product.featured_image | image_url: width: 600 }} 600w
+                "
+                sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1399px) 25vw, 16vw"
+                alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                width="{{ product.featured_image.width }}"
+                height="{{ product.featured_image.height }}"
+              >
+              {%- if product.images.size > 1 -%}
+                <img
+                  class="card-img-hover"
+                  src="{{ product.images[1] | image_url: width: 400 }}"
+                  srcset="
+                    {{ product.images[1] | image_url: width: 300 }} 300w,
+                    {{ product.images[1] | image_url: width: 400 }} 400w,
+                    {{ product.images[1] | image_url: width: 600 }} 600w
+                  "
+                  sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1399px) 25vw, 16vw"
+                  alt=""
+                  loading="lazy"
+                  aria-hidden="true"
+                  width="{{ product.images[1].width }}"
+                  height="{{ product.images[1].height }}"
+                >
+              {%- endif -%}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'w-full h-full object-cover' }}
+            {%- endif -%}
+
+            {%- comment -%} Transparent link overlay — sits above image (z-index:1), below badge/swatches/button {%- endcomment -%}
+            <a class="fc-card-link fc-img-overlay" href="{{ product.url }}" aria-label="{{ product.title | escape }}"></a>
+
+            {%- comment -%} ── COLOR SWATCHES ── {%- endcomment -%}
+            {%- assign color_option_index = nil -%}
+            {%- for option in product.options -%}
+              {%- assign option_downcase = option | downcase -%}
+              {%- if option_downcase == 'color' or option_downcase == 'colour' -%}
+                {%- assign color_option_index = forloop.index0 -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            {%- if color_option_index != nil -%}
+              {%- assign shown_swatches = 0 -%}
+              <div class="fc-swatches">
+                {%- for variant in product.variants -%}
+                  {%- if shown_swatches >= 5 -%}{%- break -%}{%- endif -%}
+                  {%- assign variant_color = variant.options[color_option_index] -%}
+                  {%- assign swatch_image = variant.featured_image -%}
+
+                  {%- comment -%} Skip duplicate colors {%- endcomment -%}
+                  {%- assign is_duplicate = false -%}
+                  {%- for prev_variant in product.variants limit: forloop.index0 -%}
+                    {%- if prev_variant.options[color_option_index] == variant_color -%}
+                      {%- assign is_duplicate = true -%}
+                      {%- break -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+
+                  {%- unless is_duplicate -%}
+                    <span
+                      class="fc-swatch"
+                      title="{{ variant_color | escape }}"
+                      style="background-color: {{ variant_color | handle | replace: '-', '' }};"
+                    >
+                      {%- if swatch_image -%}
+                        <img
+                          src="{{ swatch_image | image_url: width: 48 }}"
+                          alt="{{ variant_color | escape }}"
+                          loading="lazy"
+                          width="48"
+                          height="48"
+                        >
+                      {%- endif -%}
+                    </span>
+                    {%- assign shown_swatches = shown_swatches | plus: 1 -%}
+                  {%- endunless -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+
+            <button class="fc-qv-btn" type="button" onclick="annQuickViewFromEl(this)">Quick View</button>
+
+            {%- comment -%} Promo badge — bottom-right corner (Figma 227:1481) {%- endcomment -%}
+            {%- assign fc_promo_badge = product.metafields.custom.promo_badge.value -%}
+            {%- unless fc_promo_badge -%}{%- assign fc_promo_badge = section.settings.badge_image -%}{%- endunless -%}
+            {%- if fc_promo_badge -%}
+              <img
+                src="{{ fc_promo_badge | image_url: width: 96 }}"
+                alt=""
+                class="fc-promo-badge"
+                loading="lazy"
+                width="48"
+                height="48"
+                aria-hidden="true"
+              >
+            {%- endif -%}
+
+          </div>{%- comment -%} end .fc-card-img {%- endcomment -%}
+
+          {%- comment -%} ── CARD INFO ── {%- endcomment -%}
+          <a class="fc-card-link" href="{{ product.url }}">
+            {%- if product.vendor != blank -%}
+              <p class="fc-vendor">{{ product.vendor }}</p>
+            {%- endif -%}
+            <p class="fc-title">{{ product.title }}</p>
+            <div class="fc-price-row">
+              <span class="fc-price{% if fc_on_sale %} sale{% endif %}"><span class="price-currency-wrap"><span class="price-currency-box"><span class="price-currency-clip" style="color:#d33593"><img src="{{ 'currency-aed-sale.svg' | asset_url }}" alt="" class="price-currency-img" aria-hidden="true" width="12" height="12"></span></span></span><span class="price-amount">{{ product.price | money_without_currency }}</span></span>
+              {%- if fc_on_sale -%}
+                <span class="fc-compare"><span class="price-currency-wrap"><span class="price-currency-clip"><img src="{{ 'currency-aed.png' | asset_url }}" alt="" class="price-currency-img" aria-hidden="true" width="12" height="12"></span></span><span class="price-amount">{{ product.compare_at_price | money_without_currency }}</span></span>
+                <span class="fc-discount">-{{ fc_discount }}%</span>
+              {%- endif -%}
+            </div>
+          </a>
+
+        </div>
+
+      {%- endfor -%}
+
+    {%- else -%}
+
+      {%- comment -%} ── PLACEHOLDER CARDS ── {%- endcomment -%}
+      {%- for i in (1..fc_limit) -%}
+        <div class="fc-card">
+          <div class="fc-placeholder">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="48" height="48" rx="4" fill="#e5e7eb"/>
+              <path d="M16 32L22 24L26 28L30 22L34 32H16Z" fill="#9ca3af"/>
+              <circle cx="20" cy="20" r="3" fill="#9ca3af"/>
+            </svg>
+          </div>
+          <p class="fc-vendor">Brand</p>
+          <p class="fc-title">Product name</p>
+          <div class="fc-price-row">
+            <span class="fc-price">$0.00</span>
+          </div>
+        </div>
+      {%- endfor -%}
+
+    {%- endif -%}
+
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "tag": "section",
+  "class": "annabelle-featured-collection-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Lingerie"
+    },
+    {
+      "type": "text",
+      "id": "see_all_label",
+      "label": "\"See All\" link text",
+      "default": "See All"
+    },
+    {
+      "type": "url",
+      "id": "see_all_link",
+      "label": "\"See All\" link URL"
+    },
+    {
+      "type": "header",
+      "content": "Products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "label": "Number of products",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image",
+      "label": "Promo Badge Image",
+      "info": "Optional 48×48px circular sticker shown at the bottom-right of every product image."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection",
+      "settings": {
+        "heading": "Lingerie",
+        "see_all_label": "See All",
+        "products_count": 6
+      }
+    }
+  ]
+}
+{% endschema %}

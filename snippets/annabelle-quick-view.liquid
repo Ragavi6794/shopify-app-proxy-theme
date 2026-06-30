@@ -1,0 +1,772 @@
+{%- comment -%}
+  Snippet : Annabelle Quick View Modal
+  Figma   : node 2156:8335
+  Usage   : {% render 'annabelle-quick-view' %}  (once, in theme.liquid before </body>)
+  Trigger : window.annQuickView('product-handle')
+{%- endcomment -%}
+
+<style>
+  /* ── Overlay ── */
+  #ann-qv-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 400;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #ann-qv-overlay.is-open { display: flex; }
+
+  /* ── Modal panel ── */
+  #ann-qv-modal {
+    background: #fff;
+    box-shadow: 0px 0px 9px rgba(0,0,0,0.06);
+    border-radius: 4px;
+    width: 100%;
+    max-width: 1061px;
+    max-height: 90vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  #ann-qv-modal::-webkit-scrollbar { display: none; }
+  #ann-qv-modal * { box-sizing: border-box; }
+
+  /* ── Header ── */
+  #ann-qv-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border-bottom: 1px solid #e5e5e5;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  #ann-qv-header h2 {
+    flex: 1;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #000;
+    margin: 0;
+    line-height: normal;
+  }
+  #ann-qv-close {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #000;
+    flex-shrink: 0;
+    padding: 0;
+  }
+  #ann-qv-close svg { width: 24px; height: 24px; }
+
+  /* ── Body ── */
+  #ann-qv-body {
+    display: flex;
+    gap: 24px;
+    padding: 20px;
+    align-items: flex-start;
+  }
+
+  /* ── Left: image ── */
+  #ann-qv-image-wrap {
+    width: 451px;
+    min-width: 451px;
+    height: 676px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #f3f4f6;
+    flex-shrink: 0;
+  }
+  #ann-qv-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  /* ── Right: details ── */
+  #ann-qv-details {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Vendor logo */
+  #ann-qv-vendor-logo {
+    height: 48px;
+    max-width: 140px;
+    object-fit: contain;
+    display: block;
+  }
+  #ann-qv-vendor-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #7c7c7c;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Title + price */
+  #ann-qv-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #000;
+    margin: 0 0 8px;
+    line-height: normal;
+  }
+  #ann-qv-price-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  #ann-qv-price-sale {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #d33593;
+    line-height: normal;
+  }
+  #ann-qv-price-regular {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #000;
+    line-height: normal;
+  }
+  #ann-qv-price-compare {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #7c7c7c;
+    text-decoration: line-through;
+    line-height: normal;
+  }
+  #ann-qv-price-badge {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #f31b1b;
+    line-height: normal;
+  }
+
+  /* Divider */
+  .ann-qv-divider {
+    height: 1px;
+    background: #e5e5e5;
+    width: 100%;
+  }
+
+  /* Details accordion */
+  .ann-qv-accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    gap: 20px;
+  }
+  .ann-qv-accordion-header span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #000;
+  }
+  .ann-qv-accordion-chevron {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .ann-qv-accordion-chevron.is-open { transform: rotate(180deg); }
+  .ann-qv-accordion-body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #000;
+    line-height: 1.6;
+    padding-top: 8px;
+  }
+  .ann-qv-accordion-body ul {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* Size selector */
+  .ann-qv-section-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #000;
+  }
+  .ann-qv-section-label .req { color: #f31b1b; }
+  .ann-qv-size-guide {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #d33593;
+    text-decoration: underline;
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+  .ann-qv-sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .ann-qv-size-btn {
+    border: 1px solid #cacaca;
+    border-radius: 4px;
+    padding: 14px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #000;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .ann-qv-size-btn:hover { border-color: #888; }
+  .ann-qv-size-btn.is-selected { border-color: #000; border-width: 2px; }
+  .ann-qv-size-btn.is-unavailable { opacity: 0.4; cursor: default; text-decoration: line-through; }
+
+  /* Qty + ATC row */
+  #ann-qv-atc-row {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .ann-qv-qty {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 0.5px solid #000;
+    border-radius: 4px;
+    padding: 12px 16px;
+    flex-shrink: 0;
+    background: #fff;
+  }
+  .ann-qv-qty-btn {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #000;
+    padding: 0;
+    font-size: 20px;
+    line-height: 1;
+  }
+  #ann-qv-qty-val {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #000;
+    min-width: 24px;
+    text-align: center;
+  }
+  #ann-qv-atc-btn {
+    flex: 1;
+    background: #000;
+    border: none;
+    border-radius: 4px;
+    padding: 15px 24px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    white-space: nowrap;
+  }
+  #ann-qv-atc-btn:hover { opacity: 0.85; }
+  #ann-qv-atc-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  #ann-qv-wishlist-btn {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #000;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  #ann-qv-wishlist-btn:hover { background: #fafafa; }
+  #ann-qv-wishlist-btn svg { width: 24px; height: 24px; color: #000; }
+
+  /* Footer */
+  #ann-qv-footer {
+    padding: 16px 20px 20px;
+    text-align: center;
+  }
+  #ann-qv-view-product {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #000;
+    text-decoration: underline;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  #ann-qv-view-product:hover { opacity: 0.7; }
+
+  /* Loading state */
+  #ann-qv-loading {
+    display: none;
+    flex: 1;
+    min-height: 220px;
+    align-items: center;
+    justify-content: center;
+  }
+  .ann-qv-spinner {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .ann-qv-spinner span {
+    display: block;
+    width: 5px;
+    height: 44px;
+    background: #000;
+    border-radius: 2px;
+    animation: ann-qv-bar 0.9s ease-in-out infinite;
+  }
+  .ann-qv-spinner span:nth-child(1) { animation-delay: 0s; }
+  .ann-qv-spinner span:nth-child(2) { animation-delay: 0.12s; }
+  .ann-qv-spinner span:nth-child(3) { animation-delay: 0.24s; }
+  .ann-qv-spinner span:nth-child(4) { animation-delay: 0.36s; }
+  .ann-qv-spinner span:nth-child(5) { animation-delay: 0.48s; }
+  .ann-qv-spinner span:nth-child(6) { animation-delay: 0.6s; }
+  @keyframes ann-qv-bar {
+    0%, 100% { transform: scaleY(0.3); opacity: 0.4; }
+    50%       { transform: scaleY(1);   opacity: 1; }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    #ann-qv-overlay { padding: 0; align-items: flex-end; }
+    #ann-qv-modal { max-width: 100%; max-height: 92vh; border-radius: 12px 12px 0 0; }
+    #ann-qv-body { flex-direction: column; }
+    #ann-qv-image-wrap { width: 100%; min-width: 0; height: auto; }
+    #ann-qv-image-wrap img { height: auto; object-fit: contain; object-position: top center; }
+  }
+  @media (max-width: 1023px) and (min-width: 768px) {
+    #ann-qv-image-wrap { width: 300px; min-width: 300px; height: 440px; }
+  }
+</style>
+
+{%- comment -%} ── MODAL HTML ── {%- endcomment -%}
+<div id="ann-qv-overlay" role="dialog" aria-modal="true" aria-labelledby="ann-qv-title-el" aria-hidden="true">
+  <div id="ann-qv-modal">
+
+    {%- comment -%} Header {%- endcomment -%}
+    <div id="ann-qv-header">
+      <h2>Quick View</h2>
+      <button id="ann-qv-close" aria-label="Close Quick View">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    {%- comment -%} Loading {%- endcomment -%}
+    <div id="ann-qv-loading">
+      <div class="ann-qv-spinner">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    {%- comment -%} Body {%- endcomment -%}
+    <div id="ann-qv-body" style="display:none;">
+
+      {%- comment -%} Left: image {%- endcomment -%}
+      <div id="ann-qv-image-wrap">
+        <img id="ann-qv-img" src="" alt="">
+      </div>
+
+      {%- comment -%} Right: details {%- endcomment -%}
+      <div id="ann-qv-details">
+
+        {%- comment -%} Vendor {%- endcomment -%}
+        <div id="ann-qv-vendor-wrap"></div>
+
+        {%- comment -%} Title + price {%- endcomment -%}
+        <div>
+          <p id="ann-qv-title-el" class="ann-qv-detail-title"></p>
+          <div id="ann-qv-price-row"></div>
+        </div>
+
+        {%- comment -%} Details accordion {%- endcomment -%}
+        <div>
+          <div class="ann-qv-accordion-header" onclick="annQvToggleDetails()">
+            <span>Details</span>
+            <svg class="ann-qv-accordion-chevron is-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+          <div id="ann-qv-accordion-body" class="ann-qv-accordion-body"></div>
+        </div>
+
+        <div class="ann-qv-divider"></div>
+
+        {%- comment -%} Size {%- endcomment -%}
+        <div id="ann-qv-size-section" style="display:none;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <span class="ann-qv-section-label">Size <span class="req">*</span></span>
+            <a href="/pages/size-guide" class="ann-qv-size-guide" target="_blank">Size Guide</a>
+          </div>
+          <div id="ann-qv-sizes" class="ann-qv-sizes"></div>
+        </div>
+
+        <div class="ann-qv-divider"></div>
+
+        {%- comment -%} Qty + ATC + Wishlist {%- endcomment -%}
+        <div id="ann-qv-atc-row">
+          <div class="ann-qv-qty">
+            <button class="ann-qv-qty-btn" onclick="annQvQty(-1)" aria-label="Decrease quantity">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <span id="ann-qv-qty-val">1</span>
+            <button class="ann-qv-qty-btn" onclick="annQvQty(1)" aria-label="Increase quantity">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+          <button id="ann-qv-atc-btn" type="button">Add to Cart</button>
+          <button id="ann-qv-wishlist-btn" aria-label="Add to wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+
+        <div class="ann-qv-divider"></div>
+
+      </div>
+    </div>
+
+    {%- comment -%} Footer {%- endcomment -%}
+    <div id="ann-qv-footer" style="display:none;">
+      <a id="ann-qv-view-product" href="#">View Product</a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function() {
+  var overlay    = document.getElementById('ann-qv-overlay');
+  var loading    = document.getElementById('ann-qv-loading');
+  var body       = document.getElementById('ann-qv-body');
+  var footer     = document.getElementById('ann-qv-footer');
+  var closeBtn   = document.getElementById('ann-qv-close');
+  var imgEl      = document.getElementById('ann-qv-img');
+  var vendorWrap = document.getElementById('ann-qv-vendor-wrap');
+  var titleEl    = document.getElementById('ann-qv-title-el');
+  var priceRow   = document.getElementById('ann-qv-price-row');
+  var descBody   = document.getElementById('ann-qv-accordion-body');
+  var sizeSection= document.getElementById('ann-qv-size-section');
+  var sizesWrap  = document.getElementById('ann-qv-sizes');
+  var qtyVal     = document.getElementById('ann-qv-qty-val');
+  var atcBtn     = document.getElementById('ann-qv-atc-btn');
+  var viewLink   = document.getElementById('ann-qv-view-product');
+  var currency   = '{{ cart.currency.iso_code | default: "AED" }}';
+
+  var _qty = 1;
+  var _selectedVariantId = null;
+  var _variants = [];
+  var _currentProduct = null;
+
+  // ── Wishlist helpers ──
+  var WL_KEY = 'ann_wishlist';
+  function wlGet() { try { return JSON.parse(localStorage.getItem(WL_KEY) || '[]'); } catch(e) { return []; } }
+  function wlSet(items) { localStorage.setItem(WL_KEY, JSON.stringify(items)); }
+
+  var wlBtn = document.getElementById('ann-qv-wishlist-btn');
+  var wlPath = wlBtn ? wlBtn.querySelector('path') : null;
+
+  function setQvWlState(wished) {
+    if (!wlPath) return;
+    wlPath.setAttribute('fill', wished ? '#000' : 'none');
+    if (wlBtn) wlBtn.setAttribute('aria-label', wished ? 'Remove from wishlist' : 'Add to wishlist');
+  }
+
+  function syncQvHeart() {
+    if (!_currentProduct) return;
+    var wished = wlGet().some(function(i) { return i.productId === _currentProduct.id; });
+    setQvWlState(wished);
+  }
+
+  if (wlBtn) {
+    wlBtn.addEventListener('click', function() {
+      if (!_currentProduct) return;
+      var items = wlGet();
+      var pid = _currentProduct.id;
+      var idx = items.findIndex(function(i) { return i.productId === pid; });
+      var inWishlist;
+      if (idx >= 0) {
+        items.splice(idx, 1);
+        inWishlist = false;
+      } else {
+        var vid = _selectedVariantId || (_currentProduct.variants && _currentProduct.variants[0] && _currentProduct.variants[0].id);
+        var img = _currentProduct.featured_image || (_currentProduct.images && _currentProduct.images[0]);
+        var imgUrl = img ? (typeof img === 'string' ? img : (img.src || '')) : '';
+        items.push({
+          productId: pid,
+          variantId: vid,
+          title: _currentProduct.title,
+          vendor: _currentProduct.vendor || '',
+          price: _currentProduct.price_min || _currentProduct.price,
+          image: imgUrl,
+          url: '/products/' + _currentProduct.handle
+        });
+        inWishlist = true;
+      }
+      wlSet(items);
+      setQvWlState(inWishlist);
+      if (typeof window.annUpdateWlBadge === 'function') window.annUpdateWlBadge();
+      document.dispatchEvent(new CustomEvent('ann:wishlist:updated', { detail: { productId: pid, inWishlist: inWishlist } }));
+    });
+  }
+
+  document.addEventListener('ann:wishlist:updated', syncQvHeart);
+
+  // ── Open / Close ──
+  function openModal() {
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    body.style.display = 'none';
+    footer.style.display = 'none';
+    loading.style.display = 'none';
+    _qty = 1;
+    _selectedVariantId = null;
+    if (qtyVal) qtyVal.textContent = '1';
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+
+  // ── Format price ──
+  function fmt(cents) { return currency + ' ' + (cents / 100).toFixed(2); }
+
+  // ── Render product ──
+  function renderProduct(p) {
+    _currentProduct = p;
+
+    // Image
+    var featImg = p.featured_image || (p.images && p.images[0]);
+    if (featImg) {
+      var url = typeof featImg === 'string' ? featImg : (featImg.src || '');
+      imgEl.src = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'width=900';
+      imgEl.alt = p.title;
+    }
+
+    // Vendor
+    vendorWrap.innerHTML = p.vendor
+      ? '<span class="ann-qv-vendor-text">' + p.vendor + '</span>'
+      : '';
+
+    // Title
+    titleEl.textContent = p.title;
+    titleEl.style.cssText = 'font-family:\'Poppins\',sans-serif;font-size:20px;font-weight:600;color:#000;margin:0 0 8px;line-height:normal;';
+
+    // Price
+    var minPrice = p.price_min || p.price;
+    var cmpPrice = p.compare_at_price_max;
+    var priceHtml = '';
+    if (cmpPrice && cmpPrice > minPrice) {
+      var disc = Math.round((1 - minPrice / cmpPrice) * 100);
+      priceHtml = '<span id="ann-qv-price-sale">' + fmt(minPrice) + '</span>'
+        + '<span id="ann-qv-price-compare">' + fmt(cmpPrice) + '</span>'
+        + '<span id="ann-qv-price-badge">' + disc + '%</span>';
+    } else {
+      priceHtml = '<span id="ann-qv-price-regular">' + fmt(minPrice) + '</span>';
+    }
+    priceRow.innerHTML = priceHtml;
+
+    // Description → bullet list
+    var tmpDiv = document.createElement('div');
+    tmpDiv.innerHTML = p.description || '';
+    var listItems = Array.from(tmpDiv.querySelectorAll('li'));
+    if (listItems.length) {
+      descBody.innerHTML = '<ul>' + listItems.map(function(li){ return '<li>' + li.innerHTML + '</li>'; }).join('') + '</ul>';
+    } else {
+      var text = tmpDiv.textContent.trim();
+      descBody.innerHTML = text ? '<p style="margin:0;">' + text + '</p>' : '';
+    }
+
+    // Sizes
+    _variants = p.variants || [];
+    var sizeOption = null;
+    var sizeOptionIndex = 0;
+    if (p.options) {
+      p.options.forEach(function(opt, i) {
+        if (opt.toLowerCase() === 'size') { sizeOption = opt; sizeOptionIndex = i; }
+      });
+    }
+
+    if (sizeOption && _variants.length > 1) {
+      var seen = {};
+      var sizeBtns = '';
+      _variants.forEach(function(v) {
+        var sizeVal = v['option' + (sizeOptionIndex + 1)];
+        if (seen[sizeVal]) return;
+        seen[sizeVal] = true;
+        var unavail = !v.available ? ' is-unavailable' : '';
+        sizeBtns += '<button class="ann-qv-size-btn' + unavail + '" data-variant="' + v.id + '" data-size="' + sizeVal + '" onclick="annQvSelectSize(this)">' + sizeVal + '</button>';
+      });
+      sizesWrap.innerHTML = sizeBtns;
+      sizeSection.style.display = 'block';
+      // Default to first available
+      var firstAvail = _variants.find(function(v){ return v.available; });
+      if (firstAvail) {
+        _selectedVariantId = firstAvail.id;
+        var btn = sizesWrap.querySelector('[data-variant="' + firstAvail.id + '"]');
+        if (btn) btn.classList.add('is-selected');
+      }
+    } else {
+      sizeSection.style.display = 'none';
+      _selectedVariantId = _variants[0] ? _variants[0].id : null;
+    }
+
+    // View product link
+    viewLink.href = '/products/' + p.handle;
+
+    // Show
+    loading.style.display = 'none';
+    body.style.display = 'flex';
+    footer.style.display = 'block';
+    syncQvHeart();
+  }
+
+  // ── DOM-embedded trigger (reads .ann-qv-data JSON embedded in the card) ──
+  window.annQuickViewFromEl = function(btn) {
+    var card = btn.closest('.fc-card, .product-card');
+    if (!card) return;
+    var scriptEl = card.querySelector('.ann-qv-data');
+    if (!scriptEl) return;
+    body.style.display = 'none';
+    footer.style.display = 'none';
+    openModal();
+    /* Show spinner AFTER modal is visible so the CSS animation fires correctly */
+    requestAnimationFrame(function() {
+      loading.style.display = 'flex';
+    });
+    setTimeout(function() {
+      try {
+        var product = JSON.parse(scriptEl.textContent);
+        renderProduct(product);
+      } catch(e) {
+        loading.innerHTML = '<p style="font-family:Poppins,sans-serif;font-size:14px;color:#7c7c7c;">Could not load product.<\/p>';
+      }
+    }, 500);
+  };
+
+  // ── Global AJAX trigger (fallback / external use) ──
+  window.annQuickView = function(handle) {
+    if (!handle) return;
+    loading.style.display = 'flex';
+    body.style.display = 'none';
+    footer.style.display = 'none';
+    openModal();
+    fetch('/products/' + handle + '.js')
+      .then(function(r) { return r.json(); })
+      .then(renderProduct)
+      .catch(function() {
+        loading.textContent = 'Could not load product.';
+      });
+  };
+
+  // ── Size select ──
+  window.annQvSelectSize = function(btn) {
+    if (btn.classList.contains('is-unavailable')) return;
+    sizesWrap.querySelectorAll('.ann-qv-size-btn').forEach(function(b){ b.classList.remove('is-selected'); });
+    btn.classList.add('is-selected');
+    _selectedVariantId = parseInt(btn.getAttribute('data-variant'), 10);
+  };
+
+  // ── Qty ──
+  window.annQvQty = function(delta) {
+    _qty = Math.max(1, _qty + delta);
+    if (qtyVal) qtyVal.textContent = _qty;
+  };
+
+  // ── Details accordion ──
+  window.annQvToggleDetails = function() {
+    var chevron = document.querySelector('.ann-qv-accordion-chevron');
+    var isOpen = chevron && chevron.classList.contains('is-open');
+    if (descBody) descBody.style.display = isOpen ? 'none' : 'block';
+    if (chevron) chevron.classList.toggle('is-open');
+  };
+
+  // ── Add to Cart ──
+  if (atcBtn) {
+    atcBtn.addEventListener('click', function() {
+      if (!_selectedVariantId) {
+        alert('Please select a size.');
+        return;
+      }
+      atcBtn.disabled = true;
+      atcBtn.textContent = 'Adding…';
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: _selectedVariantId, quantity: _qty })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function() {
+        atcBtn.textContent = 'Added!';
+        document.dispatchEvent(new CustomEvent('cart:updated'));
+        setTimeout(function() {
+          atcBtn.textContent = 'Add to Cart';
+          atcBtn.disabled = false;
+        }, 1800);
+      })
+      .catch(function() {
+        atcBtn.textContent = 'Error — try again';
+        atcBtn.disabled = false;
+      });
+    });
+  }
+})();
+</script>

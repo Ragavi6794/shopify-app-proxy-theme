@@ -1,0 +1,592 @@
+{%- comment -%}
+  Section : Annabelle Shipping Information
+  Layout  : Breadcrumb → heading → intro → zone cards → processing → tracking → notes → contact
+            Desktop : max-width 1440px, inner padding 0 200px | Mobile : padding 0 16px
+{%- endcomment -%}
+
+<style>
+  #ann-shipping-{{ section.id }} * { box-sizing: border-box; }
+  #ann-shipping-{{ section.id }} a { text-decoration: none; color: inherit; }
+
+  /* ══════════════════════════════
+     BREADCRUMB
+  ══════════════════════════════ */
+  .ann-shipping-breadcrumb {
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 20px;
+    width: 100%;
+  }
+  .ann-shipping-breadcrumb a,
+  .ann-shipping-breadcrumb span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .ann-shipping-breadcrumb a { color: #000; }
+  .ann-shipping-bc-sep {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .ann-shipping-bc-current { color: #7c7c7c; }
+
+  /* ══════════════════════════════
+     PAGE BODY
+  ══════════════════════════════ */
+  .ann-shipping-body {
+    padding: 60px 20px 80px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .ann-shipping-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: normal;
+    text-align: center;
+    color: #000;
+    margin: 0 0 8px;
+    padding: 0;
+  }
+  .ann-shipping-subtitle {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: #7c7c7c;
+    text-align: center;
+    margin: 0 0 40px;
+  }
+  .ann-shipping-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 0 200px;
+  }
+
+  /* ══════════════════════════════
+     INTRO
+  ══════════════════════════════ */
+  .ann-shipping-intro {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #000;
+    margin: 0;
+    text-align: center;
+  }
+
+  /* ══════════════════════════════
+     SECTION HEADING
+  ══════════════════════════════ */
+  .ann-shipping-section-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #000;
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ann-shipping-section-heading svg {
+    flex-shrink: 0;
+  }
+
+  /* ══════════════════════════════
+     ZONE CARDS GRID
+  ══════════════════════════════ */
+  .ann-shipping-zones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .ann-shipping-zone-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.2s;
+  }
+  .ann-shipping-zone-card:hover { border-color: #000; }
+  .ann-shipping-zone-card.ann-zone-highlight {
+    border-color: #d33593;
+    background: #fff5fb;
+  }
+  .ann-zone-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: #000;
+    padding: 3px 10px;
+    border-radius: 20px;
+    width: fit-content;
+  }
+  .ann-zone-tag.ann-tag-pink { background: #d33593; }
+  .ann-zone-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+    margin: 0;
+  }
+  .ann-zone-price {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #000;
+    margin: 0;
+    line-height: 1;
+  }
+  .ann-zone-price span {
+    font-size: 13px;
+    font-weight: 400;
+    color: #7c7c7c;
+    margin-left: 4px;
+  }
+  .ann-zone-free {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #7c7c7c;
+    margin: 0;
+    line-height: 1.5;
+  }
+  .ann-zone-time {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #444;
+  }
+  .ann-zone-divider {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 0;
+  }
+  .ann-zone-detail {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: #7c7c7c;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ══════════════════════════════
+     INFO BLOCKS
+  ══════════════════════════════ */
+  .ann-shipping-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ann-shipping-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #000;
+    margin: 0;
+  }
+  .ann-shipping-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ann-shipping-list li {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #000;
+  }
+
+  /* ══════════════════════════════
+     STEPS (Processing timeline)
+  ══════════════════════════════ */
+  .ann-shipping-steps {
+    display: flex;
+    gap: 0;
+    position: relative;
+  }
+  .ann-shipping-steps::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background: #e0e0e0;
+    z-index: 0;
+  }
+  .ann-shipping-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+  .ann-step-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #000;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ann-step-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #000;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .ann-step-sub {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: #7c7c7c;
+    text-align: center;
+    margin-top: -4px;
+    line-height: 1.4;
+  }
+
+  /* ══════════════════════════════
+     NOTICE BOX
+  ══════════════════════════════ */
+  .ann-shipping-notice {
+    background: #fafafa;
+    border-left: 3px solid #000;
+    padding: 16px 20px;
+    border-radius: 0 4px 4px 0;
+  }
+  .ann-shipping-notice p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #000;
+    margin: 0;
+  }
+  .ann-shipping-notice p + p { margin-top: 6px; }
+  .ann-shipping-notice strong { font-weight: 600; }
+
+  /* ══════════════════════════════
+     CONTACT STRIP
+  ══════════════════════════════ */
+  .ann-shipping-contact-strip {
+    background: #000;
+    border-radius: 8px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .ann-shipping-contact-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #fff;
+    margin: 0;
+    line-height: 1.6;
+  }
+  .ann-shipping-contact-text strong { font-weight: 600; }
+  .ann-shipping-contact-links {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .ann-shipping-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #000;
+    background: #fff;
+    padding: 10px 20px;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+  }
+  .ann-shipping-contact-btn:hover { background: #d33593; color: #fff; }
+  .ann-shipping-contact-btn.ann-btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+  .ann-shipping-contact-btn.ann-btn-outline:hover { border-color: #d33593; background: #d33593; }
+  /* Override scoped `a { color: inherit }` which wins on ID specificity */
+  #ann-shipping-{{ section.id }} .ann-shipping-contact-btn.ann-btn-outline { color: #fff; }
+  #ann-shipping-{{ section.id }} .ann-shipping-contact-btn.ann-btn-outline:hover { color: #fff; }
+
+  /* ══════════════════════════════
+     MOBILE (≤ 1023px)
+  ══════════════════════════════ */
+  @media (max-width: 1023px) {
+    .ann-shipping-body { padding: 0 0 40px; }
+    .ann-shipping-title { font-size: 14px; text-align: left; margin: 0; padding: 16px 16px 0; }
+    .ann-shipping-subtitle { font-size: 11px; text-align: left; padding: 4px 16px 0; margin-bottom: 20px; }
+    .ann-shipping-inner { padding: 12px 16px 0; gap: 24px; }
+    .ann-shipping-intro { font-size: 12px; text-align: left; }
+    .ann-shipping-section-heading { font-size: 14px; }
+    .ann-shipping-zones { grid-template-columns: 1fr; }
+    .ann-zone-price { font-size: 18px; }
+    .ann-shipping-steps { flex-direction: column; gap: 16px; }
+    .ann-shipping-steps::before { display: none; }
+    .ann-shipping-step { flex-direction: row; align-items: flex-start; gap: 14px; }
+    .ann-step-label, .ann-step-sub { text-align: left; }
+    .ann-shipping-text, .ann-shipping-list li { font-size: 12px; }
+    .ann-shipping-notice p { font-size: 12px; }
+    .ann-shipping-contact-strip { flex-direction: column; align-items: flex-start; padding: 20px; }
+    .ann-shipping-contact-links { flex-direction: column; width: 100%; }
+    .ann-shipping-contact-btn { justify-content: center; }
+  }
+</style>
+
+<div id="ann-shipping-{{ section.id }}">
+
+  {%- comment -%} ── Breadcrumb ── {%- endcomment -%}
+  <nav class="ann-shipping-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span class="ann-shipping-bc-sep" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M9 6l6 6-6 6" stroke="#7c7c7c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="ann-shipping-bc-current">Shipping Information</span>
+  </nav>
+
+  {%- comment -%} ── Main content ── {%- endcomment -%}
+  <div class="ann-shipping-body">
+    <h1 class="ann-shipping-title">Shipping Information</h1>
+    <p class="ann-shipping-subtitle">Everything you need to know about how we deliver your order</p>
+
+    <div class="ann-shipping-inner">
+
+      {%- comment -%} ── Intro ── {%- endcomment -%}
+      <p class="ann-shipping-intro">
+        At Annabelle, we're committed to getting your order to you as quickly and safely as possible. We ship across the UAE, GCC, and internationally. Please review the details below to understand our shipping zones, rates, and delivery timelines.
+      </p>
+
+      {%- comment -%} ── Shipping Zones ── {%- endcomment -%}
+      <div class="ann-shipping-block">
+        <h2 class="ann-shipping-section-heading">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+          Shipping Zones &amp; Rates
+        </h2>
+        <div class="ann-shipping-zones">
+
+          {%- comment -%} UAE Card {%- endcomment -%}
+          <div class="ann-shipping-zone-card ann-zone-highlight">
+            <span class="ann-zone-tag ann-tag-pink">Most Popular</span>
+            <p class="ann-zone-name">United Arab Emirates</p>
+            <p class="ann-zone-price">AED 15 <span>standard</span></p>
+            <p class="ann-zone-free">FREE on orders above AED 150</p>
+            <hr class="ann-zone-divider">
+            <div class="ann-zone-time">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+              1 – 3 business days
+            </div>
+            <p class="ann-zone-detail">Available across all Emirates. Express same-day delivery available in Dubai on selected orders placed before 12 PM.</p>
+          </div>
+
+          {%- comment -%} GCC Card {%- endcomment -%}
+          <div class="ann-shipping-zone-card">
+            <span class="ann-zone-tag">GCC Countries</span>
+            <p class="ann-zone-name">Saudi Arabia, Kuwait, Bahrain, Qatar, Oman</p>
+            <p class="ann-zone-price">AED 35 <span>standard</span></p>
+            <p class="ann-zone-free">FREE on orders above AED 250</p>
+            <hr class="ann-zone-divider">
+            <div class="ann-zone-time">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+              3 – 5 business days
+            </div>
+            <p class="ann-zone-detail">Shipped via trusted courier partners. Customs duties and taxes may apply and are the responsibility of the recipient.</p>
+          </div>
+
+          {%- comment -%} International Card {%- endcomment -%}
+          <div class="ann-shipping-zone-card">
+            <span class="ann-zone-tag">International</span>
+            <p class="ann-zone-name">Rest of the World</p>
+            <p class="ann-zone-price">AED 60 <span>starting from</span></p>
+            <p class="ann-zone-free">Rates calculated at checkout based on destination &amp; weight</p>
+            <hr class="ann-zone-divider">
+            <div class="ann-zone-time">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+              7 – 14 business days
+            </div>
+            <p class="ann-zone-detail">International shipments may be subject to import duties and taxes. These charges are the sole responsibility of the customer.</p>
+          </div>
+
+        </div>
+      </div>
+
+      {%- comment -%} ── Order Processing ── {%- endcomment -%}
+      <div class="ann-shipping-block">
+        <h2 class="ann-shipping-section-heading">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          Order Processing
+        </h2>
+        <div class="ann-shipping-steps">
+          <div class="ann-shipping-step">
+            <div class="ann-step-circle">1</div>
+            <div>
+              <p class="ann-step-label">Order Placed</p>
+              <p class="ann-step-sub">You receive a confirmation email</p>
+            </div>
+          </div>
+          <div class="ann-shipping-step">
+            <div class="ann-step-circle">2</div>
+            <div>
+              <p class="ann-step-label">Processing</p>
+              <p class="ann-step-sub">1 – 2 business days</p>
+            </div>
+          </div>
+          <div class="ann-shipping-step">
+            <div class="ann-step-circle">3</div>
+            <div>
+              <p class="ann-step-label">Dispatched</p>
+              <p class="ann-step-sub">Tracking number sent via email</p>
+            </div>
+          </div>
+          <div class="ann-shipping-step">
+            <div class="ann-step-circle">4</div>
+            <div>
+              <p class="ann-step-label">Out for Delivery</p>
+              <p class="ann-step-sub">Courier will contact you</p>
+            </div>
+          </div>
+          <div class="ann-shipping-step">
+            <div class="ann-step-circle" style="background:#d33593;">5</div>
+            <div>
+              <p class="ann-step-label">Delivered</p>
+              <p class="ann-step-sub">Enjoy your order!</p>
+            </div>
+          </div>
+        </div>
+        <p class="ann-shipping-text">Orders placed before <strong>12:00 PM (UAE time) on business days</strong> are typically processed the same day. Orders placed after 12:00 PM, on weekends, or on public holidays will be processed the next business day.</p>
+      </div>
+
+      {%- comment -%} ── Order Tracking ── {%- endcomment -%}
+      <div class="ann-shipping-block">
+        <h2 class="ann-shipping-section-heading">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/>
+          </svg>
+          Tracking Your Order
+        </h2>
+        <p class="ann-shipping-text">Once your order is dispatched, you will receive a confirmation email containing your <strong>tracking number</strong> and a direct link to track your shipment in real time.</p>
+        <ul class="ann-shipping-list">
+          <li>Tracking updates may take up to 24 hours to reflect after dispatch.</li>
+          <li>You can also track your order anytime via our <a href="/pages/track-order" style="text-decoration:underline;color:#000;">Track Order</a> page.</li>
+          <li>If you have not received a tracking email within 3 business days of placing your order, please contact us.</li>
+        </ul>
+      </div>
+
+      {%- comment -%} ── Important Notes ── {%- endcomment -%}
+      <div class="ann-shipping-block">
+        <h2 class="ann-shipping-section-heading">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          Important Notes
+        </h2>
+        <div class="ann-shipping-notice">
+          <p><strong>Incorrect Address:</strong> Please ensure your delivery address is complete and accurate at checkout. Annabelle is not responsible for delays or losses caused by incorrect or incomplete addresses provided by the customer.</p>
+          <p><strong>Failed Delivery Attempts:</strong> If a delivery attempt is unsuccessful, the courier will make up to 2 further attempts. After that, your order may be returned to us and you will be contacted to arrange re-delivery (re-delivery charges may apply).</p>
+          <p><strong>Public Holidays:</strong> Delivery timelines may be extended during UAE and GCC public holidays and peak sale periods (e.g. Eid, National Day, White Friday).</p>
+        </div>
+        <ul class="ann-shipping-list">
+          <li>We currently do not ship to P.O. Box addresses.</li>
+          <li>Multiple items in one order may sometimes be dispatched in separate packages.</li>
+          <li>Annabelle reserves the right to use any courier partner at its discretion.</li>
+          <li>All delivery timeframes are estimates and may vary due to factors outside our control.</li>
+        </ul>
+      </div>
+
+      {%- comment -%} ── Contact Strip ── {%- endcomment -%}
+      <div class="ann-shipping-contact-strip">
+        <p class="ann-shipping-contact-text">
+          <strong>Still have a question about your delivery?</strong><br>
+          Our customer care team is here to help you — Sunday to Thursday, 9 AM – 6 PM (UAE time).
+        </p>
+        <div class="ann-shipping-contact-links">
+          <a href="mailto:customercare@annabelleme.com" class="ann-shipping-contact-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+            Email Us
+          </a>
+          <a href="https://wa.me/97156 3980606" class="ann-shipping-contact-btn ann-btn-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.36 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.64a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.46 16z"/>
+            </svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Shipping Information",
+  "tag": "section",
+  "class": "annabelle-shipping-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Shipping Information"
+    }
+  ]
+}
+{% endschema %}

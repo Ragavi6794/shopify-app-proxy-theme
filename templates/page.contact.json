@@ -1,0 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "annabelle-contact": {
+      "type": "annabelle-contact",
+      "settings": {
+        "page_title": "Contact Us",
+        "breadcrumb_home": "Home",
+        "subtitle": "If you have any question, we are available to help you from 9AM-6PM from Monday to Saturday. You can also contact us via email.",
+        "phone": "+971 56 398 0606",
+        "whatsapp": "+971 56 398 0606",
+        "email": "customercare@annabelleme.com",
+        "address": "2102, Control Tower, Motor, City, Dubai, United Arab Emirates"
+      }
+    }
+  },
+  "order": [
+    "annabelle-contact"
+  ]
+}

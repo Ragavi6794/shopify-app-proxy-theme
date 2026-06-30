@@ -1,0 +1,719 @@
+{%- comment -%}
+  Section : Annabelle Featured CTAs
+  Figma   : node 227:2762 (desktop) / node 248-3529 (mobile)
+  Layout  : Blocks rendered in order:
+            Desktop — 2-col grid: banners side-by-side, discount row full-width
+            Mobile  — flex-col with CSS order: Banner1 → Discounts → Banner2
+  Blocks  : "promo_banner"  – image card with two-line text overlay
+            "discount_bar"  – coupon code display card
+{%- endcomment -%}
+
+<style>
+  /* ── Scope ── */
+  #annabelle-ctas-{{ section.id }} * { box-sizing: border-box; }
+
+  /* ── Section: flex-col on mobile ── */
+  #annabelle-ctas-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  /* ── Desktop: 2-column grid so consecutive banners sit side-by-side ── */
+  @media (min-width: 768px) {
+    #annabelle-ctas-{{ section.id }} {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 0 20px;
+    }
+    /* Discount row always spans both columns */
+    #annabelle-ctas-{{ section.id }} .discount-row {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* ════════════════════════════════════
+     BANNER ITEMS
+  ════════════════════════════════════ */
+  #annabelle-ctas-{{ section.id }} .banner-item {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: 4px;
+  }
+  #annabelle-ctas-{{ section.id }} .banner-item img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  #annabelle-ctas-{{ section.id }} .banner-item:hover img { transform: scale(1.04); }
+
+  /* Desktop: fixed height for banners */
+  @media (min-width: 768px) {
+    #annabelle-ctas-{{ section.id }} .banner-item { height: 280px; }
+  }
+
+  /* ── Mobile banner sizes ── */
+  @media (max-width: 767px) {
+    /* Mobile ordering: Banner1 → Discounts → Banner2 */
+    #annabelle-ctas-{{ section.id }} .banner-item-1 { order: 1; }
+    #annabelle-ctas-{{ section.id }} .discount-row  { order: 2; }
+    #annabelle-ctas-{{ section.id }} .banner-item-2 { order: 3; }
+
+    /* First banner: container wraps the image's natural height */
+    #annabelle-ctas-{{ section.id }} .banner-item-1 {
+      position: relative !important;
+      flex: 0 0 auto !important;
+      width: 100% !important;
+      height: auto !important;
+      border-radius: 0 !important;
+      overflow: hidden !important;
+      line-height: 0 !important;
+    }
+    /* Image flows normally — container height = image height, zero empty space */
+    #annabelle-ctas-{{ section.id }} .banner-item-1 img {
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      inset: auto !important;
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      object-fit: unset !important;
+      transform: none !important;
+    }
+    /* Text overlay must still cover the container */
+    #annabelle-ctas-{{ section.id }} .banner-item-1 .banner-text {
+      position: absolute !important;
+      inset: 0 !important;
+      line-height: normal !important;
+    }
+
+    /* Second banner: 16px side padding, 135px tall, rounded */
+    #annabelle-ctas-{{ section.id }} .banner-item-2 {
+      height: 135px !important;
+      margin: 0 16px !important;
+      width: calc(100% - 32px) !important;
+      border-radius: 4px !important;
+    }
+
+    /* First banner text: centered at top */
+    #annabelle-ctas-{{ section.id }} .banner-item-1 .banner-line1 {
+      left: 50% !important;
+      top: 7% !important;
+      transform: translateX(-50%) !important;
+      text-align: center !important;
+      font-size: 28px !important;
+      letter-spacing: 0.1em !important;
+    }
+    #annabelle-ctas-{{ section.id }} .banner-item-1 .banner-line2 {
+      left: 50% !important;
+      top: 17% !important;
+      transform: translateX(-50%) !important;
+      text-align: center !important;
+      font-size: 42px !important;
+    }
+  }
+
+  /* Banner placeholder */
+  #annabelle-ctas-{{ section.id }} .banner-placeholder {
+    position: absolute;
+    inset: 0;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+  }
+
+  /* Banner text overlay */
+  #annabelle-ctas-{{ section.id }} .banner-text {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  #annabelle-ctas-{{ section.id }} .banner-line1 {
+    position: absolute;
+    left: 7.7%;
+    top: 30.9%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 34.5px;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+  #annabelle-ctas-{{ section.id }} .banner-line2 {
+    position: absolute;
+    left: 16.7%;
+    top: 42.7%;
+    font-family: 'Birthstone Bounce', cursive;
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    #annabelle-ctas-{{ section.id }} .banner-line1 { font-size: 24px; }
+    #annabelle-ctas-{{ section.id }} .banner-line2 { font-size: 44px; }
+  }
+  @media (max-width: 767px) {
+    #annabelle-ctas-{{ section.id }} .banner-line1 { font-size: 18px; }
+    #annabelle-ctas-{{ section.id }} .banner-line2 { font-size: 32px; left: 14%; top: 48%; }
+  }
+
+  /* ════════════════════════════════════
+     DISCOUNT ROW
+  ════════════════════════════════════ */
+  #annabelle-ctas-{{ section.id }} .discount-row {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding: 0 8px;
+  }
+  @media (min-width: 768px) {
+    #annabelle-ctas-{{ section.id }} .discount-row { gap: 20px; padding: 0; }
+  }
+
+  /* Discount card */
+  #annabelle-ctas-{{ section.id }} .discount-card {
+    flex: 1;
+    min-width: 0; /* allow flex item to shrink below intrinsic content width */
+    background: #fff;
+    border: 1px solid #cacaca;
+    border-radius: 4px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (min-width: 768px) {
+    #annabelle-ctas-{{ section.id }} .discount-card { padding: 24px 16px; }
+  }
+
+  /* Inner layout: vertical on mobile, horizontal on desktop */
+  #annabelle-ctas-{{ section.id }} .discount-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  @media (min-width: 768px) {
+    #annabelle-ctas-{{ section.id }} .discount-inner {
+      flex-direction: row;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+  }
+
+  /* "EXTRA 15% OFF" offer cluster */
+  #annabelle-ctas-{{ section.id }} .discount-offer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  @media (min-width: 768px) {
+    #annabelle-ctas-{{ section.id }} .discount-offer { gap: 12px; flex-wrap: nowrap; }
+  }
+  #annabelle-ctas-{{ section.id }} .offer-label {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #000;
+    line-height: 1;
+    margin: 0;
+  }
+  #annabelle-ctas-{{ section.id }} .offer-pct {
+    font-family: 'EB Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #000;
+    line-height: 1;
+    margin: 0;
+  }
+
+  /* Vertical divider — desktop only */
+  #annabelle-ctas-{{ section.id }} .discount-divider { display: none; }
+  @media (min-width: 768px) {
+    #annabelle-ctas-{{ section.id }} .discount-divider {
+      display: block;
+      width: 1px;
+      height: 26px;
+      background: #ccc;
+      flex-shrink: 0;
+    }
+  }
+
+  /* "CODE [pill]" cluster */
+  #annabelle-ctas-{{ section.id }} .discount-code-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  @media (min-width: 768px) {
+    #annabelle-ctas-{{ section.id }} .discount-code-wrap { gap: 12px; }
+  }
+  #annabelle-ctas-{{ section.id }} .code-label {
+    font-family: 'EB Garamond', serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #000;
+    line-height: 1;
+    margin: 0;
+    white-space: nowrap;
+  }
+  @media (min-width: 768px) {
+    #annabelle-ctas-{{ section.id }} .code-label { font-size: 16px; }
+  }
+
+  /* Coupon pill */
+  #annabelle-ctas-{{ section.id }} .code-pill {
+    background: #f7d9e1;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: 'EB Garamond', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #000;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    transition: background 0.2s;
+    user-select: none;
+  }
+  @media (min-width: 768px) {
+    #annabelle-ctas-{{ section.id }} .code-pill { font-size: 16px; padding: 8px 10px; }
+  }
+  #annabelle-ctas-{{ section.id }} .code-pill:hover { background: #f0c8d4; }
+  #annabelle-ctas-{{ section.id }} .code-pill:active { background: #e8b4c4; }
+
+  /* Copy icon */
+  #annabelle-ctas-{{ section.id }} .copy-icon {
+    width: 14px;
+    height: 14px;
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  /* "Copied!" tooltip */
+  #annabelle-ctas-{{ section.id }} .copy-toast {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #000;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 10;
+  }
+  #annabelle-ctas-{{ section.id }} .code-pill.copied .copy-toast { opacity: 1; }
+</style>
+
+
+<section
+  id="annabelle-ctas-{{ section.id }}"
+  aria-label="Promotions and offers"
+>
+
+  {%- comment -%}
+    Render blocks in order. promo_banners become .banner-item elements;
+    consecutive discount_bars are wrapped together in a single .discount-row.
+    CSS handles desktop (grid) vs mobile (flex + order) layout.
+  {%- endcomment -%}
+
+  {%- assign disc_row_open = false -%}
+  {%- assign banner_idx = 0 -%}
+
+  {%- for block in section.blocks -%}
+
+    {%- if block.type == 'promo_banner' -%}
+
+      {%- comment -%} Close any open discount row before rendering a banner {%- endcomment -%}
+      {%- if disc_row_open -%}
+        </div>
+        {%- assign disc_row_open = false -%}
+      {%- endif -%}
+
+      {%- assign banner_idx = banner_idx | plus: 1 -%}
+
+      {%- assign pos = block.settings.text_position | default: 'figma-left' -%}
+      {%- case pos -%}
+        {%- when 'top-left' -%}
+          {%- assign l1_style = 'top:24px; left:24px;' -%}
+          {%- assign l2_style = 'top:24px; left:24px; padding-top:42px;' -%}
+        {%- when 'top-right' -%}
+          {%- assign l1_style = 'top:24px; right:24px; text-align:right;' -%}
+          {%- assign l2_style = 'top:24px; right:24px; text-align:right; padding-top:42px;' -%}
+        {%- when 'center' -%}
+          {%- assign l1_style = 'top:50%; left:50%; transform:translate(-50%,-60%); text-align:center;' -%}
+          {%- assign l2_style = 'top:50%; left:50%; transform:translate(-50%,10%); text-align:center;' -%}
+        {%- when 'bottom-left' -%}
+          {%- assign l1_style = 'bottom:48px; left:24px;' -%}
+          {%- assign l2_style = 'bottom:16px; left:24px;' -%}
+        {%- else -%}
+          {%- assign l1_style = 'left:7.7%; top:30.9%;' -%}
+          {%- assign l2_style = 'left:16.7%; top:42.7%;' -%}
+      {%- endcase -%}
+
+      {%- assign banner_coll = block.settings.link_collection -%}
+      {%- if banner_coll != blank -%}
+        {%- assign banner_url = banner_coll.url -%}
+      {%- elsif block.settings.link != blank -%}
+        {%- assign banner_url = block.settings.link -%}
+      {%- else -%}
+        {%- assign banner_url = blank -%}
+      {%- endif -%}
+
+      {%- assign ratio_style = '' -%}
+
+      {%- if banner_url != blank -%}
+        <a href="{{ banner_url }}" class="banner-item banner-item-{{ banner_idx }}" style="{{ ratio_style }}" {{ block.shopify_attributes }} aria-label="{{ block.settings.line1 }} {{ block.settings.line2 }}">
+      {%- else -%}
+        <div class="banner-item banner-item-{{ banner_idx }}" style="{{ ratio_style }}" {{ block.shopify_attributes }}>
+      {%- endif -%}
+
+        {%- if block.settings.image != blank -%}
+          {%- assign b_img = block.settings.image -%}
+          <img
+            src="{{ b_img | image_url: width: 800 }}"
+            srcset="
+              {{ b_img | image_url: width: 500 }} 500w,
+              {{ b_img | image_url: width: 800 }} 800w
+            "
+            sizes="(max-width: 767px) 100vw, 50vw"
+            alt="{{ b_img.alt | default: block.settings.line1 | escape }}"
+            loading="lazy"
+            width="{{ b_img.width }}"
+            height="{{ b_img.height }}"
+          >
+        {%- else -%}
+          <div class="banner-placeholder">Add banner image</div>
+        {%- endif -%}
+
+        {%- if block.settings.line1 != blank or block.settings.line2 != blank -%}
+          <div class="banner-text" aria-hidden="true">
+            {%- if block.settings.line1 != blank -%}
+              <span class="banner-line1" style="{{ l1_style }} color:{{ block.settings.line1_color }};">{{ block.settings.line1 }}</span>
+            {%- endif -%}
+            {%- if block.settings.line2 != blank -%}
+              <span class="banner-line2" style="{{ l2_style }} color:{{ block.settings.line2_color }};">{{ block.settings.line2 }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+      {%- if banner_url != blank -%}
+        </a>
+      {%- else -%}
+        </div>
+      {%- endif -%}
+
+    {%- elsif block.type == 'discount_bar' -%}
+
+      {%- comment -%} Open discount row on first discount_bar {%- endcomment -%}
+      {%- unless disc_row_open -%}
+        <div class="discount-row">
+        {%- assign disc_row_open = true -%}
+      {%- endunless -%}
+
+      <div class="discount-card" {{ block.shopify_attributes }}>
+        <div class="discount-inner">
+
+          <div class="discount-offer">
+            {%- if block.settings.prefix != blank -%}
+              <p class="offer-label">{{ block.settings.prefix }}</p>
+            {%- endif -%}
+            {%- if block.settings.percentage != blank -%}
+              <p class="offer-pct">{{ block.settings.percentage }}</p>
+            {%- endif -%}
+            {%- if block.settings.suffix != blank -%}
+              <p class="offer-label">{{ block.settings.suffix }}</p>
+            {%- endif -%}
+          </div>
+
+          <div class="discount-divider" aria-hidden="true"></div>
+
+          <div class="discount-code-wrap">
+            {%- if block.settings.code_label != blank -%}
+              <p class="code-label">{{ block.settings.code_label }}</p>
+            {%- endif -%}
+            {%- if block.settings.code != blank -%}
+              <button
+                class="code-pill"
+                style="background: {{ block.settings.pill_color }};"
+                data-code="{{ block.settings.code | escape }}"
+                aria-label="Copy code {{ block.settings.code }}"
+                title="Click to copy"
+              >
+                {{ block.settings.code }}
+                <svg class="copy-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" stroke="#000" stroke-width="1.5"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="#000" stroke-width="1.5"/>
+                </svg>
+                <span class="copy-toast" aria-live="polite">Copied!</span>
+              </button>
+            {%- endif -%}
+          </div>
+
+        </div>
+      </div>
+
+      {%- comment -%} Check next block — close row if it's not a discount_bar {%- endcomment -%}
+      {%- assign next_block = section.blocks[forloop.index] -%}
+      {%- if next_block.type != 'discount_bar' -%}
+        </div>
+        {%- assign disc_row_open = false -%}
+      {%- endif -%}
+
+    {%- endif -%}
+
+  {%- endfor -%}
+
+  {%- comment -%} Safety: close discount row if it's still open at end of loop {%- endcomment -%}
+  {%- if disc_row_open -%}</div>{%- endif -%}
+
+</section>
+
+
+<script>
+(function () {
+  'use strict';
+  var section = document.getElementById('annabelle-ctas-{{ section.id }}');
+  if (!section) return;
+
+  section.querySelectorAll('.code-pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.dataset.code;
+      if (!code) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = code;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+
+      btn.classList.add('copied');
+      setTimeout(function () { btn.classList.remove('copied'); }, 2000);
+    });
+  });
+})();
+</script>
+
+
+{% schema %}
+{
+  "name": "Featured CTAs",
+  "tag": "section",
+  "class": "annabelle-featured-ctas-section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "promo_banner",
+      "name": "Promo Banner",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Banner image"
+        },
+        {
+          "type": "header",
+          "content": "Text Overlay — Line 1 (sans-serif)"
+        },
+        {
+          "type": "text",
+          "id": "line1",
+          "label": "Line 1 text",
+          "info": "e.g. CLEARANCE"
+        },
+        {
+          "type": "color",
+          "id": "line1_color",
+          "label": "Line 1 color",
+          "default": "#4c5456"
+        },
+        {
+          "type": "header",
+          "content": "Text Overlay — Line 2 (script)"
+        },
+        {
+          "type": "text",
+          "id": "line2",
+          "label": "Line 2 text",
+          "info": "e.g. Sale"
+        },
+        {
+          "type": "color",
+          "id": "line2_color",
+          "label": "Line 2 color",
+          "default": "#000000"
+        },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "Text position",
+          "default": "figma-left",
+          "options": [
+            { "value": "figma-left",  "label": "Figma default (left side)" },
+            { "value": "top-left",    "label": "Top left" },
+            { "value": "top-right",   "label": "Top right" },
+            { "value": "center",      "label": "Center" },
+            { "value": "bottom-left", "label": "Bottom left" }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Link"
+        },
+        {
+          "type": "collection",
+          "id": "link_collection",
+          "label": "Link to Collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom URL (if no collection)"
+        }
+      ]
+    },
+    {
+      "type": "discount_bar",
+      "name": "Discount Bar",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Offer text"
+        },
+        {
+          "type": "text",
+          "id": "prefix",
+          "label": "Prefix",
+          "default": "GET EXTRA"
+        },
+        {
+          "type": "text",
+          "id": "percentage",
+          "label": "Percentage / value",
+          "default": "15%"
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "Suffix",
+          "default": "OFF"
+        },
+        {
+          "type": "header",
+          "content": "Coupon code"
+        },
+        {
+          "type": "text",
+          "id": "code_label",
+          "label": "Label before code",
+          "default": "CODE"
+        },
+        {
+          "type": "text",
+          "id": "code",
+          "label": "Coupon code",
+          "default": "SUMMER15",
+          "info": "Visitors can click the pill to copy this code."
+        },
+        {
+          "type": "color",
+          "id": "pill_color",
+          "label": "Code pill background color",
+          "default": "#f7d9e1"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured CTAs",
+      "blocks": [
+        {
+          "type": "promo_banner",
+          "settings": {
+            "line1": "CLEARANCE",
+            "line1_color": "#4c5456",
+            "line2": "Sale",
+            "line2_color": "#000000",
+            "text_position": "figma-left"
+          }
+        },
+        {
+          "type": "promo_banner",
+          "settings": {
+            "line1": "",
+            "line2": "",
+            "text_position": "figma-left"
+          }
+        },
+        {
+          "type": "discount_bar",
+          "settings": {
+            "prefix": "GET EXTRA",
+            "percentage": "15%",
+            "suffix": "OFF",
+            "code_label": "CODE",
+            "code": "SUMMER15",
+            "pill_color": "#f7d9e1"
+          }
+        },
+        {
+          "type": "discount_bar",
+          "settings": {
+            "prefix": "GET EXTRA",
+            "percentage": "10%",
+            "suffix": "OFF",
+            "code_label": "CODE",
+            "code": "GET10",
+            "pill_color": "#f7d9e1"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

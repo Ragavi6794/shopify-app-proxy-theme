@@ -1,0 +1,41 @@
+{%- if settings.enable_share_cart -%}
+  <div class="share-cart"
+       data-share-cart
+       data-include-address="{{ settings.share_cart_include_address }}"
+       data-proxy-path="/apps/cart-share">
+    <button type="button" class="share-cart__cta" data-share-cart-open>
+      <svg class="share-cart__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+      </svg>
+      <span>{{ 'share_cart.button' | t }}</span>
+    </button>
+  </div>
+  {{ 'share-cart.css' | asset_url | stylesheet_tag }}
+  <script>
+    window.SHARE_CART_I18N = {
+      "empty_cart": {{ 'share_cart.empty_cart' | t | json }},
+      "read_error": {{ 'share_cart.read_error' | t | json }},
+      "generating": {{ 'share_cart.generating' | t | json }},
+      "error": {{ 'share_cart.error' | t | json }},
+      "generate_link": {{ 'share_cart.generate_link' | t | json }},
+      "copy_link": {{ 'share_cart.copy_link' | t | json }},
+      "copied": {{ 'share_cart.copied' | t | json }},
+      "close": {{ 'share_cart.close' | t | json }},
+      "share_title": {{ 'share_cart.share_title' | t | json }},
+      "share_subtitle": {{ 'share_cart.share_subtitle' | t | json }},
+      "share_subtitle_address": {{ 'share_cart.share_subtitle_address' | t | json }},
+      "address_heading": {{ 'share_cart.address_heading' | t | json }},
+      "address_subtitle": {{ 'share_cart.address_subtitle' | t | json }},
+      "first_name": {{ 'share_cart.first_name' | t | json }},
+      "last_name": {{ 'share_cart.last_name' | t | json }},
+      "address1": {{ 'share_cart.address1' | t | json }},
+      "city": {{ 'share_cart.city' | t | json }},
+      "province": {{ 'share_cart.province' | t | json }},
+      "zip": {{ 'share_cart.zip' | t | json }},
+      "country": {{ 'share_cart.country' | t | json }},
+      "phone": {{ 'share_cart.phone' | t | json }}
+    };
+  </script>
+  <script src="{{ 'share-cart.js' | asset_url }}" defer></script>
+{%- endif -%}

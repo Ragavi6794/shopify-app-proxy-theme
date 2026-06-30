@@ -1,0 +1,780 @@
+{%- comment -%}
+  Section : Annabelle Size Guide
+  Figma   : node 975:7777
+  Layout  : Breadcrumb → "Size Chart" + UK/EU toggle → divider → accordion tables → How to Measure
+            Desktop : padding 0 200px | Mobile : padding 0 16px, tables scroll-x
+{%- endcomment -%}
+
+<style>
+  /* ── Scope reset ── */
+  #ann-size-{{ section.id }} * { box-sizing: border-box; }
+  #ann-size-{{ section.id }} a { text-decoration: none; color: inherit; }
+
+  /* ══════════════════════════════
+     BREADCRUMB
+  ══════════════════════════════ */
+  .ann-size-breadcrumb {
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 20px;
+    width: 100%;
+  }
+  .ann-size-breadcrumb a,
+  .ann-size-breadcrumb span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .ann-size-breadcrumb a { color: #000; }
+  .ann-size-bc-sep {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .ann-size-bc-current { color: #7c7c7c; }
+
+  /* ══════════════════════════════
+     PAGE BODY
+  ══════════════════════════════ */
+  .ann-size-body {
+    padding: 60px 20px 80px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  /* ── Title row: centered heading + UK/EU toggle right ── */
+  .ann-size-title-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .ann-size-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: normal;
+    text-align: center;
+    color: #000;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* UK / EU toggle */
+  .ann-size-toggle {
+    position: absolute;
+    right: 200px;   /* align with inner content edge */
+    display: flex;
+    border: 1px solid #cacaca;
+    border-radius: 4px;
+    overflow: hidden;
+    height: 48px;
+  }
+  .ann-size-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #7c7c7c;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .ann-size-toggle-btn.active {
+    background: #1c1b1f;
+    color: #fff;
+    border-radius: 2px;
+  }
+
+  /* ══════════════════════════════
+     INNER CONTENT
+  ══════════════════════════════ */
+  .ann-size-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 0 200px;
+  }
+  .ann-size-top-divider {
+    width: 100%;
+    height: 1px;
+    background: #d9d9d9;
+    border: none;
+    margin: 0 0 0;
+  }
+
+  /* ══════════════════════════════
+     ACCORDION
+  ══════════════════════════════ */
+  .ann-size-accordions {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .ann-size-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-bottom: 1px solid #d9d9d9;
+  }
+  .ann-size-accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+  }
+  .ann-size-accordion-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    line-height: normal;
+  }
+  .ann-size-accordion-chevron {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+  .ann-size-accordion[data-open="true"] .ann-size-accordion-chevron {
+    transform: rotate(180deg);
+  }
+  .ann-size-accordion-content {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding-bottom: 0;
+  }
+  .ann-size-accordion[data-open="true"] .ann-size-accordion-content {
+    padding-bottom: 16px;
+  }
+
+  /* ══════════════════════════════
+     SIZE TABLE
+  ══════════════════════════════ */
+  .ann-size-table-wrap {
+    overflow-x: auto;
+    width: 100%;
+  }
+  .ann-size-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: #000;
+    text-align: center;
+  }
+  .ann-size-table thead tr {
+    background: #e7e7e7;
+    border: 1px solid #d9d9d9;
+  }
+  .ann-size-table thead th {
+    font-weight: 500;
+    padding: 12px 8px;
+    border-right: 1px solid #d9d9d9;
+    white-space: nowrap;
+  }
+  .ann-size-table thead th:last-child { border-right: none; }
+  .ann-size-table tbody tr {
+    border-bottom: 1px solid #d9d9d9;
+  }
+  .ann-size-table tbody td {
+    font-weight: 400;
+    padding: 12px 8px;
+    border-right: 1px solid #d9d9d9;
+    white-space: nowrap;
+  }
+  .ann-size-table tbody td:last-child { border-right: none; }
+
+  /* ══════════════════════════════
+     HOW TO MEASURE
+  ══════════════════════════════ */
+  .ann-size-measure {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .ann-size-measure-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #000;
+    margin: 0;
+  }
+  .ann-size-measure-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .ann-size-measure-item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e8e8e8;
+  }
+  .ann-size-measure-item:first-child { padding-top: 0; }
+  .ann-size-measure-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    margin: 0;
+  }
+  .ann-size-measure-desc {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #000;
+    margin: 0;
+  }
+
+  /* ══════════════════════════════
+     MOBILE  (≤ 1023px)
+  ══════════════════════════════ */
+  @media (max-width: 1023px) {
+    .ann-size-body {
+      padding: 0 0 40px;
+    }
+    .ann-size-title-row {
+      justify-content: flex-start;
+      padding: 16px 16px 0;
+      margin-bottom: 0;
+    }
+    .ann-size-title {
+      font-size: 14px;
+      text-align: left;
+    }
+    .ann-size-toggle {
+      position: static;
+      margin-left: auto;
+      height: 36px;
+    }
+    .ann-size-toggle-btn {
+      width: 52px;
+      font-size: 12px;
+    }
+    .ann-size-inner {
+      padding: 12px 16px 0;
+      gap: 24px;
+    }
+    .ann-size-accordion-title { font-size: 12px; }
+    .ann-size-table { font-size: 11px; min-width: 480px; }
+    .ann-size-table thead th,
+    .ann-size-table tbody td { padding: 8px 6px; }
+    .ann-size-measure-heading { font-size: 16px; }
+    .ann-size-measure-label,
+    .ann-size-measure-desc { font-size: 12px; }
+  }
+</style>
+
+<div id="ann-size-{{ section.id }}">
+
+  {%- comment -%} ── Breadcrumb ── {%- endcomment -%}
+  <nav class="ann-size-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">{{ section.settings.breadcrumb_home | default: 'Home' }}</a>
+    <span class="ann-size-bc-sep" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 6l6 6-6 6" stroke="#7c7c7c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="ann-size-bc-current">{{ section.settings.page_title | default: 'Size Guide' }}</span>
+  </nav>
+
+  {%- comment -%} ── Main content ── {%- endcomment -%}
+  <div class="ann-size-body">
+
+    {%- comment -%} Title + UK/EU toggle ── {%- endcomment -%}
+    <div class="ann-size-title-row">
+      <h1 class="ann-size-title">{{ section.settings.page_title | default: 'Size Chart' }}</h1>
+      <div class="ann-size-toggle" role="group" aria-label="Size system">
+        <button class="ann-size-toggle-btn" data-system="uk" onclick="annSizeToggle(this,'uk')" aria-pressed="false">UK</button>
+        <button class="ann-size-toggle-btn active" data-system="eu" onclick="annSizeToggle(this,'eu')" aria-pressed="true">EU</button>
+      </div>
+    </div>
+
+    <div class="ann-size-inner">
+
+      <hr class="ann-size-top-divider">
+
+      {%- comment -%} ── ACCORDION SIZE TABLES ── {%- endcomment -%}
+      <div class="ann-size-accordions">
+
+        {%- comment -%} 1. Ladies size guide — OPEN by default {%- endcomment -%}
+        <div class="ann-size-accordion" data-open="true">
+          <button class="ann-size-accordion-header" onclick="annSizeAccordion(this)" aria-expanded="true">
+            <span class="ann-size-accordion-title">Ladies size guide ( cm )</span>
+            <svg class="ann-size-accordion-chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="ann-size-accordion-content">
+            <div class="ann-size-table-wrap">
+              <table class="ann-size-table">
+                <thead>
+                  <tr>
+                    <th>Size</th>
+                    <th>Bust</th>
+                    <th>Waist</th>
+                    <th>Sleeve Length</th>
+                    <th>Cuff</th>
+                    <th>Inside Leg</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="ann-uk-size">2-4 [XS]</span><span class="ann-eu-size" style="display:none">32-34 [XS]</span></td>
+                    <td>91-95</td><td>71</td><td>18</td><td>36</td><td>68</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">6-8 [S]</span><span class="ann-eu-size" style="display:none">36-38 [S]</span></td>
+                    <td>93.5-97.5</td><td>73.5</td><td>18.5</td><td>37</td><td>74</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">10-12 [M]</span><span class="ann-eu-size" style="display:none">40-42 [M]</span></td>
+                    <td>96-100</td><td>76</td><td>19</td><td>38</td><td>74</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">14-16 [L]</span><span class="ann-eu-size" style="display:none">44-46 [L]</span></td>
+                    <td>101-105</td><td>81</td><td>20</td><td>40</td><td>74</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">18-20 [XL]</span><span class="ann-eu-size" style="display:none">48-50 [XL]</span></td>
+                    <td>106-110</td><td>86</td><td>21</td><td>42</td><td>74</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">22-24 [XXL]</span><span class="ann-eu-size" style="display:none">52-54 [XXL]</span></td>
+                    <td>111-115</td><td>91</td><td>22</td><td>44</td><td>74</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} 2. Girls Size guide {%- endcomment -%}
+        <div class="ann-size-accordion" data-open="false">
+          <button class="ann-size-accordion-header" onclick="annSizeAccordion(this)" aria-expanded="false">
+            <span class="ann-size-accordion-title">Girls Size guide ( cm )</span>
+            <svg class="ann-size-accordion-chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="ann-size-accordion-content">
+            <div class="ann-size-table-wrap">
+              <table class="ann-size-table">
+                <thead>
+                  <tr>
+                    <th>Age</th>
+                    <th>Height (cm)</th>
+                    <th>Chest (cm)</th>
+                    <th>Waist (cm)</th>
+                    <th>Hips (cm)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>2-3Y</td><td>92-98</td><td>53-55</td><td>51-52</td><td>55-57</td></tr>
+                  <tr><td>4-5Y</td><td>104-110</td><td>57-59</td><td>53-54</td><td>59-61</td></tr>
+                  <tr><td>6-7Y</td><td>116-122</td><td>61-63</td><td>55-56</td><td>63-66</td></tr>
+                  <tr><td>8-9Y</td><td>128-134</td><td>65-68</td><td>57-58</td><td>68-72</td></tr>
+                  <tr><td>10-11Y</td><td>140-146</td><td>70-74</td><td>59-61</td><td>73-78</td></tr>
+                  <tr><td>12-13Y</td><td>152-158</td><td>76-80</td><td>62-64</td><td>80-85</td></tr>
+                  <tr><td>14-15Y</td><td>164-170</td><td>82-86</td><td>65-67</td><td>87-92</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} 3. Boys Size guide {%- endcomment -%}
+        <div class="ann-size-accordion" data-open="false">
+          <button class="ann-size-accordion-header" onclick="annSizeAccordion(this)" aria-expanded="false">
+            <span class="ann-size-accordion-title">Boys Size guide ( cm )</span>
+            <svg class="ann-size-accordion-chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="ann-size-accordion-content">
+            <div class="ann-size-table-wrap">
+              <table class="ann-size-table">
+                <thead>
+                  <tr>
+                    <th>Age</th>
+                    <th>Height (cm)</th>
+                    <th>Chest (cm)</th>
+                    <th>Waist (cm)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>2-3Y</td><td>92-98</td><td>54-56</td><td>52-53</td></tr>
+                  <tr><td>4-5Y</td><td>104-110</td><td>58-60</td><td>54-55</td></tr>
+                  <tr><td>6-7Y</td><td>116-122</td><td>62-65</td><td>56-57</td></tr>
+                  <tr><td>8-9Y</td><td>128-134</td><td>67-70</td><td>58-60</td></tr>
+                  <tr><td>10-11Y</td><td>140-146</td><td>72-76</td><td>61-63</td></tr>
+                  <tr><td>12-13Y</td><td>152-158</td><td>78-82</td><td>64-66</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} 4. Ladies Full Slip {%- endcomment -%}
+        <div class="ann-size-accordion" data-open="false">
+          <button class="ann-size-accordion-header" onclick="annSizeAccordion(this)" aria-expanded="false">
+            <span class="ann-size-accordion-title">Ladies Size guide ( cm ) - Full Slip</span>
+            <svg class="ann-size-accordion-chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="ann-size-accordion-content">
+            <div class="ann-size-table-wrap">
+              <table class="ann-size-table">
+                <thead>
+                  <tr>
+                    <th>Size</th>
+                    <th>Bust (cm)</th>
+                    <th>Waist (cm)</th>
+                    <th>Hips (cm)</th>
+                    <th>Length (cm)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="ann-uk-size">2-4 [XS]</span><span class="ann-eu-size" style="display:none">32-34 [XS]</span></td>
+                    <td>91-95</td><td>71</td><td>93-97</td><td>116</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">6-8 [S]</span><span class="ann-eu-size" style="display:none">36-38 [S]</span></td>
+                    <td>93.5-97.5</td><td>73.5</td><td>95.5-99.5</td><td>118</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">10-12 [M]</span><span class="ann-eu-size" style="display:none">40-42 [M]</span></td>
+                    <td>96-100</td><td>76</td><td>98-102</td><td>120</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">14-16 [L]</span><span class="ann-eu-size" style="display:none">44-46 [L]</span></td>
+                    <td>101-105</td><td>81</td><td>103-107</td><td>122</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">18-20 [XL]</span><span class="ann-eu-size" style="display:none">48-50 [XL]</span></td>
+                    <td>106-110</td><td>86</td><td>108-112</td><td>124</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">22-24 [XXL]</span><span class="ann-eu-size" style="display:none">52-54 [XXL]</span></td>
+                    <td>111-115</td><td>91</td><td>113-117</td><td>126</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} 5. Ladies Leggins {%- endcomment -%}
+        <div class="ann-size-accordion" data-open="false">
+          <button class="ann-size-accordion-header" onclick="annSizeAccordion(this)" aria-expanded="false">
+            <span class="ann-size-accordion-title">Ladies Size guide ( cm ) - Leggins</span>
+            <svg class="ann-size-accordion-chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="ann-size-accordion-content">
+            <div class="ann-size-table-wrap">
+              <table class="ann-size-table">
+                <thead>
+                  <tr>
+                    <th>Size</th>
+                    <th>Waist (cm)</th>
+                    <th>Hips (cm)</th>
+                    <th>Inside Leg (cm)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="ann-uk-size">2-4 [XS]</span><span class="ann-eu-size" style="display:none">32-34 [XS]</span></td>
+                    <td>63-67</td><td>88-92</td><td>68</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">6-8 [S]</span><span class="ann-eu-size" style="display:none">36-38 [S]</span></td>
+                    <td>68-72</td><td>93-97</td><td>70</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">10-12 [M]</span><span class="ann-eu-size" style="display:none">40-42 [M]</span></td>
+                    <td>73-77</td><td>98-102</td><td>72</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">14-16 [L]</span><span class="ann-eu-size" style="display:none">44-46 [L]</span></td>
+                    <td>78-83</td><td>103-108</td><td>74</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">18-20 [XL]</span><span class="ann-eu-size" style="display:none">48-50 [XL]</span></td>
+                    <td>84-89</td><td>109-114</td><td>74</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">22-24 [XXL]</span><span class="ann-eu-size" style="display:none">52-54 [XXL]</span></td>
+                    <td>90-95</td><td>115-120</td><td>74</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} 6. Ladies Maxi Waist Slip {%- endcomment -%}
+        <div class="ann-size-accordion" data-open="false">
+          <button class="ann-size-accordion-header" onclick="annSizeAccordion(this)" aria-expanded="false">
+            <span class="ann-size-accordion-title">Ladies Size guide ( cm ) - Maxi waist slip</span>
+            <svg class="ann-size-accordion-chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="ann-size-accordion-content">
+            <div class="ann-size-table-wrap">
+              <table class="ann-size-table">
+                <thead>
+                  <tr>
+                    <th>Size</th>
+                    <th>Waist (cm)</th>
+                    <th>Hips (cm)</th>
+                    <th>Length (cm)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="ann-uk-size">2-4 [XS]</span><span class="ann-eu-size" style="display:none">32-34 [XS]</span></td>
+                    <td>63-67</td><td>88-92</td><td>96</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">6-8 [S]</span><span class="ann-eu-size" style="display:none">36-38 [S]</span></td>
+                    <td>68-72</td><td>93-97</td><td>98</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">10-12 [M]</span><span class="ann-eu-size" style="display:none">40-42 [M]</span></td>
+                    <td>73-77</td><td>98-102</td><td>100</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">14-16 [L]</span><span class="ann-eu-size" style="display:none">44-46 [L]</span></td>
+                    <td>78-83</td><td>103-108</td><td>102</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">18-20 [XL]</span><span class="ann-eu-size" style="display:none">48-50 [XL]</span></td>
+                    <td>84-89</td><td>109-114</td><td>104</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ann-uk-size">22-24 [XXL]</span><span class="ann-eu-size" style="display:none">52-54 [XXL]</span></td>
+                    <td>90-95</td><td>115-120</td><td>106</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} 7. Ladies Slippers {%- endcomment -%}
+        <div class="ann-size-accordion" data-open="false">
+          <button class="ann-size-accordion-header" onclick="annSizeAccordion(this)" aria-expanded="false">
+            <span class="ann-size-accordion-title">Ladies Size guide ( cm ) - Slippers</span>
+            <svg class="ann-size-accordion-chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="ann-size-accordion-content">
+            <div class="ann-size-table-wrap">
+              <table class="ann-size-table">
+                <thead>
+                  <tr>
+                    <th>UK Size</th>
+                    <th>EU Size</th>
+                    <th>Foot Length (cm)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>3</td><td>36</td><td>22</td></tr>
+                  <tr><td>4</td><td>37</td><td>23</td></tr>
+                  <tr><td>5</td><td>38</td><td>24</td></tr>
+                  <tr><td>6</td><td>39</td><td>25</td></tr>
+                  <tr><td>7</td><td>40</td><td>26</td></tr>
+                  <tr><td>8</td><td>41</td><td>27</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} 8. Girls Slippers {%- endcomment -%}
+        <div class="ann-size-accordion" data-open="false">
+          <button class="ann-size-accordion-header" onclick="annSizeAccordion(this)" aria-expanded="false">
+            <span class="ann-size-accordion-title">Girls Size guide ( cm ) - Slippers</span>
+            <svg class="ann-size-accordion-chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="ann-size-accordion-content">
+            <div class="ann-size-table-wrap">
+              <table class="ann-size-table">
+                <thead>
+                  <tr>
+                    <th>UK Size</th>
+                    <th>EU Size</th>
+                    <th>Foot Length (cm)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>11</td><td>29</td><td>18</td></tr>
+                  <tr><td>12</td><td>30</td><td>19</td></tr>
+                  <tr><td>13</td><td>31</td><td>20</td></tr>
+                  <tr><td>1</td><td>32</td><td>21</td></tr>
+                  <tr><td>2</td><td>33</td><td>22</td></tr>
+                  <tr><td>3</td><td>34</td><td>23</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      {%- comment -%} END accordions ── {%- endcomment -%}
+
+      {%- comment -%} ── HOW TO MEASURE ── {%- endcomment -%}
+      <div class="ann-size-measure">
+        <h2 class="ann-size-measure-heading">How to Measure</h2>
+        <div class="ann-size-measure-items">
+
+          <div class="ann-size-measure-item">
+            <p class="ann-size-measure-label">Bust</p>
+            <p class="ann-size-measure-desc">Measure under the arms at the fullest part around the bust horizontally. Make sure to keep the tape level.</p>
+          </div>
+
+          <div class="ann-size-measure-item">
+            <p class="ann-size-measure-label">Waist</p>
+            <p class="ann-size-measure-desc">Measure around the natural waistline. Make sure the measuring tape fits comfortably as you measure around the natural waist.</p>
+          </div>
+
+          <div class="ann-size-measure-item">
+            <p class="ann-size-measure-label">Hips</p>
+            <p class="ann-size-measure-desc">Stand with your feet together, and measure around the widest part of your hips.</p>
+          </div>
+
+          <div class="ann-size-measure-item">
+            <p class="ann-size-measure-label">Length</p>
+            <p class="ann-size-measure-desc">With bare feet together measure from the shoulder neck point to the floor.</p>
+          </div>
+
+          <div class="ann-size-measure-item">
+            <p class="ann-size-measure-label">Inside Leg Length</p>
+            <p class="ann-size-measure-desc">In bare feet take the measurement from the top of the inside leg and measure down the inside leg to the floor.</p>
+          </div>
+
+          <div class="ann-size-measure-item">
+            <p class="ann-size-measure-label">Skirt Length</p>
+            <p class="ann-size-measure-desc">Measure from natural waist line to the knee.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    /* ── Accordion ── */
+    function annSizeAccordion(btn) {
+      var item    = btn.closest('.ann-size-accordion');
+      var content = item.querySelector('.ann-size-accordion-content');
+      var isOpen  = item.dataset.open === 'true';
+
+      if (isOpen) {
+        content.style.maxHeight = '0';
+        item.dataset.open       = 'false';
+        btn.setAttribute('aria-expanded', 'false');
+      } else {
+        content.style.maxHeight = content.scrollHeight + 'px';
+        item.dataset.open       = 'true';
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+    window.annSizeAccordion = annSizeAccordion;
+
+    /* ── UK / EU toggle ── */
+    function annSizeToggle(btn, system) {
+      var section = document.getElementById('ann-size-{{ section.id }}');
+      /* update button states */
+      section.querySelectorAll('.ann-size-toggle-btn').forEach(function (b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+
+      /* show / hide size label spans */
+      var showUK = system === 'uk';
+      section.querySelectorAll('.ann-uk-size').forEach(function (el) {
+        el.style.display = showUK ? '' : 'none';
+      });
+      section.querySelectorAll('.ann-eu-size').forEach(function (el) {
+        el.style.display = showUK ? 'none' : '';
+      });
+    }
+    window.annSizeToggle = annSizeToggle;
+
+    /* ── Init: open first accordion to correct height ── */
+    document.addEventListener('DOMContentLoaded', function () {
+      var first   = document.querySelector('#ann-size-{{ section.id }} .ann-size-accordion[data-open="true"]');
+      if (!first) return;
+      var content = first.querySelector('.ann-size-accordion-content');
+      content.style.maxHeight = content.scrollHeight + 'px';
+
+      /* Default: EU active — show EU sizes */
+      var section = document.getElementById('ann-size-{{ section.id }}');
+      section.querySelectorAll('.ann-uk-size').forEach(function (el) { el.style.display = 'none'; });
+      section.querySelectorAll('.ann-eu-size').forEach(function (el) { el.style.display = '';     });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Annabelle Size Guide",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "page_title",
+      "label": "Page Title",
+      "default": "Size Chart"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_home",
+      "label": "Breadcrumb: Home Label",
+      "default": "Home"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Annabelle Size Guide"
+    }
+  ]
+}
+{% endschema %}

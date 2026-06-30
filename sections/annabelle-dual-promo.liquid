@@ -1,0 +1,358 @@
+{%- comment -%}
+  Section : Annabelle Dual Promo
+  Figma   : node 227:2826
+  Layout  : Two side-by-side promotional banner panels (each ~50% width, 280px tall).
+            Left panel default: bold sans headline style ("MEET YOUR MATCH").
+            Right panel default: script + serif style ("Slippers Collection").
+            Both panels fully customizable via blocks.
+{%- endcomment -%}
+
+<style>
+  /* ── Scope ── */
+  #annabelle-dp-{{ section.id }} * { box-sizing: border-box; }
+
+  /* ── Section wrapper ── */
+  #annabelle-dp-{{ section.id }} {
+    padding: 0 20px 20px;
+  }
+
+  /* ── Panels row ── */
+  #annabelle-dp-{{ section.id }} .dp-row {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  /* ── Individual panel ── */
+  #annabelle-dp-{{ section.id }} .dp-panel {
+    display: block;
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    aspect-ratio: 670 / 280;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #d9d9d9;
+    text-decoration: none;
+  }
+
+  /* ── Panel image ── */
+  #annabelle-dp-{{ section.id }} .dp-panel img.dp-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 4px;
+  }
+
+  /* ── Placeholder ── */
+  #annabelle-dp-{{ section.id }} .dp-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+    color: #9ca3af;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+  }
+
+  /* ── Text overlay ── */
+  #annabelle-dp-{{ section.id }} .dp-text {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* ── Text position helpers ── */
+  #annabelle-dp-{{ section.id }} .dp-text.pos-center-left {
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 8%;
+    text-align: left;
+  }
+  #annabelle-dp-{{ section.id }} .dp-text.pos-center-right {
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0 8%;
+    text-align: right;
+  }
+  #annabelle-dp-{{ section.id }} .dp-text.pos-center {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  #annabelle-dp-{{ section.id }} .dp-text.pos-top-left {
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 12% 8%;
+    text-align: left;
+  }
+  #annabelle-dp-{{ section.id }} .dp-text.pos-top-right {
+    justify-content: flex-start;
+    align-items: flex-end;
+    padding: 12% 8%;
+    text-align: right;
+  }
+  #annabelle-dp-{{ section.id }} .dp-text.pos-bottom-left {
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 12% 8%;
+    text-align: left;
+  }
+  #annabelle-dp-{{ section.id }} .dp-text.pos-bottom-right {
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 12% 8%;
+    text-align: right;
+  }
+
+  /* ── Line 1 & 2 base ── */
+  #annabelle-dp-{{ section.id }} .dp-line1,
+  #annabelle-dp-{{ section.id }} .dp-line2 {
+    display: block;
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  /* ── Style: bold_sans (e.g. "MEET YOUR / MATCH") ── */
+  #annabelle-dp-{{ section.id }} .panel-style-bold_sans .dp-line1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+  #annabelle-dp-{{ section.id }} .panel-style-bold_sans .dp-line2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(32px, 4.2vw, 60px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── Style: script_serif (e.g. "Slippers / Collection") ── */
+  #annabelle-dp-{{ section.id }} .panel-style-script_serif .dp-line1 {
+    font-family: 'Birthstone Bounce', cursive;
+    font-size: clamp(36px, 4.8vw, 64px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 2px;
+  }
+  #annabelle-dp-{{ section.id }} .panel-style-script_serif .dp-line2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(14px, 1.6vw, 22px);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── Responsive: stack on mobile ── */
+  @media (max-width: 767px) {
+    #annabelle-dp-{{ section.id }} .dp-row {
+      flex-direction: column;
+      gap: 12px;
+    }
+    #annabelle-dp-{{ section.id }} .dp-panel {
+      aspect-ratio: 4 / 3;
+    }
+    #annabelle-dp-{{ section.id }} .panel-style-bold_sans .dp-line1 { font-size: 13px; }
+    #annabelle-dp-{{ section.id }} .panel-style-bold_sans .dp-line2 { font-size: 36px; }
+    #annabelle-dp-{{ section.id }} .panel-style-script_serif .dp-line1 { font-size: 40px; }
+    #annabelle-dp-{{ section.id }} .panel-style-script_serif .dp-line2 { font-size: 15px; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    #annabelle-dp-{{ section.id }} .panel-style-bold_sans .dp-line2 { font-size: 40px; }
+    #annabelle-dp-{{ section.id }} .panel-style-script_serif .dp-line1 { font-size: 44px; }
+  }
+</style>
+
+<section id="annabelle-dp-{{ section.id }}">
+  <div class="dp-row">
+
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'promo_panel' -%}
+
+        {%- assign dp_style = block.settings.panel_style | default: 'bold_sans' -%}
+        {%- assign dp_pos   = block.settings.text_position | default: 'center-left' -%}
+        {%- assign dp_color = block.settings.text_color | default: '#ffffff' -%}
+
+        {%- assign dp_coll = block.settings.link_collection -%}
+        {%- assign dp_url = blank -%}
+        {%- if dp_coll != blank -%}
+          {%- assign dp_url = '/collections/' | append: dp_coll.handle -%}
+        {%- elsif block.settings.link != blank -%}
+          {%- assign dp_url = block.settings.link -%}
+        {%- endif -%}
+
+        {%- if dp_url != blank -%}
+          <a href="{{ dp_url }}" class="dp-panel panel-style-{{ dp_style }}" {{ block.shopify_attributes }} aria-label="{{ block.settings.line1 }} {{ block.settings.line2 }}">
+        {%- else -%}
+          <div class="dp-panel panel-style-{{ dp_style }}" {{ block.shopify_attributes }}>
+        {%- endif -%}
+
+          {%- comment -%} ── IMAGE ── {%- endcomment -%}
+          {%- if block.settings.image != blank -%}
+            {%- assign dp_img = block.settings.image -%}
+            <img
+              class="dp-bg"
+              src="{{ dp_img | image_url: width: 800 }}"
+              srcset="
+                {{ dp_img | image_url: width: 500  }} 500w,
+                {{ dp_img | image_url: width: 800  }} 800w,
+                {{ dp_img | image_url: width: 1100 }} 1100w
+              "
+              sizes="(max-width: 767px) calc(100vw - 40px), calc((100vw - 60px) / 2)"
+              alt="{{ dp_img.alt | default: block.settings.line1 | escape }}"
+              loading="lazy"
+              width="{{ dp_img.width }}"
+              height="{{ dp_img.height }}"
+            >
+          {%- else -%}
+            <div class="dp-placeholder">Add banner image</div>
+          {%- endif -%}
+
+          {%- comment -%} ── TEXT OVERLAY ── {%- endcomment -%}
+          {%- if block.settings.line1 != blank or block.settings.line2 != blank -%}
+            <div class="dp-text pos-{{ dp_pos }}" aria-hidden="true">
+              {%- if block.settings.line1 != blank -%}
+                <span class="dp-line1" style="color: {{ dp_color }};">
+                  {{- block.settings.line1 -}}
+                </span>
+              {%- endif -%}
+              {%- if block.settings.line2 != blank -%}
+                <span class="dp-line2" style="color: {{ dp_color }};">
+                  {{- block.settings.line2 -}}
+                </span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+        {%- if dp_url != blank -%}
+          </a>
+        {%- else -%}
+          </div>
+        {%- endif -%}
+
+      {%- endif -%}
+    {%- endfor -%}
+
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Dual Promo Banners",
+  "tag": "section",
+  "class": "annabelle-dual-promo-section",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "promo_panel",
+      "name": "Promo Panel",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Panel image"
+        },
+        {
+          "type": "collection",
+          "id": "link_collection",
+          "label": "Link to Collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom URL (if no collection)"
+        },
+        {
+          "type": "header",
+          "content": "Text overlay"
+        },
+        {
+          "type": "select",
+          "id": "panel_style",
+          "label": "Text style",
+          "options": [
+            { "value": "bold_sans", "label": "Bold headline (e.g. MEET YOUR / MATCH)" },
+            { "value": "script_serif", "label": "Script + serif (e.g. Slippers / Collection)" }
+          ],
+          "default": "bold_sans"
+        },
+        {
+          "type": "text",
+          "id": "line1",
+          "label": "Line 1"
+        },
+        {
+          "type": "text",
+          "id": "line2",
+          "label": "Line 2"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "Text position",
+          "options": [
+            { "value": "center-left",   "label": "Center left" },
+            { "value": "center-right",  "label": "Center right" },
+            { "value": "center",        "label": "Center" },
+            { "value": "top-left",      "label": "Top left" },
+            { "value": "top-right",     "label": "Top right" },
+            { "value": "bottom-left",   "label": "Bottom left" },
+            { "value": "bottom-right",  "label": "Bottom right" }
+          ],
+          "default": "center-left"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dual Promo Banners",
+      "blocks": [
+        {
+          "type": "promo_panel",
+          "settings": {
+            "panel_style": "bold_sans",
+            "line1": "MEET YOUR",
+            "line2": "MATCH",
+            "text_color": "#ffffff",
+            "text_position": "center-left"
+          }
+        },
+        {
+          "type": "promo_panel",
+          "settings": {
+            "panel_style": "script_serif",
+            "line1": "Slippers",
+            "line2": "Collection",
+            "text_color": "#3d2b1f",
+            "text_position": "center-right"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

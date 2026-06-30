@@ -1,0 +1,2582 @@
+{%- comment -%}
+  Section : Annabelle Header
+  Figma   : node 296:7574
+  Layout  : 4-row sticky header
+            Row 1 — Utility bar   (white, py-8px): contact left | AED + language right
+            Row 2 — Announcement  (#f6f6f8, py-8px): free shipping message centered
+            Row 3 — Main header   (white, h-72px): social icons | logo (abs-center) | action icons
+            Row 4 — Nav bar       (black, py-8px): centered nav links, LAST CHANCE = #e290b1
+{%- endcomment -%}
+
+<style>
+  /* ── Fixed header ── */
+  #shopify-section-group-header-group {
+    z-index: 400 !important;
+  }
+  #ann-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 400 !important;
+    background: #fff;
+  }
+
+  /* ── Scope reset ── */
+  #ann-header * { box-sizing: border-box; }
+  #ann-header a { text-decoration: none; }
+  #ann-header ul, #ann-header li { list-style: none; margin: 0; padding: 0; }
+  #ann-header button { background: none; border: none; cursor: pointer; padding: 0; }
+
+  /* ══════════════════════════════
+     ROW 1 — UTILITY BAR
+  ══════════════════════════════ */
+  #ann-header .ann-utility {
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  #ann-header .ann-utility-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  #ann-header .ann-utility-contact {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #7c7c7c;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.15s;
+  }
+  #ann-header .ann-utility-contact:hover { color: #000; }
+  #ann-header .ann-utility-contact svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  #ann-header .ann-utility-pipe {
+    color: #d9d9d9;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    user-select: none;
+  }
+
+  #ann-header .ann-utility-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  #ann-header .ann-currency-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #7c7c7c;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    transition: color 0.15s;
+    cursor: pointer;
+  }
+  #ann-header .ann-currency-btn:hover { color: #000; }
+  #ann-header .ann-currency-btn svg { width: 16px; height: 16px; flex-shrink: 0; transition: transform 0.2s ease; }
+  #ann-header .ann-currency-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+  /* Currency dropdown items styling */
+
+  #ann-header .ann-currency-option {
+    display: block;
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #4c4c4c;
+    white-space: nowrap;
+    padding: 16px 0;
+    border: none;
+    border-bottom: 1px solid #ebebeb;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.15s;
+    line-height: normal;
+  }
+  #ann-header .ann-currency-option:first-child { padding-top: 0; }
+  #ann-header .ann-currency-option:last-child { border-bottom: none; padding-bottom: 0; }
+  #ann-header .ann-currency-option:hover { color: #000; }
+  #ann-header .ann-currency-option.is-selected { color: #000; font-weight: 500; }
+
+  #ann-header .ann-lang-btn {
+    color: #000;
+    font-size: 12px;
+    font-weight: 400;
+    transition: opacity 0.15s;
+    cursor: pointer;
+    font-family: 'Noto Sans Arabic', 'Segoe UI', sans-serif;
+  }
+  #ann-header .ann-lang-btn:hover { opacity: 0.65; }
+
+  /* ══════════════════════════════
+     ROW 2 — ANNOUNCEMENT BAR
+  ══════════════════════════════ */
+  #ann-header .ann-announcement {
+    background: #f6f6f8;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #ann-header .ann-announcement p,
+  #ann-header .ann-announcement a {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #000;
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+  }
+  #ann-header .ann-announcement a:hover { text-decoration: underline; }
+
+  /* ══════════════════════════════
+     ROW 3 — MAIN HEADER
+  ══════════════════════════════ */
+  #ann-header .ann-main {
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 12px 20px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  /* ── Social icons (left) ── */
+  #ann-header .ann-social {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  #ann-header .ann-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: #000;
+    transition: opacity 0.15s;
+    flex-shrink: 0;
+  }
+  #ann-header .ann-social a:hover { opacity: 0.65; }
+  #ann-header .ann-social svg { width: 24px; height: 24px; }
+
+  /* ── Logo (absolute center) ── */
+  #ann-header .ann-logo-wrap {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  #ann-header .ann-logo-wrap a {
+    display: block;
+  }
+
+  #ann-header .ann-logo-img {
+    height: 48px;
+    width: auto;
+    max-width: 174px;
+    object-fit: contain;
+    display: block;
+  }
+
+  #ann-header .ann-logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 2.8rem;
+    line-height: 1;
+    color: #000;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  /* ── Action icons (right) ── */
+  #ann-header .ann-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Loyalty button */
+  #ann-header .ann-loyalty {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #f1e7de;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #000;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+  }
+  #ann-header .ann-loyalty:hover { opacity: 0.8; }
+  #ann-header .ann-loyalty svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  /* Icon buttons */
+  #ann-header .ann-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: #000;
+    transition: opacity 0.15s;
+    position: relative;
+    flex-shrink: 0;
+  }
+  #ann-header .ann-icon-btn:hover { opacity: 0.65; }
+  #ann-header .ann-icon-btn svg { width: 24px; height: 24px; }
+
+  /* Cart badge */
+  #ann-header .ann-cart-badge {
+    position: absolute;
+    top: -7px;
+    right: -6px;
+    min-width: 16px;
+    height: 16px;
+    background: #000;
+    color: #fff;
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+    line-height: 1;
+  }
+
+  /* Wishlist badge (same style as cart badge) */
+  #ann-wl-badge {
+    position: absolute;
+    top: -7px;
+    right: -6px;
+    min-width: 16px;
+    height: 16px;
+    background: #000;
+    color: #fff;
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  #ann-wl-badge.has-items { display: flex; }
+
+  /* ══════════════════════════════
+     WISHLIST DRAWER
+  ══════════════════════════════ */
+  #ann-wl-drawer { display: none; }
+  #ann-wl-drawer.is-open { display: block; }
+  #ann-wl-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 9998;
+    cursor: pointer;
+  }
+  #ann-wl-panel {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: 400px;
+    background: #fff;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.08);
+  }
+  @media (max-width: 1023px) { #ann-wl-panel { width: 100%; } }
+  /* Hide hero slider dots when any drawer is open so they don't bleed through */
+  body.ann-drawer-open .dot-btn { visibility: hidden !important; }
+  #ann-wl-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e8e8e8;
+    flex-shrink: 0;
+  }
+  #ann-wl-head-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px; font-weight: 600; color: #000;
+  }
+  #ann-wl-close {
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    background: none; border: none; cursor: pointer;
+    color: #000; padding: 0; flex-shrink: 0;
+  }
+  #ann-wl-body {
+    flex: 1; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 20px;
+  }
+  .ann-wl-empty {
+    text-align: center; padding: 48px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px; color: #7c7c7c;
+  }
+  .ann-wl-item {
+    display: flex; gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e8e8e8;
+    align-items: flex-start;
+  }
+  .ann-wl-item:last-child { border-bottom: none; }
+  .ann-wl-thumb {
+    width: 76px; height: 114px;
+    object-fit: cover; object-position: top;
+    border-radius: 4px; flex-shrink: 0;
+    background: #f3f4f6; display: block;
+  }
+  .ann-wl-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .ann-wl-vendor {
+    font-family: 'Poppins', sans-serif; font-size: 10px;
+    font-weight: 500; color: #7c7c7c; text-transform: uppercase;
+    margin: 0; line-height: normal;
+  }
+  .ann-wl-title {
+    font-family: 'Poppins', sans-serif; font-size: 13px;
+    font-weight: 400; color: #000; margin: 0;
+    line-height: 1.4; display: -webkit-box;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ann-wl-title a { color: #000; text-decoration: none; }
+  .ann-wl-price {
+    font-family: 'Poppins', sans-serif; font-size: 14px;
+    font-weight: 600; color: #000; margin: 0;
+  }
+  .ann-wl-actions { display: flex; flex-direction: row; align-items: center; gap: 8px; margin-top: 8px; }
+  .ann-wl-move-btn {
+    font-family: 'Poppins', sans-serif; font-size: 11px;
+    font-weight: 500; color: #fff; text-transform: uppercase;
+    background: #000; border: none; border-radius: 4px;
+    padding: 8px 12px; cursor: pointer; white-space: nowrap;
+    transition: opacity 0.15s; letter-spacing: 0.03em;
+  }
+  .ann-wl-move-btn:hover { opacity: 0.8; }
+  .ann-wl-move-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .ann-wl-remove-btn {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    background: none; border: 1px solid #e0e0e0;
+    border-radius: 4px; cursor: pointer; padding: 0;
+    flex-shrink: 0; transition: border-color 0.15s;
+  }
+  .ann-wl-remove-btn:hover { border-color: #ef4444; }
+  .ann-wl-remove-btn:hover svg { stroke: #ef4444; }
+
+  /* ── Wishlist remove confirmation popup (native <dialog>) ── */
+  dialog#ann-wl-confirm-popup {
+    border: none;
+    outline: none;
+    padding: 20px;
+    width: 480px;
+    max-width: calc(100vw - 32px);
+    background: #fff;
+    box-shadow: 0px 0px 9px 0px rgba(0,0,0,0.12);
+    border-radius: 4px;
+    flex-direction: column;
+    gap: 20px;
+    display: none;
+  }
+  dialog#ann-wl-confirm-popup[open] {
+    display: flex;
+  }
+  dialog#ann-wl-confirm-popup::backdrop {
+    background: rgba(0,0,0,0.45);
+  }
+  .ann-wl-confirm-header {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    width: 100%;
+  }
+  .ann-wl-confirm-heading {
+    flex: 1;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #000;
+    line-height: normal;
+    margin: 0;
+  }
+  #ann-wl-confirm-close {
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    background: none; border: none; cursor: pointer;
+    padding: 0; flex-shrink: 0; color: #000;
+    transition: opacity 0.15s;
+  }
+  #ann-wl-confirm-close:hover { opacity: 0.6; }
+  .ann-wl-confirm-divider {
+    border: none;
+    border-top: 1px solid #e8e8e8;
+    margin: 0;
+    width: 100%;
+  }
+  .ann-wl-confirm-body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #000;
+    line-height: normal;
+    margin: 0;
+  }
+  .ann-wl-confirm-actions {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+  }
+  #ann-wl-confirm-remove {
+    flex: 1;
+    height: 48px;
+    background: #000;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  #ann-wl-confirm-remove:hover { background: #d33593; }
+  #ann-wl-confirm-cancel {
+    flex: 1;
+    height: 48px;
+    background: transparent;
+    color: #7c7c7c;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border: 1px solid #7c7c7c;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  #ann-wl-confirm-cancel:hover { border-color: #000; color: #000; }
+  @media (max-width: 480px) {
+    .ann-wl-confirm-heading { font-size: 16px; }
+    .ann-wl-confirm-body { font-size: 12px; }
+    .ann-wl-confirm-actions { flex-direction: column; }
+    #ann-wl-confirm-remove, #ann-wl-confirm-cancel { flex: none; width: 100%; }
+  }
+
+  /* ══════════════════════════════
+     ROW 4 — NAV BAR
+  ══════════════════════════════ */
+  #ann-header .ann-nav {
+    background: #000;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  #ann-header .ann-nav a {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    text-transform: uppercase;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    transition: opacity 0.15s;
+  }
+  #ann-header .ann-nav a:hover { opacity: 0.7; }
+  #ann-header .ann-nav a.last-chance { color: #e290b1; }
+  #ann-header .ann-nav a.last-chance:hover { opacity: 0.8; }
+
+  /* ══════════════════════════════
+     MEGA MENU DROPDOWN
+  ══════════════════════════════ */
+  .ann-nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  /* Small notch connector so moving the cursor into the panel doesn't close it */
+  .ann-nav-item::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    height: 6px;
+  }
+  .ann-nav-dropdown {
+    position: fixed;
+    top: 0;
+    left: 0;
+    /* slide starts 8px above final position; left is set by JS */
+    transform: translateX(-50%) translateY(-8px);
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+    border-top: 2px solid #000;
+    z-index: 9999;
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease,
+                visibility 0.22s ease,
+                transform 0.22s ease;
+    white-space: nowrap;
+    min-width: 200px;
+  }
+  .ann-nav-dropdown.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  .ann-nav-dd-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 190px;
+    padding: 8px 20px 16px;
+  }
+  .ann-nav-dd-col + .ann-nav-dd-col {
+    border-left: 1px solid #f0f0f0;
+  }
+  /* Section heading */
+  .ann-nav-dd-head {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    text-decoration: none;
+    padding: 12px 0 10px;
+    border-bottom: 1px solid #e8e8e8;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  /* Regular sub-link */
+  .ann-nav-dropdown a.ann-nav-dd-link {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #000;
+    text-transform: none;
+    letter-spacing: 0;
+    text-decoration: none;
+    padding: 11px 0;
+    border-bottom: 1px solid #f0f0f0;
+    opacity: 1;
+    transition: color 0.15s, padding-left 0.15s;
+  }
+  .ann-nav-dropdown a.ann-nav-dd-link:last-child { border-bottom: none; }
+  .ann-nav-dropdown a.ann-nav-dd-link:hover {
+    color: #555;
+    padding-left: 4px;
+  }
+
+  /* ══════════════════════════════
+     MOBILE — HAMBURGER
+  ══════════════════════════════ */
+  #ann-hamburger-btn,
+  #ann-close-btn {
+    transition: opacity 0.2s ease;
+  }
+  #ann-header .ann-hamburger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: #000;
+  }
+
+  /* ══════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════ */
+
+  /* Tablet & below: hide utility row and desktop nav */
+  @media (max-width: 1023px) {
+    #ann-header .ann-utility { display: none; }
+    #ann-header .ann-nav { display: none; }
+    #ann-header .ann-social { display: none; }
+    #ann-header .ann-loyalty { display: none; }
+    #ann-header .ann-hamburger { display: flex; }
+    /* Reduce icon gap on tablet */
+    #ann-header .ann-actions { gap: 10px; }
+    /* Hide account icon on mobile */
+    #ann-header .ann-icon-account { display: none; }
+  }
+
+  /* ≤767px: Figma node 193-852 — hamburger | logo | search only */
+  @media (max-width: 767px) {
+    /* Hide announcement bar — not shown in mobile Figma */
+    #ann-header .ann-announcement { display: none; }
+
+    /* 16px padding all sides, 40px content = 72px total height */
+    #ann-header .ann-main { padding: 16px; height: 72px; }
+
+    /* Logo: 145×40px per Figma */
+    #ann-header .ann-logo-img { max-width: 145px; height: 40px; }
+    #ann-header .ann-logo-text { font-size: 1.8rem; }
+
+    /* Hide wishlist + cart from header — both live in the bottom nav */
+    #ann-header #ann-wishlist-btn { display: none; }
+    #ann-header #ann-cart-icon   { display: none; }
+  }
+
+  /* ══════════════════════════════
+     MOBILE DRAWER
+  ══════════════════════════════ */
+  #ann-mobile-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 300;
+    pointer-events: none; /* always rendered; pointer-events re-enabled on children when open */
+  }
+
+  #ann-drawer-overlay {
+    position: absolute;
+    top: 0; /* overridden by JS to sit below header */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  #ann-mobile-drawer.is-open #ann-drawer-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #ann-drawer-panel {
+    position: absolute;
+    top: 0; /* overridden by JS to sit below header */
+    left: 0;
+    width: 100%;
+    bottom: 0;
+    background: #fff;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+  }
+  #ann-mobile-drawer.is-open #ann-drawer-panel {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  /* ── Tab bar (Menu | Settings) ── */
+  #ann-drawer-tabs {
+    display: flex;
+    width: 100%;
+    flex-shrink: 0;
+  }
+  #ann-drawer-tab-menu,
+  #ann-drawer-tab-settings {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  /* Active tab = black bg + white text; inactive = white bg + black text */
+  #ann-drawer-tab-menu { background: #000; color: #fff; }       /* Menu starts active */
+  #ann-drawer-tab-settings { background: #fff; color: #000; }   /* Settings starts inactive */
+  #ann-drawer-tab-menu.ann-tab-active    { background: #000; color: #fff; }
+  #ann-drawer-tab-settings.ann-tab-active { background: #000; color: #fff; }
+
+  /* ── Menu panel ── */
+  #ann-drawer-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 20px 20px;
+  }
+  #ann-drawer-nav .ann-drawer-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  #ann-drawer-nav .ann-drawer-item a {
+    flex: 1;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #000;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0;
+    transition: opacity 0.15s;
+  }
+  #ann-drawer-nav .ann-drawer-item a:hover { opacity: 0.65; }
+  #ann-drawer-nav .ann-drawer-item a.last-chance { color: #d33593; }
+  #ann-drawer-nav .ann-drawer-item a.last-chance:hover { opacity: 0.8; }
+  #ann-drawer-nav .ann-nav-chevron {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: #aaa;
+  }
+  #ann-drawer-nav .ann-nav-chevron svg { width: 24px; height: 24px; }
+  #ann-drawer-nav .ann-nav-divider {
+    height: 1px;
+    background: #e8e8e8;
+    margin: 16px 0;
+    flex-shrink: 0;
+  }
+
+  /* ── Settings panel ── */
+  #ann-drawer-settings {
+    display: none;
+    flex-direction: column;
+    padding: 16px 20px 20px;
+    gap: 0;
+  }
+  #ann-drawer-settings.ann-panel-active { display: flex; }
+  #ann-drawer-nav.ann-panel-active { display: flex; }
+  #ann-drawer-nav:not(.ann-panel-active) { display: none; }
+
+  /* Share .ann-drawer-item row style with settings panel */
+  #ann-drawer-settings .ann-drawer-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  #ann-drawer-settings .ann-drawer-item a,
+  #ann-drawer-settings .ann-drawer-item span.ann-settings-row-label {
+    flex: 1;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #000;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0;
+    transition: opacity 0.15s;
+  }
+  #ann-drawer-settings .ann-drawer-item a:hover { opacity: 0.65; }
+  #ann-drawer-settings .ann-nav-chevron {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: #aaa;
+    transition: transform 0.3s ease, color 0.2s ease;
+  }
+  #ann-drawer-settings .ann-nav-chevron svg { width: 24px; height: 24px; }
+
+  /* ── Currency row open state ── */
+  .ann-currency-row { padding: 0; }
+  .ann-currency-row.is-open .ann-settings-row-label { color: #d33593 !important; }
+  .ann-currency-row.is-open .ann-nav-chevron {
+    color: #d33593 !important;
+    transform: rotate(-90deg); /* right > becomes up ^ */
+  }
+
+  /* ── Currency dropdown animation ── */
+  #ann-mobile-currency-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+  }
+  #ann-mobile-currency-list.is-open {
+    max-height: 520px;
+    opacity: 1;
+  }
+  /* ── Mobile currency option rows (Figma exact) ── */
+  #ann-mobile-currency-list .ann-currency-option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 8px 0 8px 16px;
+    margin-bottom: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #7c7c7c;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #e8e8e8;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.15s;
+    line-height: normal;
+    box-shadow: none !important;
+  }
+  #ann-mobile-currency-list .ann-currency-option span { flex: 1; }
+  #ann-mobile-currency-list .ann-currency-option svg { width: 24px; height: 24px; flex-shrink: 0; color: #ccc; }
+  #ann-mobile-currency-list .ann-currency-option:last-child { border-bottom: none; margin-bottom: 0; }
+  #ann-mobile-currency-list .ann-currency-option:hover { color: #000; }
+  #ann-mobile-currency-list .ann-currency-option.is-selected { color: #000; font-weight: 600; }
+
+  /* ── Mobile nav sub-list (mega menu children) ── */
+  #ann-drawer-nav .ann-drawer-item.ann-has-sub { cursor: pointer; }
+  #ann-drawer-nav .ann-drawer-item.ann-has-sub .ann-drawer-nav-label {
+    flex: 1;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #000;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0;
+    user-select: none;
+  }
+  #ann-drawer-nav .ann-drawer-item.ann-has-sub .ann-drawer-nav-label.last-chance { color: #d33593; }
+  #ann-drawer-nav .ann-drawer-item.ann-has-sub .ann-nav-chevron {
+    transition: transform 0.3s ease, color 0.2s ease;
+  }
+  #ann-drawer-nav .ann-drawer-item.ann-has-sub.is-open .ann-nav-chevron {
+    color: #d33593 !important;
+    transform: rotate(-90deg);
+  }
+  .ann-nav-sub-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+  }
+  .ann-nav-sub-list.is-open { max-height: 700px; opacity: 1; }
+  .ann-nav-sub-view-all {
+    display: block;
+    padding: 10px 0 10px 16px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #000;
+    text-decoration: none;
+    border-bottom: 1px solid #e8e8e8;
+    margin-bottom: 4px;
+  }
+  .ann-nav-sub-view-all:hover { opacity: 0.65; }
+  .ann-nav-sub-head {
+    display: block;
+    padding: 12px 0 4px 16px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #888;
+  }
+  .ann-nav-sub-link {
+    display: block;
+    padding: 8px 0 8px 16px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #7c7c7c;
+    text-decoration: none;
+    border-bottom: 1px solid #f0f0f0;
+    transition: color 0.15s;
+    line-height: normal;
+  }
+  .ann-nav-sub-link:last-child { border-bottom: none; }
+  .ann-nav-sub-link:hover { color: #000; }
+
+  /* ── Drawer footer (contact links) ── */
+  #ann-drawer-footer {
+    margin-top: auto;
+    padding: 20px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #ann-drawer-footer .ann-drawer-contact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: #555;
+    text-decoration: none;
+  }
+  #ann-drawer-footer .ann-drawer-contact svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* ══════════════════════════════
+     SEARCH OVERLAY — BASE
+  ══════════════════════════════ */
+  #ann-search-bar {
+    position: fixed;
+    top: 0;
+    right: 20px;
+    left: auto;
+    width: 653px;
+    background: #fff;
+    box-shadow: 0 4px 4px rgba(0,0,0,0.11);
+    z-index: 300;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+  }
+  #ann-sb-input-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+  #ann-search-field {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #f0f0f0;
+    border-radius: 4px;
+    padding: 0 16px;
+    height: 48px;
+    transition: border-color 0.15s;
+  }
+  #ann-sb-search-icon {
+    width: 24px; height: 24px;
+    color: #898989; flex-shrink: 0;
+  }
+  #ann-search-input {
+    flex: 1; border: none; outline: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px; font-weight: 400;
+    color: #000; background: transparent;
+  }
+  #ann-search-input::placeholder { color: #898989; }
+  #ann-search-input::-webkit-search-cancel-button { display: none; }
+  #ann-search-clear {
+    display: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px; font-weight: 400;
+    color: #7c7c7c; text-decoration: underline;
+    text-transform: uppercase; white-space: nowrap;
+    background: none; border: none; cursor: pointer;
+    padding: 0; flex-shrink: 0;
+  }
+  #ann-search-close {
+    display: flex; align-items: center;
+    justify-content: center; width: 24px; height: 24px;
+    color: #000; flex-shrink: 0;
+    background: none; border: none; cursor: pointer; padding: 0;
+  }
+  #ann-sb-scroll { width: 100%; max-height: 70vh; overflow-y: auto; }
+  #ann-search-results { display: flex; flex-direction: column; gap: 0; }
+  #ann-sb-footer { display: none; }
+
+  /* ── Rendered search content ── */
+  .ann-sb-section-label {
+    background: #f2f2f2;
+    padding: 5px 16px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px; font-weight: 500;
+    color: #7c7c7c; text-transform: uppercase;
+    letter-spacing: 0.06em; line-height: 1.5;
+  }
+  .ann-sb-chips-row {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 10px 16px 14px;
+  }
+  .ann-sb-chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 7px 12px;
+    border: 0.5px solid #cacaca;
+    border-radius: 4px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px; font-weight: 500;
+    color: #000; text-transform: uppercase;
+    text-decoration: none; white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .ann-sb-chip:hover { background: #f5f5f5; }
+  .ann-sb-products-list { display: flex; flex-direction: column; }
+  .ann-sb-product-row { padding: 0 16px; }
+  .ann-sb-product-link {
+    display: flex; align-items: center; gap: 20px;
+    text-decoration: none; padding: 12px 0;
+  }
+  .ann-sb-thumb {
+    width: 48px; height: 72px;
+    object-fit: cover; object-position: top;
+    border-radius: 2px; flex-shrink: 0;
+    background: #f3f4f6;
+  }
+  .ann-sb-product-info {
+    flex: 1; display: flex; flex-direction: column;
+    gap: 3px; min-width: 0;
+  }
+  .ann-sb-vendor {
+    font-family: 'Poppins', sans-serif; font-size: 12px;
+    color: #7c7c7c; text-transform: uppercase; margin: 0; line-height: normal;
+  }
+  .ann-sb-product-title {
+    font-family: 'Poppins', sans-serif; font-size: 14px;
+    color: #000; margin: 0; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ann-sb-price-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ann-sb-price     { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; color: #000; }
+  .ann-sb-price-sale { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; color: #d33593; }
+  .ann-sb-price-orig { font-family: 'Poppins', sans-serif; font-size: 12px; color: #7c7c7c; text-decoration: line-through; }
+  .ann-sb-price-disc { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600; color: #f31b1b; }
+  .ann-sb-divider { height: 1px; background: #e8e8e8; }
+  .ann-sb-empty {
+    text-align: center; font-family: 'Poppins', sans-serif;
+    font-size: 14px; color: #898989; padding: 0 16px;
+  }
+  .ann-sb-desktop-footer { padding: 4px 16px 20px; }
+  .ann-sb-desktop-view-all {
+    display: flex; align-items: center; justify-content: center;
+    background: #000; border-radius: 4px; padding: 15px 24px;
+    font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 500;
+    color: #fff; text-transform: uppercase; text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+
+  /* ══════════════════════════════
+     SEARCH — MOBILE OVERLAY (≤ 1023px)
+  ══════════════════════════════ */
+  @media (max-width: 1023px) {
+    #ann-search-bar {
+      left: 0;
+      right: 0;
+      width: 100%;
+      bottom: 0;
+      box-shadow: none;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 0;
+      gap: 0;
+    }
+    #ann-sb-input-row {
+      padding: 0 16px;
+      height: 48px;
+      max-width: none;
+      margin: 0;
+      width: 100%;
+      border-bottom: 1px solid #e8e8e8;
+      flex-shrink: 0;
+      gap: 12px;
+    }
+    #ann-search-field {
+      border: none; border-radius: 0;
+      padding: 0; height: 100%;
+    }
+    #ann-sb-search-icon { display: none; }
+    #ann-search-clear {
+      font-size: 10px;
+      text-decoration: none;
+      color: #7c7c7c;
+    }
+    #ann-sb-scroll {
+      flex: 1; overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: none; margin: 0;
+    }
+    #ann-search-results { padding-bottom: 0; }
+    #ann-sb-footer {
+      display: block; flex-shrink: 0;
+    }
+    #ann-sb-view-all {
+      display: flex; width: 100%; height: 48px;
+      background: #000; color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      align-items: center; justify-content: center;
+      text-decoration: none; gap: 4px;
+    }
+    /* Mobile: wider product title */
+    .ann-sb-product-title { font-size: 13px; }
+    .ann-sb-price, .ann-sb-price-sale { font-size: 13px; }
+  }
+
+  /* ══════════════════════════════
+     MOBILE BOTTOM NAVIGATION BAR
+     Figma node 213:1690
+  ══════════════════════════════ */
+  #ann-mob-nav { display: none; }
+
+  @media (max-width: 767px) {
+    body { padding-bottom: 80px; }
+
+    #ann-mob-nav {
+      display: flex;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 300;
+      background: #fff;
+      border-top: 1px solid rgba(0,0,0,0.2);
+      padding: 8px 24px;
+      justify-content: center;
+      align-items: center;
+    }
+    #ann-mob-nav .mob-nav-inner {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+    }
+    #ann-mob-nav .mob-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 69px;
+      height: 64px;
+      padding: 10px;
+      gap: 4px;
+      position: relative;
+      text-decoration: none;
+      color: #000;
+      background: none;
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #ann-mob-nav .mob-nav-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    #ann-mob-nav .mob-nav-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 300;
+      color: #000;
+      text-align: center;
+      line-height: normal;
+      white-space: nowrap;
+    }
+    /* Active page dot (matches Figma: 4×4 circle, bottom of Home tab) */
+    #ann-mob-nav .mob-nav-dot {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #000;
+    }
+    /* Cart item count badge */
+    #ann-mob-nav .mob-cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -6px;
+      background: #000;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      border-radius: 12px;
+      padding: 0 4px;
+      min-width: 14px;
+      line-height: 1.6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+</style>
+
+{%- comment -%} ── Icon captures ── {%- endcomment -%}
+{%- capture ic_whatsapp -%}
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+{%- endcapture -%}
+{%- capture ic_email -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+{%- endcapture -%}
+{%- capture ic_chevron -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+{%- endcapture -%}
+{%- capture ic_fb -%}
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+{%- endcapture -%}
+{%- capture ic_ig -%}
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+{%- endcapture -%}
+{%- capture ic_snap -%}
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.166.5C8.965.5 6.63 1.874 5.24 4.445c-.63 1.155-.534 3.138-.467 4.556l-.001.043c-.277.155-.62.232-.994.232-.323 0-.637-.06-.93-.177a.81.81 0 0 0-.302-.058c-.225 0-.44.082-.595.235-.15.147-.227.34-.213.533.026.374.356.674.782.783.082.021.165.04.25.058.385.079.847.175 1.073.53.046.073.12.258.018.612-.46 1.598-1.538 3.092-3.405 4.667-.277.233-.423.547-.414.874.009.327.17.636.45.847.68.51 1.617.795 2.617.795.192 0 .381-.014.566-.04.2.402.298.851.29 1.327-.01.48-.129.956-.352 1.413-.14.283-.11.598.08.836.21.262.544.391.862.391h.013c.21 0 .416-.052.59-.15.44-.247.97-.37 1.576-.37.59 0 1.115.116 1.558.348.72.38 1.513.572 2.36.572.83 0 1.626-.186 2.359-.554.449-.224.975-.366 1.563-.366.607 0 1.135.122 1.57.364.176.1.379.152.593.152.32 0 .653-.13.864-.39.192-.237.222-.553.082-.836a3.547 3.547 0 0 1-.351-1.413c-.008-.476.09-.925.29-1.327.185.026.374.04.566.04 1 0 1.937-.285 2.617-.795.28-.211.441-.52.45-.847.009-.327-.137-.641-.414-.874-1.867-1.575-2.945-3.069-3.404-4.667-.102-.354-.028-.539.018-.612.226-.355.688-.451 1.073-.53.085-.018.168-.037.25-.058.426-.11.756-.41.782-.783a.69.69 0 0 0-.213-.533.806.806 0 0 0-.595-.235.81.81 0 0 0-.302.058c-.293.117-.607.177-.93.177-.374 0-.717-.077-.994-.232l-.001-.043c.067-1.418.163-3.401-.467-4.556C17.37 1.874 15.035.5 11.834.5h.332z"/></svg>
+{%- endcapture -%}
+{%- capture ic_tiktok -%}
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+{%- endcapture -%}
+{%- capture ic_search -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+{%- endcapture -%}
+{%- capture ic_heart -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+{%- endcapture -%}
+{%- capture ic_user -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+{%- endcapture -%}
+{%- capture ic_cart -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+{%- endcapture -%}
+{%- capture ic_loyalty -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/><path d="M14 15h2"/></svg>
+{%- endcapture -%}
+{%- capture ic_menu -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+{%- endcapture -%}
+{%- capture ic_close -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+{%- endcapture -%}
+{%- capture ic_chevron_right -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px;flex-shrink:0;color:#aaa;"><path d="m9 18 6-6-6-6"/></svg>
+{%- endcapture -%}
+
+<div id="ann-header">
+
+  {%- comment -%} ══════ ROW 1 — UTILITY BAR ══════ {%- endcomment -%}
+  <div class="ann-utility">
+
+    {%- comment -%} Left: phone + email {%- endcomment -%}
+    <div class="ann-utility-left">
+      <a href="https://wa.me/{{ section.settings.whatsapp_number | remove: '+' | remove: ' ' }}" class="ann-utility-contact" target="_blank" rel="noopener" aria-label="WhatsApp">
+        {{ ic_whatsapp }}
+        <span>{{ section.settings.whatsapp_number }}</span>
+      </a>
+      <span class="ann-utility-pipe">|</span>
+      <a href="mailto:{{ section.settings.email_address }}" class="ann-utility-contact">
+        {{ ic_email }}
+        <span>{{ section.settings.email_address }}</span>
+      </a>
+    </div>
+
+    {%- comment -%} Right: currency + language {%- endcomment -%}
+    <div class="ann-utility-right">
+      {%- assign current_country = localization.country.iso_code | default: 'AE' -%}
+      {%- assign current_currency = localization.country.currency.iso_code | default: 'AED' -%}
+
+      {%- if section.settings.enable_country_selector -%}
+        <localization-form>
+          {%- form 'localization', id: 'AnnCurrencyForm' -%}
+            <button type="button" class="ann-currency-btn" onclick="annCurrencyToggle(this)" aria-expanded="false" aria-label="Select currency">
+              {%- assign supported_countries = 'AE,BH,KW,OM,QA,SA' | split: ',' -%}
+              <span>{% if supported_countries contains current_country %}{{ current_currency }}{% else %}AED{% endif %}</span>
+              {{ ic_chevron }}
+            </button>
+            <div id="ann-currency-dropdown" style="display:none; position:fixed; min-width:210px; background:#fff; box-shadow:0px 0px 4px rgba(0,0,0,0.06); padding:20px; z-index:250; flex-direction:column;">
+              <button type="submit" name="country_code" value="AE" class="ann-currency-option{% if current_country == 'AE' %} is-selected{% endif %}">AED - UAE Dirham</button>
+              <button type="submit" name="country_code" value="BH" class="ann-currency-option{% if current_country == 'BH' %} is-selected{% endif %}">BHD - Bahrain Dinar</button>
+              <button type="submit" name="country_code" value="KW" class="ann-currency-option{% if current_country == 'KW' %} is-selected{% endif %}">KWD - Kuwaiti Dinar</button>
+              <button type="submit" name="country_code" value="OM" class="ann-currency-option{% if current_country == 'OM' %} is-selected{% endif %}">OMR - Omani Rial</button>
+              <button type="submit" name="country_code" value="QA" class="ann-currency-option{% if current_country == 'QA' %} is-selected{% endif %}">QAR - Qatari Rial</button>
+              <button type="submit" name="country_code" value="SA" class="ann-currency-option{% if current_country == 'SA' %} is-selected{% endif %}">SAR - Saudi Riyal</button>
+              <button type="submit" name="country_code" value="US" class="ann-currency-option{% if current_country == 'US' %} is-selected{% endif %}">USD - US Dollar</button>
+            </div>
+          {%- endform -%}
+        </localization-form>
+      {%- else -%}
+        <button type="button" class="ann-currency-btn" onclick="annCurrencyToggle(this)" aria-expanded="false" aria-label="Select currency">
+          <span>AED</span>
+          {{ ic_chevron }}
+        </button>
+        <div id="ann-currency-dropdown" style="display:none; position:fixed; min-width:210px; background:#fff; box-shadow:0px 0px 4px rgba(0,0,0,0.06); padding:20px; z-index:250; flex-direction:column;">
+          <button type="button" class="ann-currency-option">BHD - Bahrain Dinar</button>
+          <button type="button" class="ann-currency-option">KWD - Kuwaiti Dinar</button>
+          <button type="button" class="ann-currency-option">OMR - Omani Rial</button>
+          <button type="button" class="ann-currency-option">QAR - Qatari Rial</button>
+          <button type="button" class="ann-currency-option">SAR - Saudi Riyal</button>
+          <button type="button" class="ann-currency-option">USD - US Dollar</button>
+        </div>
+      {%- endif -%}
+
+      <span class="ann-utility-pipe">|</span>
+
+      {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+        <localization-form>
+          {%- form 'localization', id: 'AnnLanguageForm' -%}
+            <button type="button" class="ann-lang-btn">{{ localization.language.endonym_name }}</button>
+          {%- endform -%}
+        </localization-form>
+      {%- else -%}
+        <button class="ann-lang-btn" type="button">عربيات</button>
+      {%- endif -%}
+    </div>
+
+  </div>
+
+  {%- comment -%} ══════ ROW 2 — ANNOUNCEMENT BAR ══════ {%- endcomment -%}
+  {%- if section.settings.announcement_text != blank -%}
+    <div class="ann-announcement">
+      {%- if section.settings.announcement_link != blank -%}
+        <a href="{{ section.settings.announcement_link }}">{{ section.settings.announcement_text }}</a>
+      {%- else -%}
+        <p>{{ section.settings.announcement_text }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} ══════ ROW 3 — MAIN HEADER ══════ {%- endcomment -%}
+  <div class="ann-main">
+
+    {%- comment -%} LEFT: Hamburger (mobile) / Social icons (desktop) {%- endcomment -%}
+    <div style="display:flex; align-items:center;">
+
+      {%- comment -%} Hamburger — mobile only (swaps to × when drawer open) {%- endcomment -%}
+      <button
+        id="ann-hamburger-btn"
+        class="ann-hamburger ann-icon-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="ann-mobile-drawer"
+      >
+        {{ ic_menu }}
+      </button>
+
+      {%- comment -%} Close × — mobile only, shown only when drawer is open {%- endcomment -%}
+      <button
+        id="ann-close-btn"
+        class="ann-icon-btn"
+        aria-label="Close menu"
+        style="display:none;"
+      >
+        {{ ic_close }}
+      </button>
+
+      {%- comment -%} Social icons — desktop only {%- endcomment -%}
+      <div class="ann-social">
+        <a href="{{ settings.social_facebook_link | default: '#' }}" target="_blank" rel="noopener" aria-label="Facebook">{{ ic_fb }}</a>
+        <a href="{{ settings.social_instagram_link | default: '#' }}" target="_blank" rel="noopener" aria-label="Instagram">{{ ic_ig }}</a>
+        <a href="{{ settings.social_snapchat_link | default: '#' }}" target="_blank" rel="noopener" aria-label="Snapchat">{{ ic_snap }}</a>
+        <a href="{{ settings.social_tiktok_link | default: '#' }}" target="_blank" rel="noopener" aria-label="TikTok">{{ ic_tiktok }}</a>
+      </div>
+
+    </div>
+
+    {%- comment -%} CENTER: Logo — absolutely centered {%- endcomment -%}
+    <div class="ann-logo-wrap">
+      <a href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+        {%- if settings.logo != blank -%}
+          <img
+            class="ann-logo-img"
+            src="{{ settings.logo | image_url: width: 348 }}"
+            srcset="{{ settings.logo | image_url: width: 174 }} 1x, {{ settings.logo | image_url: width: 348 }} 2x"
+            alt="{{ settings.logo.alt | default: shop.name | escape }}"
+            loading="eager"
+            width="174"
+            height="48"
+          >
+        {%- else -%}
+          <span class="ann-logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    {%- comment -%} RIGHT: Action icons {%- endcomment -%}
+    <div class="ann-actions">
+
+      {%- comment -%} Loyalty Points — desktop {%- endcomment -%}
+      {%- if section.settings.loyalty_page != blank -%}
+        <a href="{{ section.settings.loyalty_page }}" class="ann-loyalty">
+          {{ ic_loyalty }}
+          <span>Loyalty Points</span>
+        </a>
+      {%- else -%}
+        <button type="button" class="ann-loyalty">
+          {{ ic_loyalty }}
+          <span>Loyalty Points</span>
+        </button>
+      {%- endif -%}
+
+      {%- comment -%} Search {%- endcomment -%}
+      <button
+        id="ann-search-btn"
+        type="button"
+        class="ann-icon-btn"
+        aria-label="Search"
+        aria-expanded="false"
+        aria-controls="ann-search-bar"
+      >
+        {{ ic_search }}
+      </button>
+
+      {%- comment -%} Wishlist {%- endcomment -%}
+      <button type="button" id="ann-wishlist-btn" class="ann-icon-btn" aria-label="Favourites" aria-expanded="false" aria-controls="ann-wl-drawer">
+        {{ ic_heart }}
+        <span class="ann-cart-badge" id="ann-wl-badge">0</span>
+      </button>
+
+      {%- comment -%} Account {%- endcomment -%}
+      <a
+        href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+        class="ann-icon-btn ann-icon-account"
+        rel="nofollow"
+        aria-label="{%- if customer -%}My Account{%- else -%}Log in{%- endif -%}"
+      >
+        {{ ic_user }}
+      </a>
+
+      {%- comment -%} Cart {%- endcomment -%}
+      <a href="{{ routes.cart_url }}" class="ann-icon-btn" aria-label="Cart ({{ cart.item_count }} items)" id="ann-cart-icon">
+        {{ ic_cart }}
+        <span class="ann-cart-badge" id="ann-cart-count">{{ cart.item_count }}</span>
+      </a>
+
+    </div>
+
+  </div>
+
+  {%- comment -%} ══════ ROW 4 — NAV BAR ══════ {%- endcomment -%}
+  <nav class="ann-nav" aria-label="Main navigation">
+    {%- for link in linklists[section.settings.menu].links -%}
+      {%- assign is_lc = false -%}
+      {%- assign link_title_down = link.title | downcase -%}
+      {%- if link_title_down contains 'last' or link.title == section.settings.highlight_nav_item -%}
+        {%- assign is_lc = true -%}
+      {%- endif -%}
+
+      {%- if link.links.size > 0 -%}
+        {%- comment -%} Nav item with dropdown {%- endcomment -%}
+        <div class="ann-nav-item">
+          <a
+            href="{{ link.url }}"
+            {% if is_lc %}class="last-chance"{% endif %}
+            {% if link.current %}aria-current="page"{% endif %}
+          >{{ link.title }}</a>
+          <div class="ann-nav-dropdown" role="navigation" aria-label="{{ link.title | escape }} submenu">
+            {%- comment -%} Detect if any child has its own sub-links (for multi-column layout) {%- endcomment -%}
+            {%- assign has_columns = false -%}
+            {%- for child in link.links -%}
+              {%- if child.links.size > 0 -%}{%- assign has_columns = true -%}{%- endif -%}
+            {%- endfor -%}
+
+            {%- if has_columns -%}
+              {%- comment -%} Multi-column: each child with sub-links becomes a column {%- endcomment -%}
+              {%- for child in link.links -%}
+                {%- if child.links.size > 0 -%}
+                  <div class="ann-nav-dd-col">
+                    <a href="{{ child.url }}" class="ann-nav-dd-head">{{ child.title }}</a>
+                    {%- for grandchild in child.links -%}
+                      <a href="{{ grandchild.url }}" class="ann-nav-dd-link">{{ grandchild.title }}</a>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+              {%- comment -%} Flat children (no sub-links) go in their own column {%- endcomment -%}
+              {%- assign has_flat = false -%}
+              {%- for child in link.links -%}
+                {%- if child.links.size == 0 -%}{%- assign has_flat = true -%}{%- endif -%}
+              {%- endfor -%}
+              {%- if has_flat -%}
+                <div class="ann-nav-dd-col">
+                  {%- for child in link.links -%}
+                    {%- if child.links.size == 0 -%}
+                      <a href="{{ child.url }}" class="ann-nav-dd-link">{{ child.title }}</a>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            {%- else -%}
+              {%- comment -%} Single column: flat list of sub-links {%- endcomment -%}
+              <div class="ann-nav-dd-col">
+                {%- for child in link.links -%}
+                  <a href="{{ child.url }}" class="ann-nav-dd-link">{{ child.title }}</a>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+
+      {%- else -%}
+        {%- comment -%} Plain nav link (no dropdown) {%- endcomment -%}
+        <a
+          href="{{ link.url }}"
+          {% if is_lc %}class="last-chance"{% endif %}
+          {% if link.current %}aria-current="page"{% endif %}
+        >{{ link.title }}</a>
+      {%- endif -%}
+
+    {%- else -%}
+      <a href="#">Special Prices</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Women</a>
+      <a href="#">Mummy &amp; Me</a>
+      <a href="#">Boys</a>
+      <a href="#" class="last-chance">Last Chance</a>
+    {%- endfor -%}
+  </nav>
+
+</div>{%- comment -%} end #ann-header {%- endcomment -%}
+
+
+{%- comment -%} ══════ MOBILE BOTTOM NAVIGATION ══════ {%- endcomment -%}
+<nav id="ann-mob-nav" aria-label="Mobile navigation">
+  <div class="mob-nav-inner">
+
+    {%- comment -%} Home {%- endcomment -%}
+    <a href="{{ routes.root_url }}" class="mob-nav-item" aria-label="Home">
+      <div class="mob-nav-icon">
+        <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 6L6 1L11 6V13H8V9.5H4V13H1V6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="mob-nav-label">Home</span>
+      {%- if request.page_type == 'index' -%}
+        <span class="mob-nav-dot" aria-hidden="true"></span>
+      {%- endif -%}
+    </a>
+
+    {%- comment -%} Wishlist {%- endcomment -%}
+    <button type="button" class="mob-nav-item" id="ann-mob-wl-btn" aria-label="Wishlist" onclick="if(window.openWishlist) window.openWishlist()">
+      <div class="mob-nav-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C12 21 3 14.5 3 9C3 6.24 5.01 4 7.5 4C9.24 4 10.91 5.08 12 6.5C13.09 5.08 14.76 4 16.5 4C18.99 4 21 6.24 21 9C21 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.2"/></svg>
+        <span class="mob-cart-badge" id="ann-mob-wl-badge" style="display:none">0</span>
+      </div>
+      <span class="mob-nav-label">Wishlist</span>
+    </button>
+
+    {%- comment -%} Loyalty {%- endcomment -%}
+    <a href="{% if section.settings.loyalty_page != blank %}{{ section.settings.loyalty_page }}{% else %}/pages/loyalty{% endif %}" class="mob-nav-item" aria-label="Loyalty">
+      <div class="mob-nav-icon">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 11H15M1 11L3 4L6.5 8L8 2L9.5 8L13 4L15 11H1Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="mob-nav-label">Loyalty</span>
+    </a>
+
+    {%- comment -%} My Cart {%- endcomment -%}
+    <a href="{{ routes.cart_url }}" class="mob-nav-item" aria-label="Cart ({{ cart.item_count }} items)">
+      <div class="mob-nav-icon">
+        <svg width="17" height="16" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1H3.5L5.5 10H13.5L15.5 4H5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="13.5" r="1" fill="currentColor"/><circle cx="13" cy="13.5" r="1" fill="currentColor"/></svg>
+        <span class="mob-cart-badge" id="ann-mob-cart-count">{{ cart.item_count }}</span>
+      </div>
+      <span class="mob-nav-label">My Cart</span>
+    </a>
+
+    {%- comment -%} My Account {%- endcomment -%}
+    <a href="{{ routes.account_url }}" class="mob-nav-item" aria-label="My Account">
+      <div class="mob-nav-icon">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="4" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 13C1.5 10 4 7.5 7 7.5C10 7.5 12.5 10 12.5 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+      <span class="mob-nav-label">My Account</span>
+    </a>
+
+  </div>
+</nav>
+
+
+{%- comment -%} ══════ SEARCH BAR ══════ {%- endcomment -%}
+<div
+  id="ann-search-bar"
+  data-money-format="{{ shop.money_format | escape }}"
+  style="display:none;"
+  role="search"
+  aria-label="Search"
+>
+
+  {%- comment -%} Input row {%- endcomment -%}
+  <div id="ann-sb-input-row">
+    <div id="ann-search-field">
+      <svg id="ann-sb-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input
+        type="search"
+        id="ann-search-input"
+        placeholder="Search entire store here..."
+        autocomplete="off"
+        aria-label="Search entire store"
+      >
+      <button id="ann-search-clear" type="button" aria-label="Clear search">CLEAR</button>
+    </div>
+    <button id="ann-search-close" type="button" aria-label="Close search">{{ ic_close }}</button>
+  </div>
+
+  {%- comment -%} Scrollable results area {%- endcomment -%}
+  <div id="ann-sb-scroll">
+    <div id="ann-search-results"></div>
+  </div>
+
+  {%- comment -%} Footer: mobile-pinned VIEW ALL button {%- endcomment -%}
+  <div id="ann-sb-footer">
+    <a id="ann-sb-view-all" href="/search?q=&type=product">VIEW ALL <span id="ann-sb-count">0</span> PRODUCTS</a>
+  </div>
+
+</div>
+
+
+{%- comment -%} ══════ WISHLIST DRAWER ══════ {%- endcomment -%}
+<div id="ann-wl-drawer" role="dialog" aria-label="My Favourites" aria-hidden="true">
+  <div id="ann-wl-overlay"></div>
+  <div id="ann-wl-panel">
+    <div id="ann-wl-head">
+      <span id="ann-wl-head-title">My Favourites (<span id="ann-wl-head-count">0</span>)</span>
+      <button id="ann-wl-close" type="button" aria-label="Close favourites">{{ ic_close }}</button>
+    </div>
+    <div id="ann-wl-body"></div>
+  </div>
+</div>
+
+{%- comment -%} Popup injected via JS below ══════ {%- endcomment -%}
+
+
+{%- comment -%} ══════ MOBILE DRAWER ══════ {%- endcomment -%}
+<div id="ann-mobile-drawer" role="dialog" aria-label="Navigation menu" aria-hidden="true">
+  <div id="ann-drawer-overlay" tabindex="-1"></div>
+  <div id="ann-drawer-panel">
+
+    {%- comment -%} Tab bar: Menu | Settings {%- endcomment -%}
+    <div id="ann-drawer-tabs">
+      <button
+        id="ann-drawer-tab-menu"
+        type="button"
+        class="ann-tab-active"
+        aria-selected="true"
+        onclick="annDrawerTab('menu')"
+      >Menu</button>
+      <button
+        id="ann-drawer-tab-settings"
+        type="button"
+        aria-selected="false"
+        onclick="annDrawerTab('settings')"
+      >Settings</button>
+    </div>
+
+    {%- comment -%} Menu panel {%- endcomment -%}
+    <nav id="ann-drawer-nav" class="ann-panel-active" aria-label="Mobile navigation">
+      {%- for link in linklists[section.settings.menu].links -%}
+        {%- assign is_lc = false -%}
+        {%- assign link_title_down = link.title | downcase -%}
+        {%- if link_title_down contains 'last' or link.title == section.settings.highlight_nav_item -%}
+          {%- assign is_lc = true -%}
+        {%- endif -%}
+        {%- unless forloop.first -%}
+          <div class="ann-nav-divider" role="separator"></div>
+        {%- endunless -%}
+        {%- if link.links.size > 0 -%}
+          <div class="ann-drawer-item ann-has-sub" onclick="annToggleNavSub(this)">
+            <span class="ann-drawer-nav-label{% if is_lc %} last-chance{% endif %}">{{ link.title }}</span>
+            <span class="ann-nav-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </span>
+          </div>
+          <div class="ann-nav-sub-list">
+            <a href="{{ link.url }}" class="ann-nav-sub-view-all">View All {{ link.title }}</a>
+            {%- for child in link.links -%}
+              {%- if child.links.size > 0 -%}
+                <span class="ann-nav-sub-head">{{ child.title }}</span>
+                {%- for grandchild in child.links -%}
+                  <a href="{{ grandchild.url }}" class="ann-nav-sub-link">{{ grandchild.title }}</a>
+                {%- endfor -%}
+              {%- else -%}
+                <a href="{{ child.url }}" class="ann-nav-sub-link">{{ child.title }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <div class="ann-drawer-item">
+            <a href="{{ link.url }}"{% if is_lc %} class="last-chance"{% endif %}>{{ link.title }}</a>
+            <span class="ann-nav-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </span>
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <div class="ann-drawer-item">
+          <a href="#">Special Prices</a>
+          <span class="ann-nav-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+        </div>
+        <div class="ann-nav-divider" role="separator"></div>
+        <div class="ann-drawer-item">
+          <a href="#">New Arrivals</a>
+          <span class="ann-nav-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+        </div>
+        <div class="ann-nav-divider" role="separator"></div>
+        <div class="ann-drawer-item">
+          <a href="#">Women</a>
+          <span class="ann-nav-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+        </div>
+        <div class="ann-nav-divider" role="separator"></div>
+        <div class="ann-drawer-item">
+          <a href="#">Mummy &amp; Me</a>
+          <span class="ann-nav-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+        </div>
+        <div class="ann-nav-divider" role="separator"></div>
+        <div class="ann-drawer-item">
+          <a href="#">Boys</a>
+          <span class="ann-nav-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+        </div>
+        <div class="ann-nav-divider" role="separator"></div>
+        <div class="ann-drawer-item">
+          <a href="#" class="last-chance">Last Chance</a>
+          <span class="ann-nav-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+        </div>
+      {%- endfor -%}
+    </nav>
+
+    {%- comment -%} Settings panel {%- endcomment -%}
+    <div id="ann-drawer-settings" role="region" aria-label="Settings">
+
+      {%- comment -%} MY ACCOUNT {%- endcomment -%}
+      <div class="ann-drawer-item">
+        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}">My Account</a>
+        <span class="ann-nav-chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+      </div>
+      <div class="ann-nav-divider" role="separator"></div>
+
+      {%- comment -%} Language {%- endcomment -%}
+      <div class="ann-drawer-item">
+        {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+          <localization-form style="flex:1;">
+            {%- form 'localization', id: 'AnnLanguageFormMobile', style: 'display:contents;' -%}
+              <button type="button" class="ann-settings-row-label" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;" onclick="this.closest('form').querySelector('[data-lang-select]').click()">
+                {{ localization.language.endonym_name }}
+              </button>
+              <select name="locale_code" data-lang-select style="display:none;" onchange="this.form.submit()">
+                {%- for language in localization.available_languages -%}
+                  <option value="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>{{ language.endonym_name }}</option>
+                {%- endfor -%}
+              </select>
+            {%- endform -%}
+          </localization-form>
+        {%- else -%}
+          <span class="ann-settings-row-label">عربيات</span>
+        {%- endif -%}
+        <span class="ann-nav-chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+      </div>
+      <div class="ann-nav-divider" role="separator"></div>
+
+      {%- comment -%} Currency (expandable inline dropdown) {%- endcomment -%}
+      {%- assign current_country = localization.country.iso_code | default: 'AE' -%}
+      {%- assign current_currency = localization.country.currency.iso_code | default: 'AED' -%}
+      <div class="ann-drawer-item ann-currency-row" id="ann-currency-row" onclick="annToggleCurrencyMobile()" style="cursor:pointer;">
+        {%- assign supported_countries_m = 'AE,BH,KW,OM,QA,SA' | split: ',' -%}
+        <span class="ann-settings-row-label">{% if supported_countries_m contains current_country %}{{ current_currency }}{% else %}AED{% endif %}</span>
+        <span class="ann-nav-chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+      </div>
+      {%- comment -%} Currency options list {%- endcomment -%}
+      <div id="ann-mobile-currency-list">
+        {%- liquid
+          assign chevron_r = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>'
+        -%}
+        {%- if section.settings.enable_country_selector -%}
+          <localization-form>
+            {%- form 'localization', id: 'AnnCurrencyFormMobile' -%}
+              <button type="submit" name="country_code" value="AE" class="ann-currency-option{% if current_country == 'AE' %} is-selected{% endif %}"><span>AED — UAE Dirham</span>{{ chevron_r }}</button>
+              <button type="submit" name="country_code" value="BH" class="ann-currency-option{% if current_country == 'BH' %} is-selected{% endif %}"><span>BHD — Bahrain Dinar</span>{{ chevron_r }}</button>
+              <button type="submit" name="country_code" value="KW" class="ann-currency-option{% if current_country == 'KW' %} is-selected{% endif %}"><span>KWD — Kuwaiti Dinar</span>{{ chevron_r }}</button>
+              <button type="submit" name="country_code" value="OM" class="ann-currency-option{% if current_country == 'OM' %} is-selected{% endif %}"><span>OMR — Omani Rial</span>{{ chevron_r }}</button>
+              <button type="submit" name="country_code" value="QA" class="ann-currency-option{% if current_country == 'QA' %} is-selected{% endif %}"><span>QAR — Qatari Rial</span>{{ chevron_r }}</button>
+              <button type="submit" name="country_code" value="SA" class="ann-currency-option{% if current_country == 'SA' %} is-selected{% endif %}"><span>SAR — Saudi Riyal</span>{{ chevron_r }}</button>
+              <button type="submit" name="country_code" value="US" class="ann-currency-option{% if current_country == 'US' %} is-selected{% endif %}"><span>USD — US Dollar</span>{{ chevron_r }}</button>
+            {%- endform -%}
+          </localization-form>
+        {%- else -%}
+          {%- liquid assign chevron_r = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>' -%}
+          <button type="button" class="ann-currency-option is-selected"><span>AED — UAE Dirham</span>{{ chevron_r }}</button>
+          <button type="button" class="ann-currency-option"><span>BHD — Bahrain Dinar</span>{{ chevron_r }}</button>
+          <button type="button" class="ann-currency-option"><span>KWD — Kuwaiti Dinar</span>{{ chevron_r }}</button>
+          <button type="button" class="ann-currency-option"><span>OMR — Omani Rial</span>{{ chevron_r }}</button>
+          <button type="button" class="ann-currency-option"><span>QAR — Qatari Rial</span>{{ chevron_r }}</button>
+          <button type="button" class="ann-currency-option"><span>SAR — Saudi Riyal</span>{{ chevron_r }}</button>
+          <button type="button" class="ann-currency-option"><span>USD — US Dollar</span>{{ chevron_r }}</button>
+        {%- endif -%}
+      </div>
+
+    </div>
+
+    {%- comment -%} Footer contact links {%- endcomment -%}
+    <div id="ann-drawer-footer">
+      <a href="https://wa.me/{{ section.settings.whatsapp_number | remove: '+' | remove: ' ' }}" class="ann-drawer-contact" target="_blank" rel="noopener">
+        {{ ic_whatsapp }}
+        <span>{{ section.settings.whatsapp_number }}</span>
+      </a>
+      <a href="mailto:{{ section.settings.email_address }}" class="ann-drawer-contact">
+        {{ ic_email }}
+        <span>{{ section.settings.email_address }}</span>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+(function () {
+  console.log('[ann] OUTER IIFE START');
+  // ── Cache ──
+  var header        = document.getElementById('ann-header');
+  var hamburger     = document.getElementById('ann-hamburger-btn');
+  var closeBtn      = document.getElementById('ann-close-btn');
+  var drawer        = document.getElementById('ann-mobile-drawer');
+  var overlay       = document.getElementById('ann-drawer-overlay');
+  var searchBtn     = document.getElementById('ann-search-btn');
+  var searchBar     = document.getElementById('ann-search-bar');
+  var searchClose   = document.getElementById('ann-search-close');
+  var searchInput   = document.getElementById('ann-search-input');
+  var searchResults = document.getElementById('ann-search-results');
+
+  // ── Set header height CSS variable for sticky bars ──
+  function annSetHeaderHeight() {
+    if (header) {
+      document.documentElement.style.setProperty('--ann-header-h', Math.round(header.getBoundingClientRect().height) + 'px');
+    }
+  }
+  annSetHeaderHeight();
+  window.addEventListener('resize', annSetHeaderHeight);
+
+  // ── Drawer open / close ──
+  function openDrawer() {
+    // Position panel + overlay to start just below the fixed header
+    var refEl = document.getElementById('ann-header');
+    var offsetTop = refEl ? Math.round(refEl.getBoundingClientRect().bottom) : 0;
+    var panelEl   = document.getElementById('ann-drawer-panel');
+    var overlayEl = document.getElementById('ann-drawer-overlay');
+    if (panelEl)   panelEl.style.top   = offsetTop + 'px';
+    if (overlayEl) overlayEl.style.top = offsetTop + 'px';
+
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    if (hamburger) hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('ann-drawer-open');
+    // Lower PLP sticky bar so it doesn't bleed over the drawer
+    document.querySelectorAll('.ann-plp-bar').forEach(function(el) { el.style.zIndex = '1'; });
+    // Swap hamburger → ×
+    if (hamburger) { hamburger.style.opacity = '0'; setTimeout(function(){ hamburger.style.display = 'none'; hamburger.style.opacity = ''; }, 150); }
+    if (closeBtn)  { closeBtn.style.display = 'flex'; closeBtn.style.opacity = '0'; setTimeout(function(){ closeBtn.style.opacity = '1'; }, 20); }
+  }
+  function closeDrawer() {
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    document.body.classList.remove('ann-drawer-open');
+    // Restore PLP sticky bar z-index
+    document.querySelectorAll('.ann-plp-bar').forEach(function(el) { el.style.zIndex = ''; });
+    // Swap × → hamburger
+    if (closeBtn)  { closeBtn.style.opacity = '0'; setTimeout(function(){ closeBtn.style.display = 'none'; closeBtn.style.opacity = ''; }, 150); }
+    if (hamburger) { hamburger.style.display = ''; setTimeout(function(){ hamburger.style.opacity = '1'; }, 20); }
+  }
+
+  if (hamburger) hamburger.addEventListener('click', openDrawer);
+  if (closeBtn)  closeBtn.addEventListener('click', closeDrawer);
+  if (overlay)   overlay.addEventListener('click', closeDrawer);
+
+  // ── Tab switching (Menu / Settings) ──
+  window.annDrawerTab = function(tab) {
+    var navPanel      = document.getElementById('ann-drawer-nav');
+    var settingsPanel = document.getElementById('ann-drawer-settings');
+    var tabMenu       = document.getElementById('ann-drawer-tab-menu');
+    var tabSettings   = document.getElementById('ann-drawer-tab-settings');
+    if (!navPanel || !settingsPanel) return;
+
+    if (tab === 'menu') {
+      navPanel.classList.add('ann-panel-active');
+      settingsPanel.classList.remove('ann-panel-active');
+      tabMenu.classList.add('ann-tab-active');
+      tabSettings.classList.remove('ann-tab-active');
+      tabMenu.setAttribute('aria-selected', 'true');
+      tabSettings.setAttribute('aria-selected', 'false');
+      // Active = black bg + white text; inactive = white bg + black text
+      tabMenu.style.background = '#000';
+      tabMenu.style.color = '#fff';
+      tabSettings.style.background = '#fff';
+      tabSettings.style.color = '#000';
+    } else {
+      settingsPanel.classList.add('ann-panel-active');
+      navPanel.classList.remove('ann-panel-active');
+      tabSettings.classList.add('ann-tab-active');
+      tabMenu.classList.remove('ann-tab-active');
+      tabSettings.setAttribute('aria-selected', 'true');
+      tabMenu.setAttribute('aria-selected', 'false');
+      // Active = black bg + white text; inactive = white bg + black text
+      tabSettings.style.background = '#000';
+      tabSettings.style.color = '#fff';
+      tabMenu.style.background = '#fff';
+      tabMenu.style.color = '#000';
+    }
+  };
+
+  // ── Mobile nav sub-menu toggle ──
+  window.annToggleNavSub = function(row) {
+    var subList = row.nextElementSibling;
+    if (!subList || !subList.classList.contains('ann-nav-sub-list')) return;
+    var isOpen = subList.classList.contains('is-open');
+    // Close any other open sub-list first
+    document.querySelectorAll('.ann-nav-sub-list.is-open').forEach(function(el) {
+      el.classList.remove('is-open');
+      if (el.previousElementSibling) el.previousElementSibling.classList.remove('is-open');
+    });
+    if (!isOpen) {
+      subList.classList.add('is-open');
+      row.classList.add('is-open');
+    }
+  };
+
+  // ── Mobile currency dropdown toggle ──
+  window.annToggleCurrencyMobile = function() {
+    var list = document.getElementById('ann-mobile-currency-list');
+    var row  = document.getElementById('ann-currency-row');
+    if (!list) return;
+    var isOpen = list.classList.contains('is-open');
+    list.classList.toggle('is-open', !isOpen);
+    if (row) row.classList.toggle('is-open', !isOpen);
+  };
+
+  // ── Search ──
+  function openSearch() {
+    // Always position flush below the fixed header (desktop + mobile)
+    var refEl = document.getElementById('ann-header');
+    if (refEl) searchBar.style.top = refEl.getBoundingClientRect().bottom + 'px';
+    searchBar.style.display = 'flex';
+    searchBtn.setAttribute('aria-expanded', 'true');
+    // Push any sticky filter bars below the search dropdown
+    document.querySelectorAll('.ann-plp-bar').forEach(function(el) { el.style.zIndex = '1'; });
+    setTimeout(function() { searchInput && searchInput.focus(); }, 50);
+  }
+  function closeSearch() {
+    searchBar.style.display = 'none';
+    searchBtn.setAttribute('aria-expanded', 'false');
+    if (searchResults) searchResults.innerHTML = '';
+    if (searchInput) searchInput.value = '';
+    if (searchField) searchField.style.borderColor = '#f0f0f0';
+    if (searchClear) searchClear.style.display = 'none';
+    var countEl = document.getElementById('ann-sb-count');
+    if (countEl) countEl.textContent = '0';
+    // Restore filter bar z-index
+    document.querySelectorAll('.ann-plp-bar').forEach(function(el) { el.style.zIndex = ''; });
+  }
+
+  if (searchBtn) searchBtn.addEventListener('click', openSearch);
+  if (searchClose) searchClose.addEventListener('click', closeSearch);
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeSearch(); closeDrawer();
+      var drop = document.getElementById('ann-currency-dropdown');
+      if (drop) drop.style.display = 'none';
+    }
+  });
+
+  // ── Currency dropdown (global so onclick= works) ──
+  window.annCurrencyToggle = function(btn) {
+    var drop = document.getElementById('ann-currency-dropdown');
+    if (!drop) return;
+    var isOpen = drop.style.display === 'flex';
+    if (isOpen) {
+      drop.style.display = 'none';
+      btn.setAttribute('aria-expanded', 'false');
+    } else {
+      var rect = btn.getBoundingClientRect();
+      drop.style.top   = (rect.bottom + 4) + 'px';
+      drop.style.right = (window.innerWidth - rect.right) + 'px';
+      drop.style.left  = 'auto';
+      drop.style.display = 'flex';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  };
+  document.addEventListener('click', function(e) {
+    var drop = document.getElementById('ann-currency-dropdown');
+    if (!drop || drop.style.display !== 'flex') return;
+    if (!drop.contains(e.target) && !e.target.closest('[onclick="annCurrencyToggle(this)"]')) {
+      drop.style.display = 'none';
+      var btn = document.querySelector('[onclick="annCurrencyToggle(this)"]');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+
+  // ── Live search ──
+  var searchField    = document.getElementById('ann-search-field');
+  var searchClear    = document.getElementById('ann-search-clear');
+  var searchMoneyFormat = (searchBar && searchBar.getAttribute('data-money-format')) || '{{amount}}';
+  var searchTimer;
+
+  function annFmt(cents) {
+    var placeholderRegex = /\{\{\s*(\w+)\s*\}\}/;
+    function withDelimiters(n, precision, thousands, decimal) {
+      precision = precision == null ? 2 : precision;
+      thousands = thousands || ','; decimal = decimal || '.';
+      var fixed = (n / 100).toFixed(precision);
+      var parts = fixed.split('.');
+      var whole = parts[0].replace(/(\d)(?=(\d\d\d)+(?!\d))/g, '$1' + thousands);
+      return whole + (parts[1] ? decimal + parts[1] : '');
+    }
+    var match = searchMoneyFormat.match(placeholderRegex);
+    if (!match) return String(cents / 100);
+    var value;
+    switch (match[1]) {
+      case 'amount':                                   value = withDelimiters(cents, 2); break;
+      case 'amount_no_decimals':                       value = withDelimiters(cents, 0); break;
+      case 'amount_with_comma_separator':              value = withDelimiters(cents, 2, '.', ','); break;
+      case 'amount_no_decimals_with_comma_separator':  value = withDelimiters(cents, 0, '.', ','); break;
+      case 'amount_no_decimals_with_space_separator':  value = withDelimiters(cents, 0, ' '); break;
+      case 'amount_with_apostrophe_separator':         value = withDelimiters(cents, 2, "'"); break;
+      default: value = withDelimiters(cents, 2);
+    }
+    return searchMoneyFormat.replace(placeholderRegex, value);
+  }
+
+  function annImgUrl(raw) {
+    if (!raw) return null;
+    var url = typeof raw === 'object' ? (raw.url || null) : raw;
+    if (!url) return null;
+    return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'width=96';
+  }
+
+  // Build the PRODUCTS block html from an array of normalised product objects
+  function annBuildProductsHtml(items, viewAllUrl) {
+    var html = '<div class="ann-sb-section-label">PRODUCTS</div>';
+    html += '<div class="ann-sb-products-list">';
+    items.forEach(function(p, i) {
+      var imgUrl = annImgUrl(p.featured_image || (p.images && p.images[0] && p.images[0].src));
+      var thumb  = imgUrl
+        ? '<img src="' + imgUrl + '" alt="" class="ann-sb-thumb">'
+        : '<div class="ann-sb-thumb"></div>';
+
+      // Support both search-suggest format (price_min in cents) and
+      // collection-products format (variants[0].price as decimal string)
+      var priceCents   = p.price_min != null
+        ? p.price_min
+        : Math.round(parseFloat((p.variants && p.variants[0] && p.variants[0].price) || 0) * 100);
+      var compareCents = p.compare_at_price_max != null
+        ? p.compare_at_price_max
+        : (p.variants && p.variants[0] && p.variants[0].compare_at_price
+            ? Math.round(parseFloat(p.variants[0].compare_at_price) * 100)
+            : 0);
+
+      var priceRow;
+      if (compareCents && compareCents > priceCents) {
+        var disc = Math.round((1 - priceCents / compareCents) * 100);
+        priceRow = '<div class="ann-sb-price-row">'
+          + '<span class="ann-sb-price-sale">' + annFmt(priceCents) + '</span>'
+          + '<span class="ann-sb-price-orig">' + annFmt(compareCents) + '</span>'
+          + '<span class="ann-sb-price-disc">-' + disc + '%</span>'
+          + '</div>';
+      } else {
+        priceRow = '<div class="ann-sb-price-row"><span class="ann-sb-price">' + annFmt(priceCents) + '</span></div>';
+      }
+
+      var vendor = p.vendor ? '<p class="ann-sb-vendor">' + p.vendor + '</p>' : '';
+      var url    = p.url || ('/products/' + p.handle);
+
+      html += '<div class="ann-sb-product-row">'
+        + '<a href="' + url + '" class="ann-sb-product-link">'
+        + thumb
+        + '<div class="ann-sb-product-info">'
+        + vendor
+        + '<p class="ann-sb-product-title">' + p.title + '</p>'
+        + priceRow
+        + '</div></a>'
+        + '</div>';
+      if (i < items.length - 1) html += '<div class="ann-sb-divider"></div>';
+    });
+    html += '</div>';
+    html += '<div class="ann-sb-desktop-footer">'
+      + '<a href="' + viewAllUrl + '" class="ann-sb-desktop-view-all">VIEW ALL RESULTS</a>'
+      + '</div>';
+    return html;
+  }
+
+  function annUpdateMobileFooter(href, count) {
+    var viewAll = document.getElementById('ann-sb-view-all');
+    var countEl = document.getElementById('ann-sb-count');
+    if (viewAll) viewAll.href = href;
+    if (countEl) countEl.textContent = count;
+  }
+
+  function annRenderSearch(q, data) {
+    var products    = (data.resources && data.resources.results && data.resources.results.products)    || [];
+    var collections = (data.resources && data.resources.results && data.resources.results.collections) || [];
+    var html = '';
+
+    // ── CATEGORIES ──
+    if (collections.length) {
+      html += '<div class="ann-sb-section-label">CATEGORIES</div>';
+      html += '<div class="ann-sb-chips-row">';
+      collections.forEach(function(c) {
+        html += '<a href="' + c.url + '" class="ann-sb-chip">' + c.title + '</a>';
+      });
+      html += '</div>';
+    }
+
+    // ── PRODUCTS (direct search match) ──
+    if (products.length) {
+      var viewAllUrl = '/search?q=' + encodeURIComponent(q) + '&type=product';
+      html += annBuildProductsHtml(products, viewAllUrl);
+      searchResults.innerHTML = html;
+      annUpdateMobileFooter(viewAllUrl, products.length);
+
+    // ── PRODUCTS (fallback: fetch from matched collection, then all) ──
+    } else if (collections.length) {
+      searchResults.innerHTML = html;
+      var col       = collections[0];
+      var colHandle = col.handle || col.url.split('/collections/').pop().split('?')[0].replace(/\/$/, '');
+      var colHref   = '/collections/' + colHandle;
+
+      fetch(colHref + '/products.json?limit=6')
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          var colProducts = d.products || [];
+          if (colProducts.length) {
+            searchResults.innerHTML = html + annBuildProductsHtml(colProducts, colHref);
+            annUpdateMobileFooter(colHref, colProducts.length);
+          } else {
+            // Collection exists but has no products yet — show latest store products
+            return fetch('/collections/all/products.json?limit=6')
+              .then(function(r2) { return r2.json(); })
+              .then(function(d2) {
+                var allProducts = d2.products || [];
+                if (allProducts.length) {
+                  searchResults.innerHTML = html + annBuildProductsHtml(allProducts, '/collections/all');
+                  annUpdateMobileFooter('/collections/all', allProducts.length);
+                }
+              });
+          }
+        })
+        .catch(function() {});
+
+    // ── EMPTY ──
+    } else {
+      searchResults.innerHTML = '<p class="ann-sb-empty">0 results found!</p>';
+    }
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function() {
+      clearTimeout(searchTimer);
+      var q = this.value.trim();
+      if (searchField) searchField.style.borderColor = q ? '#000' : '#f0f0f0';
+      if (searchClear) searchClear.style.display = q ? 'inline-block' : 'none';
+      if (!q) { searchResults.innerHTML = ''; return; }
+      if (q.length < 2) return;
+      searchTimer = setTimeout(function() {
+        fetch('/search/suggest.json?q=' + encodeURIComponent(q) + '&resources[type]=product,collection&resources[limit]=5')
+          .then(function(r) { return r.json(); })
+          .then(function(data) { annRenderSearch(q, data); })
+          .catch(function() {
+            searchResults.innerHTML = '<p style="text-align:center;font-family:\'Poppins\',sans-serif;font-size:14px;color:#898989;margin:0;padding:0 20px;">0 results found!</p>';
+          });
+      }, 250);
+    });
+
+    if (searchClear) {
+      searchClear.addEventListener('click', function() {
+        searchInput.value = '';
+        searchResults.innerHTML = '';
+        if (searchField) searchField.style.borderColor = '#f0f0f0';
+        searchClear.style.display = 'none';
+        searchInput.focus();
+      });
+    }
+  }
+
+  // ── Cart count (header icon + mobile bottom nav badge) ──
+  document.addEventListener('cart:updated', function(e) {
+    var count = e.detail && e.detail.cart ? e.detail.cart.item_count : null;
+    if (count === null) return;
+    var el = document.getElementById('ann-cart-count');
+    if (el) el.textContent = count;
+    var mob = document.getElementById('ann-mob-cart-count');
+    if (mob) mob.textContent = count;
+  });
+
+  // ══════════════════════════════
+  // WISHLIST
+  // ══════════════════════════════
+  var ANN_WL_KEY = 'ann_wishlist';
+
+  function annWlGet() {
+    try { return JSON.parse(localStorage.getItem(ANN_WL_KEY) || '[]'); }
+    catch(e) { return []; }
+  }
+  function annWlSet(items) {
+    localStorage.setItem(ANN_WL_KEY, JSON.stringify(items));
+  }
+  // Expose globally so PDP page can call these
+  window.annWlGet = annWlGet;
+  window.annWlSet = annWlSet;
+
+  function annUpdateWlBadge() {
+    var count  = annWlGet().length;
+    var badge  = document.getElementById('ann-wl-badge');
+    var hCount = document.getElementById('ann-wl-head-count');
+    if (badge) {
+      badge.textContent = count;
+      badge.classList.toggle('has-items', count > 0);
+    }
+    if (hCount) hCount.textContent = count;
+    // Sync mobile bottom nav wishlist badge
+    var mobBadge = document.getElementById('ann-mob-wl-badge');
+    if (mobBadge) {
+      mobBadge.textContent = count;
+      mobBadge.style.display = count > 0 ? 'flex' : 'none';
+    }
+  }
+  window.annUpdateWlBadge = annUpdateWlBadge;
+
+  function annRenderWishlist() {
+    var body = document.getElementById('ann-wl-body');
+    if (!body) return;
+    var items = annWlGet();
+    annUpdateWlBadge();
+    if (!items.length) {
+      body.innerHTML = '<div class="ann-wl-empty">No favourites yet.<br>Start adding some!</div>';
+      return;
+    }
+    var html = '';
+    items.forEach(function(item) {
+      var price = annFmt(item.price);
+      html += '<div class="ann-wl-item" data-pid="' + item.productId + '">' +
+        (item.image
+          ? '<img src="' + item.image + '" alt="" class="ann-wl-thumb">'
+          : '<div class="ann-wl-thumb"></div>') +
+        '<div class="ann-wl-info">' +
+          (item.vendor ? '<p class="ann-wl-vendor">' + item.vendor + '</p>' : '') +
+          '<p class="ann-wl-title"><a href="' + item.url + '">' + item.title + '</a></p>' +
+          '<p class="ann-wl-price">' + price + '</p>' +
+          '<div class="ann-wl-actions">' +
+            '<button type="button" class="ann-wl-move-btn" data-vid="' + item.variantId + '" data-pid="' + item.productId + '">Move to Cart</button>' +
+            '<button type="button" class="ann-wl-remove-btn" data-pid="' + item.productId + '" onclick="console.log(\'[ann] trash btn clicked, pid=' + item.productId + '\'); window.annOpenWlConfirm(' + item.productId + ');" aria-label="Remove from favourites"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    });
+    body.innerHTML = html;
+  }
+
+  var wlDrawer  = document.getElementById('ann-wl-drawer');
+  var wlOverlay = document.getElementById('ann-wl-overlay');
+  var wlCloseBtn = document.getElementById('ann-wl-close');
+  var wlOpenBtn  = document.getElementById('ann-wishlist-btn');
+
+  function openWishlist() {
+    annRenderWishlist();
+    if (wlDrawer) {
+      wlDrawer.classList.add('is-open');
+      wlDrawer.setAttribute('aria-hidden', 'false');
+    }
+    if (wlOpenBtn) wlOpenBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('ann-drawer-open');
+    document.querySelectorAll('.ann-plp-bar').forEach(function(el) { el.style.zIndex = '1'; });
+  }
+  function closeWishlist() {
+    if (wlDrawer) {
+      wlDrawer.classList.remove('is-open');
+      wlDrawer.setAttribute('aria-hidden', 'true');
+    }
+    if (wlOpenBtn) wlOpenBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    document.body.classList.remove('ann-drawer-open');
+    document.querySelectorAll('.ann-plp-bar').forEach(function(el) { el.style.zIndex = ''; });
+  }
+  window.closeWishlist = closeWishlist;
+  window.openWishlist  = openWishlist;
+
+  if (wlOpenBtn)  wlOpenBtn.addEventListener('click', openWishlist);
+  if (wlOverlay)  wlOverlay.addEventListener('click', closeWishlist);
+  if (wlCloseBtn) wlCloseBtn.addEventListener('click', closeWishlist);
+
+  // Move to Cart + Remove (event delegation inside drawer)
+  document.addEventListener('click', function(e) {
+    var moveBtn = e.target.closest('.ann-wl-move-btn');
+    if (moveBtn) {
+      var vid = parseInt(moveBtn.dataset.vid, 10);
+      var pid = parseInt(moveBtn.dataset.pid, 10);
+      moveBtn.disabled = true;
+      moveBtn.textContent = 'Moving…';
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: vid, quantity: 1 })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function() {
+        // Remove from wishlist
+        var items = annWlGet().filter(function(i) { return i.productId !== pid; });
+        annWlSet(items);
+        // Update cart badge
+        fetch('/cart.js')
+          .then(function(r) { return r.json(); })
+          .then(function(cart) {
+            var cc = document.getElementById('ann-cart-count');
+            if (cc) cc.textContent = cart.item_count;
+          });
+        // Re-render
+        annRenderWishlist();
+        // Update heart on PDP if same product
+        document.dispatchEvent(new CustomEvent('ann:wishlist:updated', { detail: { productId: pid, inWishlist: false } }));
+      })
+      .catch(function() {
+        moveBtn.disabled = false;
+        moveBtn.textContent = 'Move to Cart';
+      });
+      return;
+    }
+    var removeBtn = e.target.closest('.ann-wl-remove-btn');
+    if (removeBtn) {
+      window.annOpenWlConfirm(parseInt(removeBtn.dataset.pid, 10));
+    }
+  });
+
+  // ── Remove confirmation popup (native <dialog> — renders in top layer) ──
+  window._annWlConfirmPid = null;
+  var _annWlConfirmDlg = null;
+
+  window.annOpenWlConfirm = function(pid) {
+    console.log('[ann] annOpenWlConfirm called, pid=', pid, ', dlg=', _annWlConfirmDlg);
+    window._annWlConfirmPid = pid;
+    if (_annWlConfirmDlg) {
+      _annWlConfirmDlg.showModal();
+      console.log('[ann] showModal() called, dialog.open=', _annWlConfirmDlg.open);
+      setTimeout(function() {
+        var b = document.getElementById('ann-wl-confirm-remove');
+        if (b) b.focus();
+      }, 50);
+    }
+  };
+
+  window.annCloseWlConfirm = function() {
+    window._annWlConfirmPid = null;
+    if (_annWlConfirmDlg && _annWlConfirmDlg.open) _annWlConfirmDlg.close();
+  };
+
+  window.annDoWlRemove = function() {
+    var pid = window._annWlConfirmPid;
+    if (pid === null || pid === undefined) return;
+    window.annCloseWlConfirm();
+    var items = annWlGet().filter(function(i) { return i.productId !== pid; });
+    annWlSet(items);
+    annRenderWishlist();
+    document.dispatchEvent(new CustomEvent('ann:wishlist:updated', { detail: { productId: pid, inWishlist: false } }));
+  };
+
+  // Build <dialog> and inject into body
+  (function() {
+    console.log('[ann] popup IIFE start, body=', document.body);
+    var dlg = document.createElement('dialog');
+    dlg.id = 'ann-wl-confirm-popup';
+    dlg.setAttribute('aria-labelledby', 'ann-wl-confirm-title');
+    dlg.innerHTML =
+      '<div class="ann-wl-confirm-header">' +
+        '<p id="ann-wl-confirm-title" class="ann-wl-confirm-heading">Remove this product from Wishlist?</p>' +
+        '<button type="button" id="ann-wl-confirm-close" aria-label="Close">' +
+          '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>' +
+          '</svg>' +
+        '</button>' +
+      '</div>' +
+      '<hr class="ann-wl-confirm-divider">' +
+      '<p class="ann-wl-confirm-body">Are you sure want to remove this product from wishlist?</p>' +
+      '<div class="ann-wl-confirm-actions">' +
+        '<button type="button" id="ann-wl-confirm-remove">Remove</button>' +
+        '<button type="button" id="ann-wl-confirm-cancel">Cancel</button>' +
+      '</div>';
+
+    document.body.appendChild(dlg);
+
+    dlg.querySelector('#ann-wl-confirm-close').addEventListener('click', function() { window.annCloseWlConfirm(); });
+    dlg.querySelector('#ann-wl-confirm-cancel').addEventListener('click', function() { window.annCloseWlConfirm(); });
+    dlg.querySelector('#ann-wl-confirm-remove').addEventListener('click', function() { window.annDoWlRemove(); });
+    // Close on backdrop click
+    dlg.addEventListener('click', function(e) { if (e.target === dlg) window.annCloseWlConfirm(); });
+
+    _annWlConfirmDlg = dlg;
+    console.log('[ann] popup dialog ready:', _annWlConfirmDlg);
+  })();
+
+  // Sync badge and panel on wishlist changes from any component
+  document.addEventListener('ann:wishlist:updated', function() { annUpdateWlBadge(); annRenderWishlist(); });
+
+  // Init badge on page load
+  annUpdateWlBadge();
+
+  // ── Compensate for fixed header: push #MainContent down by header height ──
+  function annSetMainOffset() {
+    var hdr  = document.getElementById('ann-header');
+    var main = document.getElementById('MainContent');
+    if (hdr && main) main.style.paddingTop = hdr.offsetHeight + 'px';
+  }
+  annSetMainOffset();
+  // Re-run after fonts/images load so final header height is accurate
+  window.addEventListener('load', annSetMainOffset);
+  window.addEventListener('resize', annSetMainOffset);
+
+  // Teleport nav dropdowns to <body> so they escape #ann-header's stacking context
+  document.querySelectorAll('#ann-header .ann-nav-item').forEach(function(item) {
+    var dd = item.querySelector('.ann-nav-dropdown');
+    if (!dd) return;
+    document.body.appendChild(dd);
+    var hideTimer = null;
+    function show() {
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+      var r = item.getBoundingClientRect();
+      dd.style.top  = (r.bottom + 6) + 'px';
+      dd.style.left = (r.left + r.width / 2) + 'px';
+      dd.classList.add('is-open');
+    }
+    function scheduleHide() {
+      hideTimer = setTimeout(function() { dd.classList.remove('is-open'); hideTimer = null; }, 80);
+    }
+    item.addEventListener('mouseenter', show);
+    item.addEventListener('mouseleave', scheduleHide);
+    dd.addEventListener('mouseenter', function() { if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; } });
+    dd.addEventListener('mouseleave', scheduleHide);
+  });
+})();
+</script>
+
+
+{% schema %}
+{
+  "name": "Annabelle-Header",
+  "tag": "section",
+  "class": "annabelle-header-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Contact"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp / Phone",
+      "default": "+971563980606"
+    },
+    {
+      "type": "text",
+      "id": "email_address",
+      "label": "Email",
+      "default": "customercare@annabelleme.com"
+    },
+    {
+      "type": "header",
+      "content": "Announcement"
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement text",
+      "default": "Free shipping in uaE on all orders above 100 aed"
+    },
+    {
+      "type": "url",
+      "id": "announcement_link",
+      "label": "Announcement link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Currency & Language"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_selector",
+      "label": "Enable country / currency selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_language_selector",
+      "label": "Enable language selector",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "highlight_nav_item",
+      "label": "Highlighted nav item (pink)",
+      "default": "Last Chance",
+      "info": "Exact nav link title to highlight in pink (#e290b1)"
+    },
+    {
+      "type": "header",
+      "content": "Action Icons"
+    },
+    {
+      "type": "url",
+      "id": "loyalty_page",
+      "label": "Loyalty Points page URL"
+    },
+    {
+      "type": "url",
+      "id": "wishlist_page",
+      "label": "Wishlist page URL",
+      "info": "Leave blank to use /pages/wishlist"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Annabelle-Header"
+    }
+  ]
+}
+{% endschema %}

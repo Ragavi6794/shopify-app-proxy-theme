@@ -1,0 +1,729 @@
+{%- comment -%}
+  Section : Annabelle Trending Now
+  Figma   : node 227:1300
+  Layout  : bg-#fafafa  →  heading + "See All"  →  6-column product grid
+  Features: hover quick-actions (eye + wishlist), sale badge, View Product btn
+  Data    : live Shopify collection (collection picker in customizer)
+{%- endcomment -%}
+
+<style>
+  /* ── Scope ── */
+  #annabelle-trending-{{ section.id }} * { box-sizing: border-box; }
+
+  /* ── Section wrapper ── */
+  #annabelle-trending-{{ section.id }} {
+    background: #fafafa;
+    padding: 20px;
+    margin-top: 20px;
+  }
+
+  /* ── Header row ── */
+  /* Section header row (Figma 227:1474) */
+  #annabelle-trending-{{ section.id }} .sec-header {
+    display: flex;
+    align-content: stretch;
+    align-items: center;
+    line-height: normal;
+    font-style: normal;
+    position: relative;
+    width: 100%;
+    color: #000;
+    margin-bottom: 16px;
+  }
+  /* Section title (Figma 227:1475) */
+  #annabelle-trending-{{ section.id }} .sec-title {
+    flex: 1 0 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: normal;
+    min-width: 1px;
+    position: relative;
+    margin: 0;
+  }
+  /* See All link (Figma 227:1476) */
+  #annabelle-trending-{{ section.id }} .sec-see-all {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    font-style: normal;
+    line-height: normal;
+    color: #000;
+    text-align: right;
+    text-decoration: underline;
+    text-decoration-style: solid;
+    white-space: nowrap;
+    flex-shrink: 0;
+    position: relative;
+  }
+  #annabelle-trending-{{ section.id }} .sec-see-all:hover { opacity: 0.7; }
+
+  /* ── Product grid ── */
+  #annabelle-trending-{{ section.id }} .product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);    /* mobile: 2 cols */
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    #annabelle-trending-{{ section.id }} .product-grid {
+      grid-template-columns: repeat(3, 1fr);  /* tablet: 3 cols */
+      gap: 16px;
+    }
+  }
+  @media (min-width: 1024px) {
+    #annabelle-trending-{{ section.id }} .product-grid {
+      grid-template-columns: repeat(6, 1fr);  /* desktop: 6 cols (Figma exact) */
+      gap: 20px;
+    }
+  }
+
+  /* ── Product card (Figma 227:1479) ── */
+  #annabelle-trending-{{ section.id }} .product-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-content: stretch;
+    gap: 12px;
+    position: relative;
+    width: 100%;
+    flex: 1 0 0;
+    cursor: pointer;
+  }
+
+  /* ── Card image wrapper (Figma 227:1480) ── */
+  #annabelle-trending-{{ section.id }} .card-image {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #e5e7eb;
+    flex-shrink: 0;
+    width: 100%;
+  }
+  #annabelle-trending-{{ section.id }} .card-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    border-radius: 4px;
+  }
+  #annabelle-trending-{{ section.id }} .card-image .card-img-primary {
+    opacity: 1;
+    transition: opacity 0.4s ease;
+  }
+  #annabelle-trending-{{ section.id }} .card-image .card-img-hover {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  #annabelle-trending-{{ section.id }} .product-card:hover .card-image .card-img-primary {
+    opacity: 0;
+  }
+  #annabelle-trending-{{ section.id }} .product-card:hover .card-image .card-img-hover {
+    opacity: 1;
+  }
+
+  /* ── Dark tint overlay (on hover) ── */
+  #annabelle-trending-{{ section.id }} .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  #annabelle-trending-{{ section.id }} .product-card:hover .card-overlay {
+    background: rgba(0, 0, 0, 0.20);   /* Figma exact */
+  }
+
+  /* ── Quick action icons (eye + heart) — top-left ── */
+  #annabelle-trending-{{ section.id }} .quick-actions {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  #annabelle-trending-{{ section.id }} .product-card:hover .quick-actions {
+    opacity: 1;
+  }
+  #annabelle-trending-{{ section.id }} .action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.88);
+    border: none;
+    border-radius: 50%;
+    padding: 0;
+    cursor: pointer;
+    color: #000;
+    text-decoration: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  }
+  #annabelle-trending-{{ section.id }} .action-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  /* ── "View Product" pill button — centered on image ── */
+  #annabelle-trending-{{ section.id }} .view-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 14px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  #annabelle-trending-{{ section.id }} .product-card:hover .view-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ── Sale badge (top-right) ── */
+  #annabelle-trending-{{ section.id }} .sale-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #f31b1b;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 4px;
+    z-index: 2;
+  }
+
+  /* ── Promo badge (bottom-right of image) — Figma node 227:1481 "image 12" ── */
+  #annabelle-trending-{{ section.id }} .card-promo-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 4;
+    display: block;
+  }
+
+  /* ── Card info (Figma 227:1482) ── */
+  #annabelle-trending-{{ section.id }} .card-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-content: stretch;
+    gap: 4px;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+  }
+  /* Vendor (Figma 227:1483) */
+  #annabelle-trending-{{ section.id }} .card-vendor {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    font-style: normal;
+    color: #7c7c7c;
+    text-transform: uppercase;
+    line-height: normal;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    margin: 0;
+  }
+  /* Title (Figma 227:1484) */
+  #annabelle-trending-{{ section.id }} .card-title {
+        font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    font-style: normal;
+    color: #000;
+    line-height: normal;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    margin: 0;
+    min-height: 1.4em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    {% comment %} text-overflow: ellipsis; {% endcomment %}
+  }
+@media (max-width: 767px) {
+  #annabelle-trending-{{ section.id }} .card-title {
+ font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    font-style: normal;
+    color: #000;
+    line-height: normal;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    margin: 0;
+    min-height: 1.4em;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+}
+ }
+  /* ── Price row (Figma 227:1485) ── */
+  #annabelle-trending-{{ section.id }} .price-row {
+    display: flex;
+    align-content: stretch;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+  }
+  /* Price spans (icon + number together) */
+  #annabelle-trending-{{ section.id }} .price-regular,
+  #annabelle-trending-{{ section.id }} .price-sale,
+  #annabelle-trending-{{ section.id }} .price-compare {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  /* Currency icon wrapper (Figma 227:1486) */
+  #annabelle-trending-{{ section.id }} .price-currency-wrap {
+    display: flex;
+    align-content: stretch;
+    align-items: center;
+    padding-bottom: 2px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  /* Currency icon box (Figma 227:1487) */
+  #annabelle-trending-{{ section.id }} .price-currency-box {
+    position: relative;
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+  }
+  #annabelle-trending-{{ section.id }} .price-currency-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  #annabelle-trending-{{ section.id }} .price-currency-img {
+    position: absolute;
+    height: 87%;
+    left: 0;
+    top: 7.69%;
+    width: 100%;
+    max-width: none;
+  }
+  /* Price number (Figma 227:1488) */
+  #annabelle-trending-{{ section.id }} .price-amount {
+    position: relative;
+    flex-shrink: 0;
+    white-space: nowrap;
+    line-height: normal;
+    font-style: normal;
+  }
+  /* Regular price */
+  #annabelle-trending-{{ section.id }} .price-regular {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  /* Sale: discounted price */
+  #annabelle-trending-{{ section.id }} .price-sale {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #d33593;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  /* Sale: original strikethrough */
+  #annabelle-trending-{{ section.id }} .price-compare {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #7c7c7c;
+    text-decoration: line-through;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  /* Sale: discount % */
+  #annabelle-trending-{{ section.id }} .price-discount {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f31b1b;
+    line-height: normal;
+    white-space: nowrap;
+  }
+
+  /* ── Placeholder (no product image) ── */
+  #annabelle-trending-{{ section.id }} .img-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+    color: #9ca3af;
+    font-size: 0.7rem;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  /* ── Touch devices: always show quick actions ── */
+  @media (hover: none) {
+    #annabelle-trending-{{ section.id }} .quick-actions { opacity: 1; }
+    #annabelle-trending-{{ section.id }} .view-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #annabelle-trending-{{ section.id }} .card-overlay {
+      background: rgba(0, 0, 0, 0.10);
+    }
+  }
+</style>
+
+{%- liquid
+  assign col        = collections[section.settings.collection]
+  assign prod_limit = section.settings.products_count | default: 6
+-%}
+
+<section
+  id="annabelle-trending-{{ section.id }}"
+  aria-label="{{ section.settings.heading }}"
+>
+
+  {%- comment -%} ── HEADER ── {%- endcomment -%}
+  <div class="sec-header">
+    <h2 class="sec-title">{{ section.settings.heading }}</h2>
+    {%- if col != blank -%}
+      <a
+        href="{{ col.url }}"
+        class="sec-see-all"
+        aria-label="See all {{ col.title }} products"
+      >
+        {{ section.settings.see_all_label }}
+      </a>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} ── PRODUCT GRID ── {%- endcomment -%}
+  <div class="product-grid">
+
+    {%- if col != blank and col.products_count > 0 -%}
+
+      {%- for product in col.products limit: prod_limit -%}
+
+        {%- comment -%} Discount calculation {%- endcomment -%}
+        {%- assign on_sale = false -%}
+        {%- assign discount_pct = 0 -%}
+        {%- if product.compare_at_price > product.price -%}
+          {%- assign on_sale = true -%}
+          {%- assign discount_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | round -%}
+        {%- endif -%}
+
+        <div class="product-card">
+
+          {%- comment -%} ── Embedded product data (no AJAX needed for Quick View) ── {%- endcomment -%}
+          <script type="application/json" class="ann-qv-data">{{ product | json }}</script>
+
+          {%- comment -%} IMAGE + HOVER OVERLAYS {%- endcomment -%}
+          <div class="card-image">
+
+            {%- if product.featured_image != blank -%}
+              <img
+                class="card-img-primary"
+                src="{{ product.featured_image | image_url: width: 500 }}"
+                srcset="
+                  {{ product.featured_image | image_url: width: 300 }} 300w,
+                  {{ product.featured_image | image_url: width: 500 }} 500w
+                "
+                sizes="(max-width: 639px) 45vw, (max-width: 1023px) 30vw, 17vw"
+                alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                loading="lazy"
+                width="{{ product.featured_image.width }}"
+                height="{{ product.featured_image.height }}"
+              >
+              {%- if product.images.size > 1 -%}
+                <img
+                  class="card-img-hover"
+                  src="{{ product.images[1] | image_url: width: 500 }}"
+                  srcset="
+                    {{ product.images[1] | image_url: width: 300 }} 300w,
+                    {{ product.images[1] | image_url: width: 500 }} 500w
+                  "
+                  sizes="(max-width: 639px) 45vw, (max-width: 1023px) 30vw, 17vw"
+                  alt=""
+                  loading="lazy"
+                  aria-hidden="true"
+                  width="{{ product.images[1].width }}"
+                  height="{{ product.images[1].height }}"
+                >
+              {%- endif -%}
+            {%- else -%}
+              <div class="img-placeholder">{{ product.title | truncate: 20 }}</div>
+            {%- endif -%}
+
+            {%- comment -%} Dark tint {%- endcomment -%}
+            <div class="card-overlay" aria-hidden="true"></div>
+
+            {%- comment -%} Sale badge {%- endcomment -%}
+            {%- if on_sale -%}
+              <span class="sale-badge" aria-label="{{ discount_pct }}% off">
+                -{{ discount_pct }}%
+              </span>
+            {%- endif -%}
+
+            {%- comment -%} Quick actions: eye (quick-view) + heart (wishlist) {%- endcomment -%}
+            <div class="quick-actions" aria-hidden="true">
+              <button type="button" class="action-btn" onclick="annQuickViewFromEl(this)" aria-label="Quick view {{ product.title | escape }}">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="3" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="action-btn ann-tn-wl-btn"
+                aria-label="Add {{ product.title | escape }} to favourites"
+                data-product-id="{{ product.id }}"
+                data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                data-title="{{ product.title | escape }}"
+                data-vendor="{{ product.vendor | escape }}"
+                data-price="{{ product.price }}"
+                data-image="{{ product.featured_image | image_url: width: 160 }}"
+                data-url="{{ product.url }}"
+              >
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="pointer-events:none;">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            {%- comment -%} View Product button (centered, on hover) {%- endcomment -%}
+            <a
+              href="{{ product.url }}"
+              class="view-btn"
+              aria-label="View {{ product.title | escape }}"
+            >
+              View Product
+            </a>
+
+            {%- comment -%} Promo badge — bottom-right corner (Figma 227:1481) {%- endcomment -%}
+            {%- assign promo_badge = product.metafields.custom.promo_badge.value -%}
+            {%- unless promo_badge -%}{%- assign promo_badge = section.settings.badge_image -%}{%- endunless -%}
+            {%- if promo_badge -%}
+              <img
+                src="{{ promo_badge | image_url: width: 96 }}"
+                alt=""
+                class="card-promo-badge"
+                loading="lazy"
+                width="48"
+                height="48"
+                aria-hidden="true"
+              >
+            {%- endif -%}
+
+          </div>
+          {%- comment -%} END card-image {%- endcomment -%}
+
+          {%- comment -%} PRODUCT INFO {%- endcomment -%}
+          <div class="card-info">
+            <p class="card-vendor">{{ product.vendor }}</p>
+            <p class="card-title">
+              <a href="{{ product.url }}" style="color:inherit; text-decoration:none;">
+                {{- product.title -}}
+              </a>
+            </p>
+
+            {%- comment -%} PRICE {%- endcomment -%}
+            <div class="price-row">
+              {%- if on_sale -%}
+                <span class="price-sale"><span class="price-currency-wrap"><span class="price-currency-box"><span class="price-currency-clip" style="color:#d33593"><img src="{{ 'currency-aed-sale.svg' | asset_url }}" alt="" class="price-currency-img" aria-hidden="true" width="12" height="12"></span></span></span><span class="price-amount">{{ product.price | money_without_currency }}</span></span>
+                <span class="price-compare"><span class="price-amount">{{ product.compare_at_price | money_without_currency }}</span></span>
+                <span class="price-discount">{{ discount_pct }}%</span>
+              {%- else -%}
+                <span class="price-regular"><span class="price-currency-wrap"><span class="price-currency-box"><span class="price-currency-clip"><img src="{{ 'currency-aed.png' | asset_url }}" alt="" class="price-currency-img" aria-hidden="true" width="12" height="12"></span></span></span><span class="price-amount">{{ product.price | money_without_currency }}</span></span>
+              {%- endif -%}
+            </div>
+
+          </div>
+          {%- comment -%} END card-info {%- endcomment -%}
+
+        </div>
+        {%- comment -%} END product-card {%- endcomment -%}
+
+      {%- endfor -%}
+
+    {%- else -%}
+
+      {%- comment -%} Placeholder cards when no collection is selected {%- endcomment -%}
+      {%- for i in (1..6) -%}
+        <div class="product-card">
+          <div class="card-image">
+            <div class="img-placeholder">
+              {{- 'product-apparel-' | append: i | placeholder_svg_tag -}}
+            </div>
+          </div>
+          <div class="card-info">
+            <p class="card-vendor">Brand</p>
+            <p class="card-title">Product name goes here</p>
+            <div class="price-row">
+              <span class="price-regular">0.00</span>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+
+    {%- endif -%}
+
+  </div>
+  {%- comment -%} END product-grid {%- endcomment -%}
+
+</section>
+
+
+<script>
+(function () {
+  var WL_KEY = 'ann_wishlist';
+  function wlGet() {
+    try { return JSON.parse(localStorage.getItem(WL_KEY) || '[]'); } catch(e) { return []; }
+  }
+  function wlSet(items) { localStorage.setItem(WL_KEY, JSON.stringify(items)); }
+
+  function syncHearts() {
+    var wished = wlGet().map(function(i) { return i.productId; });
+    document.querySelectorAll('.ann-tn-wl-btn').forEach(function(btn) {
+      var pid = parseInt(btn.dataset.productId, 10);
+      var path = btn.querySelector('path');
+      if (path) path.setAttribute('fill', wished.indexOf(pid) >= 0 ? '#000' : 'none');
+    });
+  }
+
+  // Sync on load
+  syncHearts();
+
+  // Click handler
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('.ann-tn-wl-btn');
+    if (!btn) return;
+
+    var pid   = parseInt(btn.dataset.productId, 10);
+    var items = wlGet();
+    var idx   = items.findIndex(function(i) { return i.productId === pid; });
+    var path  = btn.querySelector('path');
+    var inWishlist;
+
+    if (idx >= 0) {
+      items.splice(idx, 1);
+      wlSet(items);
+      if (path) path.setAttribute('fill', 'none');
+      inWishlist = false;
+    } else {
+      items.push({
+        productId:      pid,
+        variantId:      parseInt(btn.dataset.variantId, 10),
+        title:          btn.dataset.title || '',
+        vendor:         btn.dataset.vendor || '',
+        price:          parseInt(btn.dataset.price, 10) || 0,
+        compareAtPrice: 0,
+        image:          btn.dataset.image || null,
+        url:            btn.dataset.url || ''
+      });
+      wlSet(items);
+      if (path) path.setAttribute('fill', '#000');
+      inWishlist = true;
+    }
+
+    if (typeof window.annUpdateWlBadge === 'function') window.annUpdateWlBadge();
+    document.dispatchEvent(new CustomEvent('ann:wishlist:updated', {
+      detail: { productId: pid, inWishlist: inWishlist }
+    }));
+  });
+
+  // Re-sync hearts when wishlist changes from PDP or drawer
+  document.addEventListener('ann:wishlist:updated', syncHearts);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Trending Now",
+  "tag": "section",
+  "class": "annabelle-trending-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Trending Now"
+    },
+    {
+      "type": "text",
+      "id": "see_all_label",
+      "label": "\"See All\" link text",
+      "default": "See All"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Products from this collection will be displayed."
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "label": "Number of products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image",
+      "label": "Promo Badge Image",
+      "info": "Optional 48×48px circular sticker shown at the bottom-right of every product image (e.g. '3 for 149' offer badge)."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trending Now"
+    }
+  ]
+}
+{% endschema %}

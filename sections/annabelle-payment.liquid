@@ -1,0 +1,261 @@
+{%- comment -%}
+  Section : Annabelle Payment
+  Figma   : node 742:3026
+  Layout  : Breadcrumb → heading → card icons box → body text
+{%- endcomment -%}
+
+<style>
+  /* ── Scope reset ── */
+  #ann-payment-{{ section.id }} * { box-sizing: border-box; }
+  #ann-payment-{{ section.id }} a { text-decoration: none; color: inherit; }
+
+  /* ══════════════════════════════
+     BREADCRUMB
+  ══════════════════════════════ */
+  .ann-payment-breadcrumb {
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 20px;
+    width: 100%;
+  }
+  .ann-payment-breadcrumb a,
+  .ann-payment-breadcrumb span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .ann-payment-breadcrumb a { color: #000; }
+  .ann-payment-breadcrumb .ann-pay-bc-sep {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .ann-payment-breadcrumb .ann-pay-bc-current { color: #7c7c7c; }
+
+  /* ══════════════════════════════
+     PAGE BODY
+  ══════════════════════════════ */
+  .ann-payment-body {
+    padding: 60px 20px 80px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .ann-payment-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: normal;
+    text-align: center;
+    color: #000;
+    margin: 0 0 20px;
+    padding: 0;
+  }
+  .ann-payment-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 200px;
+  }
+
+  /* ══════════════════════════════
+     CARD ICONS BLOCK
+  ══════════════════════════════ */
+  .ann-payment-cards-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: normal;
+    color: #000;
+    margin: 0;
+  }
+  .ann-payment-cards-box {
+    background: #fafafa;
+    border: 1px dashed #000;
+    border-radius: 4px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ann-payment-cards-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: center;
+    justify-content: center;
+  }
+  .ann-pay-card {
+    width: 58px;
+    height: 40px;
+    background: #fff;
+    border: 1px solid #e4e7ec;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .ann-pay-card--amex {
+    background: #1f72cd;
+  }
+  .ann-pay-card img {
+    max-width: 80%;
+    max-height: 70%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* ══════════════════════════════
+     BODY TEXT
+  ══════════════════════════════ */
+  .ann-payment-text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .ann-payment-text p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #000;
+    margin: 0;
+  }
+
+  /* ══════════════════════════════
+     MOBILE
+  ══════════════════════════════ */
+  @media (max-width: 1023px) {
+    .ann-payment-body {
+      padding: 0 0 40px;
+    }
+    .ann-payment-title {
+      font-size: 14px;
+      text-align: left;
+      margin: 0;
+      padding: 16px 16px 0;
+    }
+    .ann-payment-inner {
+      padding: 12px 16px 0;
+      gap: 16px;
+    }
+    /* cards keep 32px gap — wrapping to 2 rows handles the smaller screen */
+    .ann-payment-cards-row {
+      gap: 32px;
+    }
+    /* label becomes 12px Medium on mobile */
+    .ann-payment-cards-label {
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .ann-payment-text p {
+      font-size: 12px;
+    }
+  }
+</style>
+
+<div id="ann-payment-{{ section.id }}">
+
+  {%- comment -%} ── Breadcrumb ── {%- endcomment -%}
+  <nav class="ann-payment-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">{{ section.settings.breadcrumb_home | default: 'Home' }}</a>
+    <span class="ann-pay-bc-sep" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 6l6 6-6 6" stroke="#7c7c7c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="ann-pay-bc-current">{{ section.settings.page_title | default: 'Payment' }}</span>
+  </nav>
+
+  {%- comment -%} ── Main content ── {%- endcomment -%}
+  <div class="ann-payment-body">
+    <h1 class="ann-payment-title">{{ section.settings.page_title | default: 'Payment' }}</h1>
+
+    <div class="ann-payment-inner">
+
+      {%- comment -%} ── Payment cards block ── {%- endcomment -%}
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <p class="ann-payment-cards-label">{{ section.settings.cards_label | default: 'We accept the below payment cards:' }}</p>
+        <div class="ann-payment-cards-box">
+          <div class="ann-payment-cards-row">
+            <div class="ann-pay-card">
+              <img src="{{ 'visa' | payment_type_img_url }}" alt="Visa" width="46" height="28">
+            </div>
+            <div class="ann-pay-card">
+              <img src="{{ 'master' | payment_type_img_url }}" alt="Mastercard" width="38" height="24">
+            </div>
+            <div class="ann-pay-card ann-pay-card--amex">
+              <img src="{{ 'american_express' | payment_type_img_url }}" alt="American Express" width="46" height="28">
+            </div>
+            <div class="ann-pay-card">
+              <img src="{{ 'maestro' | payment_type_img_url }}" alt="Maestro" width="38" height="24">
+            </div>
+            <div class="ann-pay-card">
+              <img src="{{ 'visa_electron' | payment_type_img_url }}" alt="Visa Electron" width="46" height="28">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {%- comment -%} ── Body text ── {%- endcomment -%}
+      <div class="ann-payment-text">
+        <p>{{ section.settings.body_text_1 | default: 'We take your security very seriously and have invested in the latest technology which encrypts information as it is sent to us.' }}</p>
+        <p>{{ section.settings.body_text_2 | default: 'Credit and debit cards must be registered to the account address. Card details are checked and verified by a third party and goods are dispatched once authorisation has been obtained. Please also make sure that your payment card is set up by your card issuer for international payments.' }}</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Annabelle Payment",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "page_title",
+      "label": "Page Title",
+      "default": "Payment"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_home",
+      "label": "Breadcrumb: Home Label",
+      "default": "Home"
+    },
+    {
+      "type": "text",
+      "id": "cards_label",
+      "label": "Cards intro text",
+      "default": "We accept the below payment cards:"
+    },
+    {
+      "type": "textarea",
+      "id": "body_text_1",
+      "label": "Body paragraph 1",
+      "default": "We take your security very seriously and have invested in the latest technology which encrypts information as it is sent to us."
+    },
+    {
+      "type": "textarea",
+      "id": "body_text_2",
+      "label": "Body paragraph 2",
+      "default": "Credit and debit cards must be registered to the account address. Card details are checked and verified by a third party and goods are dispatched once authorisation has been obtained. Please also make sure that your payment card is set up by your card issuer for international payments."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Annabelle Payment"
+    }
+  ]
+}
+{% endschema %}

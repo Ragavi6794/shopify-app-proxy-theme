@@ -1,0 +1,388 @@
+{%- comment -%}
+  Section : Annabelle Our Story
+  Figma   : node 765:3820 (desktop) / 869:36508 (mobile)
+  Layout  : Breadcrumb → heading → hero image + text → divider → award section
+            Desktop: portrait LEFT | heading+body RIGHT
+            Mobile : hero 450px tall | portrait+white-card side-by-side | body below
+{%- endcomment -%}
+
+<style>
+  /* ── Scope reset ── */
+  #ann-our-story-{{ section.id }} * { box-sizing: border-box; }
+  #ann-our-story-{{ section.id }} a { text-decoration: none; color: inherit; }
+
+  /* ══════════════════════════════
+     BREADCRUMB
+  ══════════════════════════════ */
+  .ann-story-breadcrumb {
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 20px;
+    width: 100%;
+  }
+  .ann-story-breadcrumb a,
+  .ann-story-breadcrumb span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .ann-story-breadcrumb a { color: #000; }
+  .ann-story-breadcrumb .ann-story-bc-sep {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .ann-story-breadcrumb .ann-story-bc-current { color: #7c7c7c; }
+
+  /* ══════════════════════════════
+     PAGE BODY
+  ══════════════════════════════ */
+  .ann-story-body {
+    padding: 60px 20px 80px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .ann-story-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: normal;
+    text-align: center;
+    color: #000;
+    margin: 0 0 20px;
+    padding: 0;
+  }
+  .ann-story-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    padding: 0 200px;
+  }
+
+  /* ══════════════════════════════
+     SECTION 1 — Hero image + intro text
+  ══════════════════════════════ */
+  .ann-story-hero-block {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .ann-story-hero-img {
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 1009 / 611;
+  }
+  .ann-story-hero-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ann-story-body-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #000;
+    margin: 0;
+    white-space: pre-wrap;
+  }
+
+  /* ══════════════════════════════
+     DIVIDER
+  ══════════════════════════════ */
+  .ann-story-divider {
+    width: 100%;
+    height: 1px;
+    background: #e8e8e8;
+    border: none;
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  /* ══════════════════════════════
+     SECTION 2 — DESKTOP award block
+     Portrait LEFT | heading+body RIGHT
+  ══════════════════════════════ */
+  .ann-story-award-desktop {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+  }
+  .ann-story-portrait-desktop {
+    width: 145px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .ann-story-portrait-desktop img {
+    width: 145px;
+    height: 203px;
+    object-fit: cover;
+    display: block;
+    border-radius: 4px;
+  }
+  .ann-story-award-text-desktop {
+    flex: 1 0 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    justify-content: center;
+  }
+  .ann-story-award-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: normal;
+    color: #000;
+    margin: 0;
+  }
+  .ann-story-award-body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #000;
+    margin: 0;
+    white-space: pre-wrap;
+  }
+
+  /* ══════════════════════════════
+     SECTION 2 — MOBILE award block
+     Portrait + white-card side by side | body below
+  ══════════════════════════════ */
+  .ann-story-award-mobile {
+    display: none; /* hidden on desktop */
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ann-story-award-mobile-row {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+  }
+  .ann-story-portrait-mobile {
+    width: 146px;
+    height: 231px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .ann-story-portrait-mobile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 4px;
+  }
+  .ann-story-award-card {
+    flex: 1 0 0;
+    height: 231px;
+    background: #fff;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 12px;
+  }
+  .ann-story-award-card-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: normal;
+    color: #000;
+    margin: 0;
+    max-width: 163px;
+  }
+
+  /* ══════════════════════════════
+     MOBILE  (≤ 1023px)
+  ══════════════════════════════ */
+  @media (max-width: 1023px) {
+    .ann-story-body {
+      padding: 0 0 40px;
+    }
+    .ann-story-title {
+      font-size: 14px;
+      text-align: left;
+      margin: 0;
+      padding: 16px 16px 0;
+    }
+    .ann-story-inner {
+      padding: 12px 16px 0;
+      gap: 12px;
+    }
+    .ann-story-hero-block {
+      gap: 12px;
+    }
+    /* Hero image: fixed 450px height on mobile */
+    .ann-story-hero-img {
+      aspect-ratio: unset;
+      height: 450px;
+    }
+    .ann-story-body-text {
+      font-size: 12px;
+    }
+    /* Hide desktop award block, show mobile version */
+    .ann-story-award-desktop { display: none; }
+    .ann-story-award-mobile  { display: flex; }
+    .ann-story-award-body    { font-size: 12px; }
+  }
+</style>
+
+<div id="ann-our-story-{{ section.id }}">
+
+  {%- comment -%} ── Breadcrumb ── {%- endcomment -%}
+  <nav class="ann-story-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">{{ section.settings.breadcrumb_home | default: 'Home' }}</a>
+    <span class="ann-story-bc-sep" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 6l6 6-6 6" stroke="#7c7c7c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="ann-story-bc-current">{{ section.settings.page_title | default: 'Our Story' }}</span>
+  </nav>
+
+  {%- comment -%} ── Main content ── {%- endcomment -%}
+  <div class="ann-story-body">
+    <h1 class="ann-story-title">{{ section.settings.page_title | default: 'Our Story' }}</h1>
+
+    <div class="ann-story-inner">
+
+      {%- comment -%} ── Section 1: Hero image + intro text ── {%- endcomment -%}
+      <div class="ann-story-hero-block">
+        {%- if section.settings.hero_image != blank -%}
+          <div class="ann-story-hero-img">
+            <img
+              src="{{ section.settings.hero_image | image_url: width: 1200 }}"
+              alt="{{ section.settings.hero_image.alt | escape }}"
+              width="1009"
+              height="611"
+              loading="lazy">
+          </div>
+        {%- endif -%}
+        <p class="ann-story-body-text">{{ section.settings.intro_text | default: 'As keen travellers in the Middle East, Aman and Rajan Gill were quick to identify a gap in the market and a need for quality nightwear and loungewear at affordable prices for both ladies and children.
+
+Currently, Annabelle has 32 stores across the Gulf region and is increasing its presence globally through its e-commerce platform Annabelleme.com from which it serves its loyal customer base from across the globe.' }}</p>
+      </div>
+
+      {%- comment -%} ── Divider ── {%- endcomment -%}
+      <hr class="ann-story-divider">
+
+      {%- comment -%}
+        ── DESKTOP award block ──
+        Portrait LEFT, heading + body RIGHT
+      {%- endcomment -%}
+      <div class="ann-story-award-desktop">
+        {%- if section.settings.award_image != blank -%}
+          <div class="ann-story-portrait-desktop">
+            <img
+              src="{{ section.settings.award_image | image_url: width: 400 }}"
+              alt="{{ section.settings.award_image.alt | escape }}"
+              width="145"
+              height="203"
+              loading="lazy">
+          </div>
+        {%- endif -%}
+        <div class="ann-story-award-text-desktop">
+          <h2 class="ann-story-award-heading">{{ section.settings.award_heading | default: 'Award Winning Disney Fashion' }}</h2>
+          <p class="ann-story-award-body">{{ section.settings.award_text | default: 'Annabelle is an award-winning brand and in a testament to our creativity and quality of Disney clothing, Annabelle was awarded best retailer in 2013 at the Walt Disney Licensee meeting, out of hundreds of other licensees and retailers.
+
+Fashion design has always been at the heart and core of the Annabelle business. We are committed to continuously enhance the consumer experience through design and innovation.' }}</p>
+        </div>
+      </div>
+
+      {%- comment -%}
+        ── MOBILE award block ──
+        Row: portrait (146×231) + white card with heading bottom-aligned (flex-1 × 231)
+        Below row: award body text
+      {%- endcomment -%}
+      <div class="ann-story-award-mobile">
+        <div class="ann-story-award-mobile-row">
+          {%- if section.settings.award_image != blank -%}
+            <div class="ann-story-portrait-mobile">
+              <img
+                src="{{ section.settings.award_image | image_url: width: 400 }}"
+                alt="{{ section.settings.award_image.alt | escape }}"
+                width="146"
+                height="231"
+                loading="lazy">
+            </div>
+          {%- endif -%}
+          <div class="ann-story-award-card">
+            <h2 class="ann-story-award-card-heading">{{ section.settings.award_heading | default: 'Award-Winning Disney Fashion' }}</h2>
+          </div>
+        </div>
+        <p class="ann-story-award-body">{{ section.settings.award_text | default: 'Annabelle is an award-winning brand and in a testament to our creativity and quality of Disney clothing, Annabelle was awarded best retailer in 2013 at the Walt Disney Licensee meeting, out of hundreds of other licensees and retailers.
+
+Fashion design has always been at the heart and core of the Annabelle business. We are committed to continuously enhance the consumer experience through design and innovation.' }}</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Annabelle Our Story",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "page_title",
+      "label": "Page Title",
+      "default": "Our Story"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_home",
+      "label": "Breadcrumb: Home Label",
+      "default": "Home"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image (wide banner photo)"
+    },
+    {
+      "type": "textarea",
+      "id": "intro_text",
+      "label": "Intro Body Text",
+      "default": "As keen travellers in the Middle East, Aman and Rajan Gill were quick to identify a gap in the market and a need for quality nightwear and loungewear at affordable prices for both ladies and children.\n\nCurrently, Annabelle has 32 stores across the Gulf region and is increasing its presence globally through its e-commerce platform Annabelleme.com from which it serves its loyal customer base from across the globe."
+    },
+    {
+      "type": "image_picker",
+      "id": "award_image",
+      "label": "Award Section Portrait Image"
+    },
+    {
+      "type": "text",
+      "id": "award_heading",
+      "label": "Award Section Heading",
+      "default": "Award Winning Disney Fashion"
+    },
+    {
+      "type": "textarea",
+      "id": "award_text",
+      "label": "Award Section Body Text",
+      "default": "Annabelle is an award-winning brand and in a testament to our creativity and quality of Disney clothing, Annabelle was awarded best retailer in 2013 at the Walt Disney Licensee meeting, out of hundreds of other licensees and retailers.\n\nFashion design has always been at the heart and core of the Annabelle business. We are committed to continuously enhance the consumer experience through design and innovation."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Annabelle Our Story"
+    }
+  ]
+}
+{% endschema %}

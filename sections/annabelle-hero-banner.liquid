@@ -1,0 +1,693 @@
+{%- comment -%}
+  Section : Annabelle Hero Banner
+  Figma   : node 227:2020  (Hero carousel + Promo panels)
+  Layout  : Full-width hero slideshow  →  promo panel blocks below
+  Blocks  : "slide"       – hero carousel slides (up to 6)
+            "promo_panel" – promo cards below hero (up to 4)
+{%- endcomment -%}
+
+<style>
+  /* ── Scope all rules to this section instance ── */
+  #annabelle-hero-{{ section.id }} * { box-sizing: border-box; }
+
+  /* ── HERO CAROUSEL ── */
+  /* Use aspect-ratio instead of fixed height so the full image is always
+     visible without top/bottom cropping. Ratio = Figma image 1440×477.   */
+  #annabelle-hero-{{ section.id }} .hero-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1440 / 477;
+    overflow: hidden;
+  }
+
+  #annabelle-hero-{{ section.id }} .hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+    pointer-events: none;
+  }
+  #annabelle-hero-{{ section.id }} .hero-slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #annabelle-hero-{{ section.id }} .hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center; /* anchor to top — never crops the top */
+    display: block;
+  }
+
+  /* ── Slide clickable overlay link ── */
+  #annabelle-hero-{{ section.id }} .hero-slide-link {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+  }
+
+  /* ── Carousel Dot Navigation ── */
+  #annabelle-hero-{{ section.id }} .dots-bar {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 15;
+  }
+  #annabelle-hero-{{ section.id }} .dot-btn {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.3s, width 0.3s, border-radius 0.3s;
+  }
+  #annabelle-hero-{{ section.id }} .dot-btn.is-active {
+    background: #ffffff;
+    width: 20px;
+    border-radius: 4px;
+  }
+
+  /* ── PROMO PANELS ROW ── */
+  #annabelle-hero-{{ section.id }} .promos-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 12px 0;
+  }
+  @media (min-width: 768px) {
+    #annabelle-hero-{{ section.id }} .promos-row {
+      flex-direction: row;
+      gap: 20px;
+      padding: 20px 20px 0;   /* Figma: gap-20 px-20 */
+    }
+  }
+
+  #annabelle-hero-{{ section.id }} .promo-card {
+    flex: 1;
+    position: relative;
+    height: 200px;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  @media (min-width: 768px) {
+    #annabelle-hero-{{ section.id }} .promo-card { height: 280px; } /* Figma exact */
+  }
+  #annabelle-hero-{{ section.id }} .promo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  #annabelle-hero-{{ section.id }} .promo-card:hover img {
+    transform: scale(1.04);
+  }
+  #annabelle-hero-{{ section.id }} .promo-card .card-link {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  /* ── Promo Text Overlay ── */
+  /* Position is set via inline style (driven by block.settings.text_position) */
+  #annabelle-hero-{{ section.id }} .promo-text {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    line-height: 1;
+  }
+  #annabelle-hero-{{ section.id }} .promo-text .line1 {
+    display: block;
+    font-family: 'Birthstone Bounce', cursive;
+    font-size: 60px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  #annabelle-hero-{{ section.id }} .promo-text .line2 {
+    display: block;
+    font-family: 'Gilda Display', serif;
+    font-size: 48px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  /* Scale fonts on tablet */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    #annabelle-hero-{{ section.id }} .promo-text .line1 { font-size: 44px; }
+    #annabelle-hero-{{ section.id }} .promo-text .line2 { font-size: 34px; }
+  }
+  /* ── Hero text overlay — hidden on desktop, shown on mobile ── */
+  #annabelle-hero-{{ section.id }} .hero-text-overlay {
+    display: none;
+  }
+
+  /* Scale fonts on mobile */
+  @media (max-width: 767px) {
+    #annabelle-hero-{{ section.id }} .promo-text .line1 { font-size: 32px; }
+    #annabelle-hero-{{ section.id }} .promo-text .line2 { font-size: 26px; }
+
+    /* Figma node 198-419: portrait frame 393×435px — always on mobile */
+    #annabelle-hero-{{ section.id }} .hero-wrap {
+      aspect-ratio: 393 / 435;
+    }
+    /* Right-biased crop matches Figma image offset (left: -93.54%) */
+    #annabelle-hero-{{ section.id }} .hero-slide img {
+      object-fit: cover;
+      object-position: right center;
+    }
+
+    /* ── Slide text overlay (Figma node 198-419) ── */
+    #annabelle-hero-{{ section.id }} .hero-text-overlay {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    #annabelle-hero-{{ section.id }} .hero-text-overlay .hot-line1 {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 500;
+      color: #7ea6a8;
+      white-space: nowrap;
+      line-height: normal;
+      margin: 0;
+    }
+    #annabelle-hero-{{ section.id }} .hero-text-overlay .hot-line2 {
+      position: absolute;
+      top: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Lavishly Yours', cursive;
+      font-size: 48px;
+      font-weight: 400;
+      color: #828282;
+      white-space: nowrap;
+      line-height: normal;
+      margin: 0;
+    }
+    #annabelle-hero-{{ section.id }} .hero-text-overlay .hot-desc {
+      position: absolute;
+      top: 122px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 252px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      color: #828282;
+      text-align: center;
+      line-height: normal;
+      margin: 0;
+    }
+  }
+
+  /* ── Placeholder (no image set) ── */
+  #annabelle-hero-{{ section.id }} .placeholder-box {
+    width: 100%;
+    height: 100%;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+  }
+</style>
+
+{%- comment -%} ════════════════════════════════════════
+    SECTION MARKUP
+════════════════════════════════════════ {%- endcomment -%}
+<section
+  id="annabelle-hero-{{ section.id }}"
+  aria-label="Hero banner"
+>
+
+  {%- comment -%} ── HERO CAROUSEL ── {%- endcomment -%}
+  {%- assign slide_blocks = section.blocks | where: 'type', 'slide' -%}
+
+  {%- if slide_blocks.size > 0 -%}
+    <div class="hero-wrap" role="region" aria-roledescription="carousel" aria-label="Featured collections">
+
+      {%- for block in slide_blocks -%}
+        <div
+          class="hero-slide{% if forloop.first %} is-active{% endif %}"
+          data-index="{{ forloop.index0 }}"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="{{ forloop.index }} of {{ slide_blocks.size }}"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.image != blank -%}
+            {%- assign sl_img = block.settings.image -%}
+            <picture>
+              {%- if block.settings.mobile_image != blank -%}
+                {%- assign m_img = block.settings.mobile_image -%}
+                <source
+                  media="(max-width: 767px)"
+                  srcset="
+                    {{ m_img | image_url: width: 393 }} 393w,
+                    {{ m_img | image_url: width: 800 }} 800w
+                  "
+                  sizes="100vw"
+                >
+              {%- endif -%}
+              <img
+                src="{{ sl_img | image_url: width: 1440 }}"
+                srcset="
+                  {{ sl_img | image_url: width: 750  }} 750w,
+                  {{ sl_img | image_url: width: 1100 }} 1100w,
+                  {{ sl_img | image_url: width: 1440 }} 1440w
+                "
+                sizes="100vw"
+                alt="{{ sl_img.alt | default: block.settings.heading | escape }}"
+                loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                width="{{ sl_img.width }}"
+                height="{{ sl_img.height }}"
+              >
+            </picture>
+          {%- else -%}
+            <div class="placeholder-box">
+              {{- 'lifestyle-1' | placeholder_svg_tag -}}
+            </div>
+          {%- endif -%}
+
+          {%- comment -%} Mobile text overlay — Figma node 198-419 {%- endcomment -%}
+          {%- if block.settings.overlay_line1 != blank or block.settings.overlay_line2 != blank or block.settings.overlay_description != blank -%}
+            <div class="hero-text-overlay" aria-hidden="true">
+              {%- if block.settings.overlay_line1 != blank -%}
+                <p class="hot-line1">{{ block.settings.overlay_line1 | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.overlay_line2 != blank -%}
+                <p class="hot-line2">{{ block.settings.overlay_line2 | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.overlay_description != blank -%}
+                <p class="hot-desc">{{ block.settings.overlay_description | escape }}</p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- assign slide_coll = block.settings.link_collection -%}
+          {%- if slide_coll != blank -%}
+            {%- assign slide_url = '/collections/' | append: slide_coll.handle -%}
+          {%- else -%}
+            {%- assign slide_url = block.settings.link -%}
+          {%- endif -%}
+          {%- if slide_url != blank -%}
+            <a
+              href="{{ slide_url }}"
+              class="hero-slide-link"
+              aria-label="{{ block.settings.heading | default: 'View collection' | escape }}"
+            ></a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+
+      {%- if slide_blocks.size > 1 -%}
+        <div class="dots-bar" role="tablist" aria-label="Slide navigation">
+          {%- for block in slide_blocks -%}
+            <button
+              class="dot-btn{% if forloop.first %} is-active{% endif %}"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-label="Slide {{ forloop.index }}"
+              data-slide="{{ forloop.index0 }}"
+            ></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+  {%- endif -%}
+  {%- comment -%} ── END HERO CAROUSEL ── {%- endcomment -%}
+
+
+  {%- comment -%} ── PROMO PANELS ── {%- endcomment -%}
+  {%- assign promo_blocks = section.blocks | where: 'type', 'promo_panel' -%}
+
+  {%- if promo_blocks.size > 0 -%}
+    <div class="promos-row">
+
+      {%- for block in promo_blocks -%}
+
+        {%- comment -%}
+          Build the inline position style from the block's text_position setting.
+          Positions map to common overlay anchor points.
+          "figma-right" replicates the exact Figma node 227:1850 coordinates
+          (left 59.6%, top 50px) which is the default for the right promo panel.
+        {%- endcomment -%}
+        {%- assign pos = block.settings.text_position | default: 'figma-right' -%}
+        {%- case pos -%}
+          {%- when 'top-left' -%}
+            {%- assign overlay_pos = 'top:24px; left:24px;' -%}
+          {%- when 'top-center' -%}
+            {%- assign overlay_pos = 'top:24px; left:50%; transform:translateX(-50%); text-align:center;' -%}
+          {%- when 'top-right' -%}
+            {%- assign overlay_pos = 'top:24px; right:24px; text-align:right;' -%}
+          {%- when 'center' -%}
+            {%- assign overlay_pos = 'top:50%; left:50%; transform:translate(-50%,-50%); text-align:center;' -%}
+          {%- when 'bottom-left' -%}
+            {%- assign overlay_pos = 'bottom:24px; left:24px;' -%}
+          {%- when 'bottom-center' -%}
+            {%- assign overlay_pos = 'bottom:24px; left:50%; transform:translateX(-50%); text-align:center;' -%}
+          {%- when 'bottom-right' -%}
+            {%- assign overlay_pos = 'bottom:24px; right:24px; text-align:right;' -%}
+          {%- else -%}
+            {%- comment -%} 'figma-right' — exact Figma coordinates {%- endcomment -%}
+            {%- assign overlay_pos = 'top:50px; left:59.6%;' -%}
+        {%- endcase -%}
+
+        {%- assign txt_color = block.settings.text_color | default: '#000000' -%}
+
+        {%- comment -%} Resolve link URL {%- endcomment -%}
+        {%- assign promo_coll = block.settings.link_collection -%}
+        {%- if promo_coll != blank -%}
+          {%- assign promo_url = '/collections/' | append: promo_coll.handle -%}
+        {%- elsif block.settings.link != blank -%}
+          {%- assign promo_url = block.settings.link -%}
+        {%- else -%}
+          {%- assign promo_url = blank -%}
+        {%- endif -%}
+
+        {%- if promo_url != blank -%}
+          <a href="{{ promo_url }}" class="promo-card" style="text-decoration:none;" {{ block.shopify_attributes }} aria-label="{{ block.settings.line1 | append: ' ' | append: block.settings.line2 | strip | default: 'View promotion' | escape }}">
+        {%- else -%}
+          <div class="promo-card" {{ block.shopify_attributes }}>
+        {%- endif -%}
+
+          {%- comment -%} Image {%- endcomment -%}
+          {%- if block.settings.image != blank -%}
+            {%- assign p_img = block.settings.image -%}
+            <img
+              src="{{ p_img | image_url: width: 800 }}"
+              srcset="
+                {{ p_img | image_url: width: 400 }} 400w,
+                {{ p_img | image_url: width: 800 }} 800w
+              "
+              sizes="(max-width: 767px) 100vw, 50vw"
+              alt="{{ p_img.alt | default: block.settings.line1 | default: 'Promo' | escape }}"
+              loading="lazy"
+              width="{{ p_img.width }}"
+              height="{{ p_img.height }}"
+            >
+          {%- else -%}
+            <div class="placeholder-box">Add promo image</div>
+          {%- endif -%}
+
+          {%- comment -%} Text overlay {%- endcomment -%}
+          {%- if block.settings.line1 != blank or block.settings.line2 != blank -%}
+            <div
+              class="promo-text"
+              style="{{ overlay_pos }}"
+              aria-hidden="true"
+            >
+              {%- if block.settings.line1 != blank -%}
+                <span class="line1" style="color:{{ txt_color }};">
+                  {{- block.settings.line1 -}}
+                </span>
+              {%- endif -%}
+              {%- if block.settings.line2 != blank -%}
+                <span class="line2" style="color:{{ txt_color }}; margin-top:8px;">
+                  {{- block.settings.line2 -}}
+                </span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+        {%- if promo_url != blank -%}
+          </a>
+        {%- else -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+
+    </div>
+  {%- endif -%}
+  {%- comment -%} ── END PROMO PANELS ── {%- endcomment -%}
+
+</section>
+
+
+<script>
+(function () {
+  'use strict';
+
+  var section = document.getElementById('annabelle-hero-{{ section.id }}');
+  if (!section) return;
+
+  // ── Guard: prevent duplicate instances from running simultaneously ──
+  if (section.dataset.sliderInit) return;
+  section.dataset.sliderInit = '1';
+
+  var slides = section.querySelectorAll('.hero-slide');
+  var dots   = section.querySelectorAll('.dot-btn');
+  if (slides.length <= 1) return;
+
+  var current       = 0;
+  var timer         = null;
+  var busy          = false; // transition lock
+  var DELAY         = 5000;
+  var TRANSITION_MS = 700;   // must match CSS opacity transition duration
+
+  function goTo(idx) {
+    if (busy) return; // ignore calls mid-transition
+    busy = true;
+
+    slides[current].classList.remove('is-active');
+    if (dots[current]) {
+      dots[current].classList.remove('is-active');
+      dots[current].setAttribute('aria-selected', 'false');
+    }
+    current = ((idx % slides.length) + slides.length) % slides.length;
+    slides[current].classList.add('is-active');
+    if (dots[current]) {
+      dots[current].classList.add('is-active');
+      dots[current].setAttribute('aria-selected', 'true');
+    }
+
+    setTimeout(function () { busy = false; }, TRANSITION_MS);
+  }
+
+  function startTimer() {
+    clearInterval(timer);
+    timer = setInterval(function () { goTo(current + 1); }, DELAY);
+  }
+
+  function stopTimer() {
+    clearInterval(timer);
+    timer = null;
+  }
+
+  // ── Dot clicks ──
+  dots.forEach(function (dot) {
+    dot.addEventListener('click', function () {
+      goTo(parseInt(dot.dataset.slide, 10));
+      startTimer();
+    });
+  });
+
+  // ── Mouse pause / resume ──
+  var heroWrap = section.querySelector('.hero-wrap');
+  if (heroWrap) {
+    heroWrap.addEventListener('mouseenter', stopTimer);
+    heroWrap.addEventListener('mouseleave', startTimer);
+
+    // ── Touch swipe ──
+    var touchStartX = 0;
+    heroWrap.addEventListener('touchstart', function (e) {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    heroWrap.addEventListener('touchend', function (e) {
+      var diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) {
+        goTo(diff > 0 ? current + 1 : current - 1);
+        startTimer();
+      }
+    }, { passive: true });
+  }
+
+  // ── Page Visibility: pause when tab is hidden, resume when visible ──
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      stopTimer();
+    } else {
+      startTimer();
+    }
+  });
+
+  startTimer();
+})();
+</script>
+
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "annabelle-hero-section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Hero image (desktop)"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Hero image — mobile (portrait, ≤767px)",
+          "info": "Optional: upload a portrait image for a full-bleed mobile banner."
+        },
+        {
+          "type": "header",
+          "content": "Mobile text overlay"
+        },
+        {
+          "type": "text",
+          "id": "overlay_line1",
+          "label": "Line 1 (Cormorant Garamond — e.g. Spring Summer)",
+          "default": "Spring Summer"
+        },
+        {
+          "type": "text",
+          "id": "overlay_line2",
+          "label": "Line 2 (Lavishly Yours — e.g. Collection)",
+          "default": "Collection"
+        },
+        {
+          "type": "textarea",
+          "id": "overlay_description",
+          "label": "Description text",
+          "default": "keep it cozy, keep it trendy, this season's top picks are here!"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading (used as image alt text)",
+          "default": "Spring Summer Collection"
+        },
+        {
+          "type": "collection",
+          "id": "link_collection",
+          "label": "Slide collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom URL (if no collection)"
+        }
+      ]
+    },
+    {
+      "type": "promo_panel",
+      "name": "Promo Panel",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "header",
+          "content": "Text Overlay"
+        },
+        {
+          "type": "text",
+          "id": "line1",
+          "label": "Line 1 — script font (Birthstone Bounce)",
+          "info": "e.g. Special"
+        },
+        {
+          "type": "text",
+          "id": "line2",
+          "label": "Line 2 — serif font (Gilda Display)",
+          "info": "e.g. Prices"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#000000"
+        },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "Text position",
+          "default": "figma-right",
+          "options": [
+            { "value": "figma-right",   "label": "Figma default (top, 60% from left)" },
+            { "value": "top-left",      "label": "Top left" },
+            { "value": "top-center",    "label": "Top center" },
+            { "value": "top-right",     "label": "Top right" },
+            { "value": "center",        "label": "Center" },
+            { "value": "bottom-left",   "label": "Bottom left" },
+            { "value": "bottom-center", "label": "Bottom center" },
+            { "value": "bottom-right",  "label": "Bottom right" }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Link"
+        },
+        {
+          "type": "collection",
+          "id": "link_collection",
+          "label": "Panel collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom URL (if no collection)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Annabelle Hero Banner",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide" },
+        { "type": "slide" },
+        {
+          "type": "promo_panel",
+          "settings": {
+            "line1": "",
+            "line2": "",
+            "text_color": "#000000",
+            "text_position": "figma-right"
+          }
+        },
+        {
+          "type": "promo_panel",
+          "settings": {
+            "line1": "Special",
+            "line2": "Prices",
+            "text_color": "#000000",
+            "text_position": "figma-right"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

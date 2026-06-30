@@ -1,0 +1,386 @@
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+{{ 'component-totals.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{% assign saved_delivery = cart.attributes.delivery_option %}
+
+<div id="delivery-options">
+<label>
+  <input type="radio"
+         name="delivery_option"
+         value="delivery"
+         class="delivery-radio"
+         {% if saved_delivery != "pickup" %}checked{% endif %}>
+  Standard Delivery
+</label>
+
+<label>
+  <input type="radio"
+         name="delivery_option"
+         value="pickup"
+         class="delivery-radio"
+         {% if saved_delivery == "pickup" %}checked{% endif %}>
+  Click & Collect
+</label>
+</div>
+
+<div id="pickup-locations" style="display:none;"></div>
+
+<script>
+async function getCart() {
+  const response = await fetch('/cart.js');
+  return response.json();
+}
+
+async function updateCartAttributes(attributes) {
+  await fetch('/cart/update.js', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ attributes })
+  });
+}
+
+async function getCartVariants() {
+  const cart = await getCart();
+  return cart.items.map((item) => item.variant_id);
+}
+
+async function getPickupLocations(variantId) {
+  const query = `
+  query {
+    node(id: "gid://shopify/ProductVariant/${variantId}") {
+      ... on ProductVariant {
+        storeAvailability(first: 20) {
+          edges {
+            node {
+              available
+              location {
+                name
+              }
+            }
+          }
+        }
+      }
+    }
+  }`;
+
+  const response = await fetch('/api/2026-01/graphql.json', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Shopify-Storefront-Access-Token': '1266ad58d679d4002eaa823acdfe4335'
+    },
+    body: JSON.stringify({ query })
+  });
+
+  const data = await response.json();
+
+  return data.data.node.storeAvailability.edges
+    .filter((edge) => edge.node.available)
+    .map((edge) => edge.node.location.name);
+}
+
+async function loadPickupLocations() {
+  const cart = await getCart();
+  const variants = cart.items.map((item) => item.variant_id);
+
+  const locationSets = [];
+
+  for (const variantId of variants) {
+    const locations = await getPickupLocations(variantId);
+    locationSets.push(locations);
+  }
+
+  let availableLocations = locationSets[0] || [];
+
+  for (let i = 1; i < locationSets.length; i++) {
+    availableLocations = availableLocations.filter((location) =>
+      locationSets[i].includes(location)
+    );
+  }
+
+  const container = document.getElementById('pickup-locations');
+  container.innerHTML = '';
+
+  if (!availableLocations.length) {
+    container.innerHTML = '<p>No pickup locations available.</p>';
+
+    await updateCartAttributes({
+      delivery_option: 'pickup',
+      pickup_location: ''
+    });
+
+    return;
+  }
+
+  const savedLocation = cart.attributes?.pickup_location || '';
+  let selectedLocation = availableLocations.includes(savedLocation)
+    ? savedLocation
+    : availableLocations[0];
+
+  availableLocations.forEach((location) => {
+    const label = document.createElement('label');
+
+    label.innerHTML = `
+      <input type="radio"
+        name="pickup_location"
+        value="${location}"
+        class="pickup-radio"
+        ${location === selectedLocation ? 'checked' : ''}>
+      ${location}
+    `;
+
+    container.appendChild(label);
+  });
+
+  if (savedLocation !== selectedLocation) {
+    await updateCartAttributes({
+      delivery_option: 'pickup',
+      pickup_location: selectedLocation
+    });
+  }
+}
+
+document.addEventListener('change', async function (e) {
+  if (e.target.classList.contains('pickup-radio')) {
+    await updateCartAttributes({
+      delivery_option: 'pickup',
+      pickup_location: e.target.value
+    });
+  }
+});
+
+document.addEventListener('change', async function (e) {
+  if (e.target.classList.contains('delivery-radio')) {
+    const method = e.target.value;
+    const pickupContainer = document.getElementById('pickup-locations');
+
+    if (method === 'pickup') {
+      pickupContainer.style.display = 'block';
+      await loadPickupLocations();
+    } else {
+      pickupContainer.style.display = 'none';
+      await updateCartAttributes({
+        delivery_option: 'delivery',
+        pickup_location: ''
+      });
+    }
+  }
+});
+
+document.addEventListener('DOMContentLoaded', async function () {
+  const cart = await getCart();
+  const selected = document.querySelector('input[name="delivery_option"]:checked');
+
+  if ((selected && selected.value === 'pickup') || cart.attributes?.delivery_option === 'pickup') {
+    const pickupRadio = document.querySelector('input[name="delivery_option"][value="pickup"]');
+    if (pickupRadio) {
+      pickupRadio.checked = true;
+    }
+
+    document.getElementById('pickup-locations').style.display = 'block';
+    await loadPickupLocations();
+  }
+});
+
+document.addEventListener('cart:updated', async function () {
+  const selected = document.querySelector('input[name="delivery_option"]:checked');
+
+  if (selected && selected.value === 'pickup') {
+    await loadPickupLocations();
+  }
+});
+
+document.addEventListener('click', function (e) {
+  if (
+    e.target.closest('.cart-remove-button') ||
+    e.target.closest('.quantity__button')
+  ) {
+    setTimeout(async () => {
+      const selected = document.querySelector('input[name="delivery_option"]:checked');
+
+      if (selected && selected.value === 'pickup') {
+        await loadPickupLocations();
+      }
+    }, 500);
+  }
+});
+</script>
+
+<script>
+const cartContainer = document.querySelector('#main-cart-footer');
+
+if (cartContainer) {
+  const observer = new MutationObserver(() => {
+    const selected = document.querySelector('input[name="delivery_option"]:checked');
+
+    if (selected && selected.value === 'pickup') {
+      setTimeout(async () => {
+        await loadPickupLocations();
+      }, 300);
+    }
+  });
+
+  observer.observe(cartContainer, {
+    childList: true,
+    subtree: true
+  });
+}
+</script>
+
+<div
+  class="gradient color-{{ section.settings.color_scheme }}{% if cart == empty %} is-empty{% endif %}"
+  id="main-cart-footer"
+  data-id="{{ section.id }}"
+>
+  <div class="page-width">
+    <div class="cart__footer isolate section-{{ section.id }}-padding">
+
+      {%- if settings.show_cart_note -%}
+        <cart-note class="cart__note field">
+          <label for="Cart-note">{{ 'sections.cart.note' | t }}</label>
+          <textarea
+            class="text-area field__input"
+            name="note"
+            form="cart"
+            id="Cart-note"
+            placeholder="{{ 'sections.cart.note' | t }}"
+          >{{ cart.note }}</textarea>
+        </cart-note>
+      {%- endif -%}
+
+      {% comment %} {% if cart.attributes.pickup_location %}
+        <p>
+          Selected pickup location:
+          <strong>{{ cart.attributes.pickup_location }}</strong>
+        </p>
+      {% endif %} {% endcomment %}
+
+      <div class="cart__blocks">
+        {% for block in section.blocks %}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+
+            {%- when 'subtotal' -%}
+              <div class="js-contents" {{ block.shopify_attributes }}>
+                <div>
+                  {%- if cart.cart_level_discount_applications.size > 0 -%}
+                    <ul class="discounts list-unstyled">
+                      {%- for discount in cart.cart_level_discount_applications -%}
+                        <li class="discounts__discount discounts__discount--position">
+                          {{- 'icon-discount.svg' | inline_asset_content -}}
+                          {{ discount.title | escape }}
+                          (-{{ discount.total_allocated_amount | money }})
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </div>
+
+                <div class="totals">
+                  <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
+                  <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
+                </div>
+
+                <small class="tax-note caption-large rte">
+                  {{ 'sections.cart.taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
+                </small>
+              </div>
+
+            {%- else -%}
+              <div class="cart__ctas" {{ block.shopify_attributes }}>
+                <button
+                  type="submit"
+                  id="checkout"
+                  class="cart__checkout-button button"
+                  name="checkout"
+                  form="cart"
+                  {% if cart == empty %}disabled{% endif %}
+                >
+                  {{ 'sections.cart.checkout' | t }}
+                </button>
+              </div>
+
+              {%- if additional_checkout_buttons -%}
+                <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">
+                  {{ content_for_additional_checkout_buttons }}
+                </div>
+              {%- endif -%}
+
+          {%- endcase -%}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+{
+  "name": "t:sections.main-cart-footer.name",
+  "class": "cart__footer-wrapper",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },    
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "subtotal",
+      "name": "t:sections.main-cart-footer.blocks.subtotal.name",
+      "limit": 1
+    },
+    {
+      "type": "buttons",
+      "name": "t:sections.main-cart-footer.blocks.buttons.name",
+      "limit": 1
+    },
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

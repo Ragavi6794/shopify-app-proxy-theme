@@ -1,0 +1,261 @@
+{%- comment -%}
+  Section : Annabelle Feature Banner
+  Figma   : node 227:1371
+  Layout  : Full-width image banner (1400×280px) with two-line text overlay.
+            Text positions are percentage-based from Figma coordinates:
+              Line 1 (sans-serif) → left 41.8%, top 27.4%
+              Line 2 (script)     → left 46.9%, top 42.8%
+{%- endcomment -%}
+
+<style>
+  /* ── Scope ── */
+  #annabelle-feature-{{ section.id }} * { box-sizing: border-box; }
+
+  /* ── Outer section padding (matches Figma px-20) ── */
+  #annabelle-feature-{{ section.id }} {
+    padding: 20px 20px 0;
+  }
+
+  /* ── Banner wrapper ── */
+  /* aspect-ratio preserves 1400×280 on all viewports — no fixed height crop */
+  #annabelle-feature-{{ section.id }} .feature-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1400 / 280;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* ── Banner image ── */
+  #annabelle-feature-{{ section.id }} .feature-wrap img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 4px;
+  }
+
+  /* ── Placeholder ── */
+  #annabelle-feature-{{ section.id }} .placeholder-box {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+    color: #9ca3af;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    border-radius: 4px;
+  }
+
+  /* ── Full-size text overlay container ── */
+  #annabelle-feature-{{ section.id }} .feature-text {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* ── Line 1: sans-serif (e.g. "LOUNGE") ── */
+  /* Figma: left=585px/1400=41.8%, top=76.74px/280=27.4% */
+  #annabelle-feature-{{ section.id }} .text-line1 {
+    position: absolute;
+    left: 41.8%;
+    top: 27.4%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Line 2: script (e.g. "in Style") ── */
+  /* Figma: left=657px/1400=46.9%, top=119.74px/280=42.8% */
+  #annabelle-feature-{{ section.id }} .text-line2 {
+    position: absolute;
+    left: 46.9%;
+    top: 42.8%;
+    font-family: 'Birthstone Bounce', cursive;
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* ── Clickable link layer ── */
+  #annabelle-feature-{{ section.id }} .feature-link {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  /* ── Responsive font scaling ── */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    #annabelle-feature-{{ section.id }} .text-line1 { font-size: 34px; }
+    #annabelle-feature-{{ section.id }} .text-line2 { font-size: 44px; }
+  }
+  @media (max-width: 767px) {
+    #annabelle-feature-{{ section.id }} .text-line1 {
+      font-size: 20px;
+      left: 50%;
+      top: 22%;
+      transform: translateX(-50%);
+    }
+    #annabelle-feature-{{ section.id }} .text-line2 {
+      font-size: 28px;
+      left: 50%;
+      top: 48%;
+      transform: translateX(-50%);
+    }
+  }
+</style>
+
+<section
+  id="annabelle-feature-{{ section.id }}"
+  aria-label="{{ section.settings.line1 }} {{ section.settings.line2 }}"
+>
+  {%- comment -%} ── LINK ── {%- endcomment -%}
+  {%- assign feature_coll = section.settings.link_collection -%}
+  {%- if feature_coll != blank -%}
+    {%- assign feature_url = '/collections/' | append: feature_coll.handle -%}
+  {%- elsif section.settings.link != blank -%}
+    {%- assign feature_url = section.settings.link -%}
+  {%- else -%}
+    {%- assign feature_url = blank -%}
+  {%- endif -%}
+
+  {%- if feature_url != blank -%}
+    <a href="{{ feature_url }}" class="feature-wrap" style="text-decoration:none;display:block;" aria-label="{{ section.settings.line1 }} {{ section.settings.line2 }} — view collection">
+  {%- else -%}
+    <div class="feature-wrap">
+  {%- endif -%}
+
+    {%- comment -%} ── IMAGE ── {%- endcomment -%}
+    {%- if section.settings.image != blank -%}
+      {%- assign f_img = section.settings.image -%}
+      <img
+        src="{{ f_img | image_url: width: 1400 }}"
+        srcset="
+          {{ f_img | image_url: width: 750  }} 750w,
+          {{ f_img | image_url: width: 1100 }} 1100w,
+          {{ f_img | image_url: width: 1400 }} 1400w
+        "
+        sizes="(max-width: 767px) 100vw, calc(100vw - 40px)"
+        alt="{{ f_img.alt | default: section.settings.line1 | escape }}"
+        loading="lazy"
+        width="{{ f_img.width }}"
+        height="{{ f_img.height }}"
+      >
+    {%- else -%}
+      <div class="placeholder-box">Add feature banner image</div>
+    {%- endif -%}
+
+    {%- comment -%} ── TEXT OVERLAY ── {%- endcomment -%}
+    {%- if section.settings.line1 != blank or section.settings.line2 != blank -%}
+      <div class="feature-text" aria-hidden="true">
+
+        {%- if section.settings.line1 != blank -%}
+          <span
+            class="text-line1"
+            style="color: {{ section.settings.line1_color }};"
+          >
+            {{- section.settings.line1 -}}
+          </span>
+        {%- endif -%}
+
+        {%- if section.settings.line2 != blank -%}
+          <span
+            class="text-line2"
+            style="color: {{ section.settings.line2_color }};"
+          >
+            {{- section.settings.line2 -}}
+          </span>
+        {%- endif -%}
+
+      </div>
+    {%- endif -%}
+
+  {%- if feature_url != blank -%}
+    </a>
+  {%- else -%}
+    </div>
+  {%- endif -%}
+</section>
+
+
+{% schema %}
+{
+  "name": "Feature Banner",
+  "tag": "section",
+  "class": "annabelle-feature-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Banner image",
+      "info": "Recommended size: 1400 × 280px (5:1 ratio)"
+    },
+    {
+      "type": "collection",
+      "id": "link_collection",
+      "label": "Banner collection"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Custom URL (if no collection)"
+    },
+    {
+      "type": "header",
+      "content": "Text overlay — Line 1 (sans-serif)"
+    },
+    {
+      "type": "text",
+      "id": "line1",
+      "label": "Line 1 text",
+      "default": "LOUNGE"
+    },
+    {
+      "type": "color",
+      "id": "line1_color",
+      "label": "Line 1 color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Text overlay — Line 2 (script)"
+    },
+    {
+      "type": "text",
+      "id": "line2",
+      "label": "Line 2 text",
+      "default": "in Style"
+    },
+    {
+      "type": "color",
+      "id": "line2_color",
+      "label": "Line 2 color",
+      "default": "#008c96"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature Banner",
+      "settings": {
+        "line1": "LOUNGE",
+        "line1_color": "#000000",
+        "line2": "in Style",
+        "line2_color": "#008c96"
+      }
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,169 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "annabelle_footer_F4D79W": {
+      "type": "annabelle-footer",
+      "blocks": {
+        "trust_item_zQfzE6": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "shipping",
+            "title": "FREE DELIVERY",
+            "description": "Free UAE delivery on orders above AED 150 & GCC delivery above AED 250."
+          }
+        },
+        "trust_item_GCMtyz": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "support",
+            "title": "SUPPORT 24/7",
+            "description": "Contact us 24 hours a day, 7 days a week"
+          }
+        },
+        "trust_item_PXdCMf": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "return",
+            "title": "7 DAYS RETURN",
+            "description": "Simply return it within 7 days for an exchange"
+          }
+        },
+        "trust_item_Vhwzpc": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "secure",
+            "title": "100% PAYMENT SECURE",
+            "description": "We ensure secure card payments"
+          }
+        },
+        "nav_link_kQiFJL": {
+          "type": "nav_link",
+          "name": "story",
+          "settings": {
+            "label": "Our Story",
+            "link": "shopify://pages/our-story"
+          }
+        },
+        "nav_link_iY6bKm": {
+          "type": "nav_link",
+          "name": "stores",
+          "settings": {
+            "label": "Stores",
+            "link": "shopify://pages/stores"
+          }
+        },
+        "nav_link_CbKNAn": {
+          "type": "nav_link",
+          "name": "size guide",
+          "settings": {
+            "label": "Size Guide",
+            "link": "shopify://pages/size-guide"
+          }
+        },
+        "nav_link_TXPzHF": {
+          "type": "nav_link",
+          "settings": {
+            "label": "Payments",
+            "link": "shopify://pages/payment"
+          }
+        },
+        "nav_link_D3rpVY": {
+          "type": "nav_link",
+          "name": "shiping",
+          "settings": {
+            "label": "Shipping Info",
+            "link": "shopify://pages/shipping-info"
+          }
+        },
+        "nav_link_cFGQjt": {
+          "type": "nav_link",
+          "name": "refund",
+          "settings": {
+            "label": "Refunds & Returns",
+            "link": "shopify://pages/refund-return"
+          }
+        },
+        "nav_link_fDNfAr": {
+          "type": "nav_link",
+          "settings": {
+            "label": "Privacy Policy",
+            "link": "shopify://pages/privacy-policy"
+          }
+        },
+        "nav_link_kPph4P": {
+          "type": "nav_link",
+          "name": "terms",
+          "settings": {
+            "label": "Terms & Conditions",
+            "link": "shopify://pages/terms-conditions"
+          }
+        },
+        "nav_link_837deQ": {
+          "type": "nav_link",
+          "settings": {
+            "label": "Track Order",
+            "link": "shopify://pages/track-order"
+          }
+        }
+      },
+      "block_order": [
+        "trust_item_zQfzE6",
+        "trust_item_GCMtyz",
+        "trust_item_PXdCMf",
+        "trust_item_Vhwzpc",
+        "nav_link_kQiFJL",
+        "nav_link_iY6bKm",
+        "nav_link_CbKNAn",
+        "nav_link_TXPzHF",
+        "nav_link_D3rpVY",
+        "nav_link_cFGQjt",
+        "nav_link_fDNfAr",
+        "nav_link_kPph4P",
+        "nav_link_837deQ"
+      ],
+      "name": "Footer",
+      "settings": {
+        "footer_logo": "shopify://shop_images/Frame_925.png",
+        "contact_phone": "+971563980606",
+        "contact_email": "customercare@annabelleme.com",
+        "show_commitment": true,
+        "charity_logo_1": "shopify://shop_images/c159b4dd5fa34e87e16f38af9ae41104e6b65fa3.png",
+        "charity_logo_2": "shopify://shop_images/7c14ddfec488a0950561a03618bac8da31d90efe.png",
+        "payment_icons": "shopify://shop_images/image_16.png",
+        "copyright": "© 2026 Annabelle. All Rights Reserved."
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "newsletter_enable": true,
+        "newsletter_heading": "Subscribe to our emails",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "annabelle_footer_F4D79W",
+    "footer"
+  ]
+}

@@ -1,0 +1,31 @@
+{% comment %}
+  hotspot-modal.liquid
+  Full PDP-style Quick View modal shell.
+  All product content injected by shop-by-room.js
+{% endcomment %}
+
+<div id="sbr-overlay" class="sbr-overlay" aria-hidden="true">
+
+  <div class="sbr-overlay__backdrop" id="sbr-backdrop"></div>
+
+  <div id="sbr-modal" class="sbr-modal" role="dialog" aria-modal="true"
+    aria-labelledby="sbr-modal-title" tabindex="-1">
+
+    <button id="sbr-modal-close" class="sbr-modal__close" type="button"
+      aria-label="{{ 'accessibility.close' | t | default: 'Close modal' }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6"  y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+
+    <div id="sbr-modal-body" class="sbr-modal__body">
+      {%- comment -%}Populated entirely by shop-by-room.js{%- endcomment -%}
+    </div>
+
+  </div>
+</div>
+
+<div id="sbr-sr-announce" class="sbr-visually-hidden"
+  aria-live="assertive" aria-atomic="true"></div>

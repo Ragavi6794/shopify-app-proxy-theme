@@ -1,0 +1,1393 @@
+/* ================================================================
+   shop-by-room.css  --  Shop By Room section + PDP Quick View Modal
+   ASCII-only, no Unicode
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   1. CSS Custom Properties
+   ---------------------------------------------------------------- */
+:root {
+  --sbr-pink:        #d33593;
+  --sbr-black:       #111111;
+  --sbr-border:      #e0e0e0;
+  --sbr-text:        #222222;
+  --sbr-muted:       #888888;
+  --sbr-bg:          #ffffff;
+  --sbr-radius:      0px;
+  --sbr-transition:  0.18s ease;
+  --sbr-modal-w:     92vw;
+  --sbr-modal-max:   1160px;
+  --sbr-ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --sbr-ease-in:     cubic-bezier(0.55, 0, 1, 0.45);
+  --sbr-spring:      cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ----------------------------------------------------------------
+   2. Utility
+   ---------------------------------------------------------------- */
+.sbr-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ----------------------------------------------------------------
+   3. Section shell
+   ---------------------------------------------------------------- */
+.sbr-section {
+  position: relative; /* card is absolute-positioned inside this */
+  z-index: 1;         /* own stacking context so card floats above sibling sections */
+  width: 100%;
+}
+
+.sbr-section__inner {
+  max-width: var(--page-width, 1200px);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.sbr-section__inner--full {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* Header row */
+.sbr-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0 18px;
+  gap: 16px;margin-inline:20px;
+}
+
+.sbr-section__title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--sbr-black);
+}
+
+/* ----------------------------------------------------------------
+   4. Room wrapper (image + hotspots)
+   ---------------------------------------------------------------- */
+.sbr-room-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden;
+  background: #f5f5f5;
+  line-height: 0;
+}
+
+.sbr-room-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ----------------------------------------------------------------
+   5. Hotspot dot
+   ---------------------------------------------------------------- */
+.sbr-hotspot {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--sbr-hotspot-color, #ffffff);
+  border: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%) translateZ(0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 10;
+  padding: 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* 44px accessible touch target */
+.sbr-hotspot::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+
+.sbr-hotspot:hover,
+.sbr-hotspot:focus-visible {
+  transform: translate(-50%, -50%) translateZ(0) scale(1.15);
+  outline: none;
+}
+
+/* Stop pulse when popup is open — prevents jerk on open */
+.sbr-hotspot[aria-expanded="true"] .sbr-hotspot__pulse {
+  animation: none;
+  opacity: 0;
+}
+
+/* Pulse ring */
+.sbr-hotspot__pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--sbr-hotspot-color, #ffffff);
+  opacity: 0.6;
+  animation: sbrPulseRing 2s ease-out infinite;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@keyframes sbrPulseRing {
+  0%   { transform: scale(0.85) translateZ(0); opacity: 0.7; }
+  70%  { transform: scale(1.35) translateZ(0); opacity: 0;   }
+  100% { transform: scale(1.35) translateZ(0); opacity: 0;   }
+}
+
+/* Inner dot circle */
+.sbr-hotspot__dot {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: inherit;
+}
+
+/* Icon inside dot */
+.sbr-hotspot__icon {
+  width: 16px;
+  height: 16px;
+  color: var(--sbr-black);
+  stroke: currentColor;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+/* Rotate + icon 45deg → becomes × when popup is open */
+.sbr-hotspot[aria-expanded="true"] .sbr-hotspot__icon {
+  transform: rotate(45deg);
+}
+
+/* Dot style — no icon, just a small filled circle inside */
+.sbr-hotspot--dot .sbr-hotspot__dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sbr-black);
+  display: block;
+}
+
+/* Tag style — slightly smaller icon to fit the shape */
+.sbr-hotspot--tag .sbr-hotspot__icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Bag style */
+.sbr-hotspot--bag .sbr-hotspot__icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Tooltip — shows product name on hover + while popup is open */
+.sbr-hotspot__tip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--sbr-black);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 5px 10px;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  transform: translateX(-50%) translateY(4px);
+  z-index: 20;
+}
+.sbr-hotspot__tip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--sbr-black);
+}
+/* Show on hover, focus, and while popup is open */
+.sbr-hotspot:hover .sbr-hotspot__tip,
+.sbr-hotspot:focus-visible .sbr-hotspot__tip,
+.sbr-hotspot[aria-expanded="true"] .sbr-hotspot__tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ----------------------------------------------------------------
+   6. Shop Entire Room button
+   ---------------------------------------------------------------- */
+.sbr-shop-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background: var(--sbr-black);
+  color: #fff;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: var(--sbr-radius);
+  transition: background var(--sbr-transition);
+  white-space: nowrap;
+}
+.sbr-shop-all-btn:hover { background: #333; }
+
+.sbr-shop-all-status {
+  font-size: 14px;
+  color: var(--sbr-muted);
+  margin-top: 8px;
+}
+
+/* ================================================================
+   MODAL
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   7. Overlay + backdrop
+   ---------------------------------------------------------------- */
+.sbr-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  /* visibility-only toggle -- no opacity here to avoid compounding with modal */
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s 0.38s;
+}
+
+.sbr-overlay.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition: visibility 0s 0s;
+}
+
+.sbr-overlay__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(200, 205, 220, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.34s var(--sbr-ease-out);
+}
+
+.sbr-overlay.is-open .sbr-overlay__backdrop {
+  opacity: 1;
+}
+
+/* ----------------------------------------------------------------
+   8. Modal container
+   ---------------------------------------------------------------- */
+.sbr-modal {
+  position: relative;
+  z-index: 1;
+  width: var(--sbr-modal-w);
+  max-width: var(--sbr-modal-max);
+  max-height: 92vh;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.04),
+    0 10px 28px rgba(0,0,0,0.10),
+    0 36px 80px rgba(0,0,0,0.16);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* transform-only animation -- avoids double-fade jerk with backdrop */
+  transform: translateY(28px) scale(0.97);
+  transition: transform 0.42s var(--sbr-ease-out);
+  will-change: transform;
+}
+
+.sbr-overlay.is-open .sbr-modal {
+  transform: translateY(0) scale(1);
+  transition: transform 0.46s var(--sbr-ease-out);
+}
+
+/* Close button */
+.sbr-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--sbr-border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--sbr-transition), border-color var(--sbr-transition);
+  padding: 0;
+}
+.sbr-modal__close svg { width: 16px; height: 16px; color: #444; }
+.sbr-modal__close:hover { background: #f5f5f5; border-color: #aaa; }
+.sbr-modal__close:focus-visible { outline: 2px solid var(--sbr-black); outline-offset: 2px; }
+
+/* Body */
+.sbr-modal__body {
+  overflow-y: auto;
+  flex: 1;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+/* ----------------------------------------------------------------
+   9. PDP Grid layout
+   ---------------------------------------------------------------- */
+.sbr-pdp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* Desktop: gallery fills the left column at the modal's fixed max-height */
+  min-height: 500px;
+  max-height: 92vh;
+}
+
+/* ----------------------------------------------------------------
+   10. Left column -- Image gallery
+   ---------------------------------------------------------------- */
+.sbr-gallery {
+  position: relative;
+  background: #f8f8f8;
+  display: flex;
+  flex-direction: column;
+  /* Fill the full left column height so image doesn't overflow */
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Thumbnail strip (vertical, left side) -- optional */
+.sbr-gallery__inner {
+  display: flex;
+  flex-direction: column-reverse;
+  /* Must fill the gallery container exactly */
+  height: 100%;
+  overflow: hidden;
+}
+
+.sbr-gallery__thumbs {
+  width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  padding: 12px 8px 12px 12px;
+  overflow-y: auto;
+}
+
+.sbr-gallery__thumbs::-webkit-scrollbar { width: 3px; }
+.sbr-gallery__thumbs::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+
+.sbr-thumb {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border: 2px solid transparent;
+  cursor: pointer;
+  overflow: hidden;
+  background: #fff;
+  padding: 0;
+  transition: border-color var(--sbr-transition);
+}
+.sbr-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.sbr-thumb.is-active,
+.sbr-thumb:hover { border-color: var(--sbr-black); }
+.sbr-thumb:focus-visible { outline: 2px solid var(--sbr-black); outline-offset: 2px; }
+
+/* Main image area */
+.sbr-gallery__main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  /* NO min-height here -- gallery parent controls the height */
+}
+
+.sbr-gallery__main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: opacity 0.2s ease;
+}
+
+.sbr-gallery__main img.is-loading { opacity: 0.4; }
+
+/* Prev/Next arrows -- contained within gallery__main */
+.sbr-gallery__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--sbr-border);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  padding: 0;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.sbr-gallery:hover .sbr-gallery__arrow,
+.sbr-gallery:focus-within .sbr-gallery__arrow { opacity: 1; }
+.sbr-gallery__arrow--prev { left: 8px; }
+.sbr-gallery__arrow--next { right: 8px; }
+.sbr-gallery__arrow svg { width: 13px; height: 13px; stroke: #333; stroke-width: 2; }
+.sbr-gallery__arrow:hover { background: #fff; border-color: #999; }
+.sbr-gallery__arrow:focus-visible { outline: 2px solid var(--sbr-black); outline-offset: 2px; opacity: 1; }
+
+/* ----------------------------------------------------------------
+   11. Right column -- Product info
+   Matches Annabelle PDP layout exactly
+   ---------------------------------------------------------------- */
+.sbr-info {
+  padding: 28px 28px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  /* desktop: info panel scrolls independently inside two-column grid */
+  overflow-y: auto;
+  max-height: 92vh;
+  min-width: 0;
+}
+
+/* Vendor -- small muted uppercase */
+.sbr-info__vendor-wrap {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+.sbr-info__vendor {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #7c7c7c;
+}
+
+/* Header block: title + price + sku + tag stacked with gap */
+.sbr-info__header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Title */
+.sbr-info__title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sbr-black);
+  margin: 0;
+}
+
+/* Price row */
+.sbr-price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Sale price */
+.sbr-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sbr-black);
+  line-height: 1;
+  white-space: nowrap;
+}
+.sbr-price--sale { color: var(--sbr-pink); }
+
+/* Compare-at */
+.sbr-price__compare {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sbr-muted);
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+/* Discount % */
+.sbr-price__pct {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f31b1b;
+  white-space: nowrap;
+}
+
+/* SKU */
+.sbr-info__sku {
+  font-size: 12px;
+  color: var(--sbr-muted);
+  margin: 0;
+}
+
+/* Tag badge -- #f1e7de bg with icon, matches PDP */
+.sbr-tag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1e7de;
+  padding: 6px 8px;
+  border-radius: 4px;
+  width: fit-content;
+}
+.sbr-tag-badge__icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  stroke: currentColor;
+}
+.sbr-tag-badge span {
+  font-size: 12px;
+  color: var(--sbr-black);
+  white-space: nowrap;
+}
+
+/* Divider */
+.sbr-divider {
+  height: 1px;
+  background: #e5e5e5;
+  border: 0;
+  margin: 0;
+}
+
+/* Options wrapper */
+.sbr-options-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ----------------------------------------------------------------
+   12. Option groups (size buttons + color swatches)
+   ---------------------------------------------------------------- */
+.sbr-option {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;margin-bottom:10px;
+}
+
+/* Header: "Size *" left | "Size Guide" right */
+.sbr-option__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Option label -- "Size *" */
+.sbr-option__name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sbr-black);
+  margin: 0;
+}
+
+/* Red asterisk inline */
+.sbr-option__required {
+  color: #f31b1b;
+  font-weight: 500;
+}
+
+/* "Size Guide" link -- pink underline right-aligned */
+.sbr-option__guide {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sbr-pink);
+  text-decoration: underline;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.sbr-option__guide:hover { opacity: 0.8; }
+
+/* Error message per option */
+.sbr-option__err {
+  font-size: 0.72rem;
+  color: #f31b1b;
+  margin: 0;
+}
+.sbr-option__err[hidden] { display: none; }
+
+/* Size button grid -- gap-5 like PDP */
+.sbr-option__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Size buttons -- border #cacaca, rounded-4px, px-5 py-3.5, Poppins 14px medium */
+.sbr-opt-btn {
+  padding: 12px 18px;
+  border: 1px solid #cacaca;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--sbr-black);
+  cursor: pointer;
+  transition: border-color 0.15s;
+  text-align: center;
+  line-height: 1;
+  white-space: nowrap;
+  position: relative;
+}
+.sbr-opt-btn:hover { border-color: var(--sbr-black); }
+
+/* Selected state -- black border */
+.sbr-opt-btn.is-selected {
+  border-color: var(--sbr-black);
+  border-width: 2px;
+  font-weight: 600;
+  padding: 11px 17px;
+}
+
+/* Unavailable -- strikethrough diagonal */
+.sbr-opt-btn.is-unavailable {
+  color: #bbb;
+  border-color: #eee;
+  cursor: default;
+  overflow: hidden;
+}
+.sbr-opt-btn.is-unavailable::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: -4px; right: -4px;
+  height: 1px;
+  background: #ccc;
+  transform: rotate(-15deg);
+}
+.sbr-opt-btn:focus-visible { outline: 2px solid var(--sbr-black); outline-offset: 2px; }
+
+/* Color swatches */
+.sbr-option__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sbr-swatch {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s;
+  padding: 0;
+  outline: none;
+}
+.sbr-swatch::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: border-color 0.15s;
+}
+.sbr-swatch.is-selected::before { border-color: var(--sbr-black); }
+.sbr-swatch:hover { transform: scale(1.12); }
+.sbr-swatch.is-unavailable { opacity: 0.35; }
+
+/* ----------------------------------------------------------------
+   13. Quantity stepper -- thin border group, rounded-4px like PDP
+   ---------------------------------------------------------------- */
+.sbr-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0.5px solid var(--sbr-black);
+  border-radius: 4px;
+  padding: 8px 14px;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.sbr-qty__btn {
+  width: 22px; height: 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sbr-black);
+  padding: 0;
+  flex-shrink: 0;
+}
+.sbr-qty__btn:focus-visible { outline: 2px solid var(--sbr-black); outline-offset: 2px; }
+
+/* Display span -- zero-padded "01" */
+.sbr-qty__display {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sbr-black);
+  min-width: 22px;
+  text-align: center;
+  line-height: 1;
+  user-select: none;
+}
+
+/* ----------------------------------------------------------------
+   14. ATC row -- matches PDP flex layout exactly
+   ---------------------------------------------------------------- */
+.sbr-atc-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ATC button -- flex-1, black, rounded-4px, 12px Poppins medium uppercase */
+.sbr-atc-btn {
+  flex: 1;
+  background: var(--sbr-black);
+  color: #fff;
+  border: none;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 4px;
+  padding: 15px 20px;
+  transition: opacity 0.15s;
+  min-width: 0;
+}
+.sbr-atc-btn:hover:not(:disabled) { opacity: 0.85; }
+.sbr-atc-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.sbr-atc-btn:focus-visible { outline: 2px solid var(--sbr-black); outline-offset: 2px; }
+
+/* Spinner */
+.sbr-spinner {
+  display: none;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: sbrSpin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+.sbr-atc-btn.is-loading .sbr-spinner { display: block; }
+.sbr-atc-btn.is-loading .sbr-atc-btn__text { opacity: 0.5; }
+@keyframes sbrSpin { to { transform: rotate(360deg); } }
+
+/* Wishlist -- border-black, rounded-4px, 48x48 like PDP */
+.sbr-wishlist-btn {
+  width: 40px; height: 40px;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid var(--sbr-black);
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  padding: 0;
+  color: var(--sbr-black);
+}
+.sbr-wishlist-btn svg { pointer-events: none; }
+.sbr-wishlist-btn:hover { background: #fafafa; }
+.sbr-wishlist-btn.is-active { background: #fff; }
+.sbr-wishlist-btn.is-active svg { fill: var(--sbr-black); stroke: var(--sbr-black); }
+.sbr-wishlist-btn:focus-visible { outline: 2px solid var(--sbr-black); outline-offset: 2px; }
+
+/* ----------------------------------------------------------------
+   15. View Full Details link
+   ---------------------------------------------------------------- */
+.sbr-view-pdp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  background: #fff;
+  color: var(--sbr-black);
+  border: 1px solid #e5e5e5;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.sbr-view-pdp:hover { background: #f5f5f5; border-color: #ccc; }
+
+/* Cart message */
+.sbr-cart-msg {
+  min-height: 18px;
+  font-size: 0.75rem;
+  transition: color 0.15s;
+}
+.sbr-cart-msg.is-success { color: #2a7d2a; }
+.sbr-cart-msg.is-error   { color: #c0392b; }
+
+/* ----------------------------------------------------------------
+   16. Accordions -- button + chevron, matches Annabelle PDP
+   ---------------------------------------------------------------- */
+.sbr-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sbr-accordion__btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.sbr-accordion__label {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--sbr-black);
+  flex: 1;
+  min-width: 0;
+}
+
+/* Chevron -- rotates 180deg when open */
+.sbr-accordion__chevron {
+  width: 22px; height: 22px;
+  color: var(--sbr-black);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.sbr-accordion__chevron--open { transform: rotate(180deg); }
+
+.sbr-accordion__body {
+  font-size: 0.82rem;
+  line-height: 1.75;
+  color: var(--sbr-black);
+  padding-top: 8px;
+}
+.sbr-accordion__body--hidden { display: none; }
+.sbr-accordion__body ul,
+.sbr-accordion__body ol { padding-left: 18px; margin: 6px 0; }
+.sbr-accordion__body li  { margin-bottom: 3px; }
+.sbr-accordion__body p   { margin: 0 0 8px; }
+.sbr-accordion__body a   { color: var(--sbr-pink); }
+
+/* ----------------------------------------------------------------
+   17. Loading / Error states
+   ---------------------------------------------------------------- */
+.sbr-state {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 400px;
+  padding: 40px;
+  color: var(--sbr-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.sbr-state__spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid #eee;
+  border-top-color: var(--sbr-black);
+  border-radius: 50%;
+  animation: sbrSpin 0.8s linear infinite;
+}
+
+.sbr-state__error-icon {
+  width: 44px;
+  height: 44px;
+  stroke: #c0392b;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+/* ----------------------------------------------------------------
+   18. Stagger entrance for modal content panels
+   ---------------------------------------------------------------- */
+/* Smooth hover for size/option buttons */
+.sbr-opt-btn {
+  transition:
+    border-color 0.18s ease,
+    background   0.18s ease,
+    transform    0.15s var(--sbr-ease-out),
+    box-shadow   0.18s ease;
+}
+.sbr-opt-btn:hover:not(.is-unavailable) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.sbr-opt-btn:active:not(.is-unavailable) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+.sbr-opt-btn.is-selected {
+  transition:
+    border-color 0.18s ease,
+    background   0.18s ease,
+    transform    0.18s var(--sbr-spring),
+    box-shadow   0.18s ease;
+  transform: scale(1.03) translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+/* Wishlist heart pop on activate */
+.sbr-wishlist-btn {
+  transition: background 0.18s ease, transform 0.2s var(--sbr-spring);
+}
+.sbr-wishlist-btn:hover  { transform: scale(1.08); }
+.sbr-wishlist-btn:active { transform: scale(0.94); }
+
+/* ATC button press feel */
+.sbr-atc-btn {
+  transition: opacity 0.15s ease, transform 0.18s var(--sbr-ease-out), background 0.18s ease;
+}
+.sbr-atc-btn:hover:not(:disabled)  { transform: translateY(-1px); }
+.sbr-atc-btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+
+/* Close button spin-on-hover */
+.sbr-modal__close {
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.22s var(--sbr-spring);
+}
+.sbr-modal__close:hover { transform: rotate(90deg) scale(1.1); }
+.sbr-modal__close:active { transform: rotate(90deg) scale(0.95); }
+
+/* Thumb image swap */
+.sbr-thumb {
+  transition: border-color 0.18s ease, transform 0.18s var(--sbr-ease-out), opacity 0.18s ease;
+}
+.sbr-thumb:hover:not(.is-active) { transform: scale(1.05); opacity: 0.92; }
+
+/* Gallery arrow fade */
+.sbr-gallery__arrow {
+  transition: opacity 0.2s ease, background 0.18s ease, border-color 0.18s ease, transform 0.18s var(--sbr-spring);
+}
+.sbr-gallery__arrow:hover { transform: translateY(-50%) scale(1.1); }
+
+/* Accordion chevron */
+.sbr-accordion__chevron {
+  transition: transform 0.26s var(--sbr-spring);
+}
+
+/* ----------------------------------------------------------------
+   Custom CSS hook (from section settings)
+   ---------------------------------------------------------------- */
+/* [custom-css-placeholder] */
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   Tablet 901-1100px -- two-column, tighter
+   ---------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .sbr-info { padding: 24px 20px 28px 18px; }
+}
+
+/* ----------------------------------------------------------------
+   <= 900px -- single column, bottom-sheet modal
+   ---------------------------------------------------------------- */
+@media (max-width: 900px) {
+
+  /* Anchor overlay to bottom of viewport */
+  .sbr-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  /* Full-width bottom sheet */
+  .sbr-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92vh;
+    border-radius: 20px 20px 0 0;
+    transform: translateY(72px);
+    transition: transform 0.38s var(--sbr-ease-in);
+  }
+  .sbr-overlay.is-open .sbr-modal {
+    transform: translateY(0);
+    transition: transform 0.44s var(--sbr-ease-out);
+  }
+
+  /* Single column: image top, info scrolls below */
+  .sbr-pdp {
+    grid-template-columns: 1fr;
+    max-height: 92vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Modal body: no second scroll layer */
+  .sbr-modal__body {
+    overflow-y: visible;
+    flex: none;
+  }
+
+  /* Gallery: fixed height, does NOT grow */
+  .sbr-gallery {
+    height: 56vw;
+    max-height: 300px;
+    min-height: 180px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .sbr-gallery__inner { height: 100%; }
+  .sbr-gallery__thumbs { display: none; }
+  /* Arrows always on, smaller */
+  .sbr-gallery__arrow {
+    opacity: 1;
+    width: 28px;
+    height: 28px;
+  }
+  .sbr-gallery__arrow svg { width: 11px; height: 11px; }
+
+  /* Close button: float over top-right of image */
+  .sbr-modal__close {
+    top: 8px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(4px);
+  }
+
+  /* Info panel */
+  .sbr-info {
+    padding: 18px 16px 36px;
+    gap: 12px;
+    overflow-y: visible;
+    max-height: none;
+  }
+  .sbr-info__vendor-wrap { min-height: 0; padding-bottom: 0; }
+  .sbr-info__title { font-size: 1.05rem; }
+  .sbr-price { font-size: 1.35rem; }
+  .sbr-price__compare, .sbr-price__pct { font-size: 0.95rem; }
+
+  /* ATC row: all 3 items stay on one row, no wrap */
+  .sbr-atc-row {
+    gap: 10px;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .sbr-atc-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 12px;
+    font-size: 0.7rem;
+  }
+  .sbr-wishlist-btn { flex-shrink: 0; }
+}
+
+/* ----------------------------------------------------------------
+   <= 480px -- smallest phones
+   ---------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .sbr-modal { max-height: 94vh; border-radius: 14px 14px 0 0; }
+  .sbr-gallery { height: 60vw; max-height: 260px; }
+
+  .sbr-info { padding: 14px 14px 32px; gap: 10px; }
+  .sbr-info__title { font-size: 0.95rem; }
+  .sbr-price { font-size: 1.2rem; }
+
+  /* Option buttons */
+  .sbr-option__btns { gap: 7px; }
+  .sbr-opt-btn { padding: 9px 12px; font-size: 0.78rem; }
+  .sbr-opt-btn.is-selected { padding: 8px 11px; }
+
+  /* Qty compact */
+  .sbr-qty { padding: 7px 9px; gap: 5px; }
+  .sbr-qty__display { min-width: 16px; font-size: 0.78rem; }
+  .sbr-qty__btn svg { width: 11px; height: 11px; }
+
+  /* ATC */
+  .sbr-atc-btn { padding: 12px 8px; font-size: 0.65rem; }
+
+  /* Wishlist */
+  .sbr-wishlist-btn { width: 42px; height: 42px; }
+
+  /* View full details */
+  .sbr-view-pdp { padding: 12px; font-size: 0.7rem; }
+
+  /* Accordion */
+  .sbr-accordion__label { font-size: 0.86rem; }
+}
+
+/* ----------------------------------------------------------------
+   19. Compact hotspot card popup
+   ---------------------------------------------------------------- */
+.sbr-card {
+  position: absolute; /* scrolls with the section — never floats over other sections */
+  z-index: 200;
+  /* left / top set by JS relative to .sbr-section */
+  width: 260px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18), 0 1px 6px rgba(0, 0, 0, 0.10);
+  overflow: hidden;
+  display: none;
+  outline: none;
+}
+
+/* Animation: opacity only — no transform so JS left/top is never overridden */
+.sbr-card.is-open {
+  display: block;
+  animation: sbrCardIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sbrCardIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Close button — red square, top-right corner */
+.sbr-card__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 0 4px 0 4px;
+  background: #e03131;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  z-index: 2;
+  transition: background 0.15s;
+}
+
+.sbr-card__close svg { width: 14px; height: 14px; stroke: #ffffff; stroke-width: 2.5; }
+.sbr-card__close:hover { background: #c92a2a; }
+
+/* Image — reduced height, 4:3 ratio */
+.sbr-card__img-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #f2f2f2;
+  overflow: hidden;
+}
+
+.sbr-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.sbr-card__body { padding: 14px 16px 16px; }
+
+.sbr-card__title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111111;
+  text-decoration: none;
+  cursor: pointer;
+  margin: 0 0 6px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sbr-card__title:hover {
+  text-decoration: underline;
+}
+
+.sbr-card__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sbr-card__price {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.sbr-card__compare {
+  font-size: 13px;
+  color: #aaaaaa;
+  text-decoration: line-through;
+}
+
+.sbr-card__atc {
+  width: 100%;
+  background: #111111;
+  color: #ffffff;
+  border: none;
+  border-radius: 3px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.sbr-card__atc:hover:not(:disabled) { background: #333333; }
+.sbr-card__atc:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.sbr-card__atc .sbr-spinner {
+  display: none;
+  width: 13px;
+  height: 13px;
+  border-width: 2px;
+  border-color: rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+}
+
+.sbr-card__atc.is-loading .sbr-spinner { display: inline-block; }
+.sbr-card__atc.is-loading .sbr-card__atc-text { opacity: 0.6; }
+
+/* Selected variant label shown below title */
+.sbr-card__options { margin-top: 2px; }
+.sbr-card__var-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #666;
+  margin: 0 0 10px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+/* ----------------------------------------------------------------
+   20. Card backdrop (mobile overlay behind the popup card)
+   ---------------------------------------------------------------- */
+.sbr-card-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 99998;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.sbr-card-backdrop.is-open { display: block; }
+
+/* ----------------------------------------------------------------
+   21. Section responsive
+   Image swap handled by <picture><source media> in Liquid — no CSS needed here.
+   ---------------------------------------------------------------- */
+
+/* ----------------------------------------------------------------
+   22. Card responsive — JS handles all positioning; CSS just sizes
+   ---------------------------------------------------------------- */
+@media (max-width: 750px) {
+  .sbr-card {
+    width: calc(100vw - 48px);
+    max-width: 300px;
+  }
+  /* Shorter image on mobile so card fits comfortably in viewport */
+  .sbr-card__img-wrap { aspect-ratio: 16 / 9; }
+  .sbr-card__body     { padding: 10px 12px 12px; }
+  .sbr-card__title    { font-size: 13px; margin-bottom: 4px; }
+  .sbr-card__price-row{ margin-bottom: 10px; }
+  .sbr-card__price    { font-size: 13px; }
+  .sbr-card__compare  { font-size: 12px; }
+  .sbr-card__atc      { padding: 10px 14px; font-size: 12px; }
+  /* Close button: slightly smaller */
+  .sbr-card__close    { width: 30px; height: 30px; }
+  .sbr-card__close svg{ width: 12px; height: 12px; }
+}
+
+/* ----------------------------------------------------------------
+   23. Section header responsive
+   ---------------------------------------------------------------- */
+@media (max-width: 749px) {
+  .sbr-section__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px 0 12px;
+  }
+  .sbr-shop-all-wrap { width: 100%; }
+  .sbr-shop-all-btn  { width: 100%; justify-content: center; }
+}
+
+/* ----------------------------------------------------------------
+   24. Hot-spot size on mobile screens
+   ---------------------------------------------------------------- */
+@media (max-width: 749px) {
+  .sbr-hotspot {
+    width: 26px;
+    height: 26px;
+  }
+  .sbr-hotspot__icon {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+
